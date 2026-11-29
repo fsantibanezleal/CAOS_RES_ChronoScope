@@ -187,7 +187,7 @@
       "T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation. Journal of the American Statistical Association, 102, 359-378, 2007. https://doi.org/10.1198/016214506000001437.",
       "J. Demšar, Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7, 1-30, 2006. https://jmlr.org/papers/v7/demsar06a.html.",
       "F. X. Diebold, Comparing predictive accuracy, twenty years later: A personal perspective on the use and abuse of Diebold-Mariano tests. PIER Working Paper 12-035, 2012. https://economics.sas.upenn.edu/sites/default/files/filevault/12-035.pdf.",
-      "S. Boyd and L. Vandenberghe, Convex optimization. Cambridge University Press, 2004. https://web.stanford.edu/ boyd/cvxbook/."
+      "S. Boyd and L. Vandenberghe, Convex optimization. Cambridge University Press, 2004. https://web.stanford.edu/~boyd/cvxbook/."
     ],
     "publication_date": "2026-11-11",
     "version_notes": "Adds temporal selection derivations, full source and origin accounting, paired case-level uncertainty, measured worker timings and a reproducible standalone manuscript build."
