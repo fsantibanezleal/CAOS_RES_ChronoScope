@@ -10,7 +10,7 @@
         "affiliation": "CAOS open-research programme, Santiago, Chile"
       }
     ],
-    "description": "<p>ChronoScope connects time-series diagnostics, numerical implementations and finite forecast comparisons to their source observations and information cutoffs. This technical report derives the forecasting and diagnostic methods, specifies the artifact contracts, and distinguishes retained experiments from current numerical execution. It documents the published ForecastScope provider, prefix-only normalization, constant-input policies and eighteen bilingual lessons with actual model references and browser training.</p><p>The external combination experiment finds lower mean MASE for temporally validated mixtures than for a recency-only control on eligible M4 Weekly and M3 Monthly series. AutoTheta retains lower monthly point error and lower interval score on both collections. On fifteen selected blocks, the planned Timestral-209M minus AutoTheta mean MASE difference is -0.44740, with a descriptive case-reweighting interval from -0.79356 to -0.15991. A separate synthetic confirmation preserves the browser point map and reduces mean normalized interval score from 4.749003 to 2.393376 on 800 fresh series; marginal coverage is 82.73 percent at the nominal 80 percent level. Unfavorable fixed-context, selector and ridge results remain reported.</p><p>Complete forecasts, source and checkpoint identities, generated tables and independent scoring make the comparisons inspectable. The results concern their admitted cases, protocols and sampling units. They establish neither general forecasting superiority, authentic-data calibration nor an accepted operational policy. <a href=\"https://github.com/fsantibanezleal/CAOS_RES_ChronoScope\">Source code and computational records</a> accompany the report.</p>",
+    "description": "<p>ChronoScope combines source-bound time-series diagnostics with separate forecast evaluations. Exact Matrix Profile and FLUSS annotations, multiscale entropy and seeded nonlinear estimates describe observed sequences without establishing intrinsic predictability. A disjoint-series M4 Daily experiment retains an unfavorable method-selection result, while an external combination study finds lower mean MASE for temporally validated mixtures than for a recency-only control on eligible M4 Weekly and M3 Monthly series. AutoTheta remains better on monthly point error and both collections' interval score. Paired series resampling quantifies those bounded comparisons. On the fifteen selected blocks, the planned Timestral-209M minus AutoTheta mean MASE difference is -0.44740, with a descriptive case-reweighting interval from -0.79356 to -0.15991. A separate prospectively specified synthetic experiment finds that validation-selected ridge does not improve the browser point forecast. An independent confirmation then preserves that point map and evaluates prefix-stratified residual calibration on 800 fresh series. Mean normalized interval score falls from 4.749003 to 2.393376, with a paired difference of -2.355627 and exploratory 95 percent interval [-2.437258,-2.273077]. Overall marginal coverage is 82.73 percent at the nominal 80 percent level, with remaining family-specific differences disclosed. A source-bound browser walkthrough separates observed prefixes, expert paths, sequence geometry, held-out errors, historical information timing and descriptive comparisons. Shared source ownership prevents a late case load from acquiring another case identity. These views expose the admitted evidence and its availability; they do not create additional forecasting trials. Complete forecasts, partition identities, source hashes and independent scoring expose both favorable and unfavorable findings. These experiments establish neither operational benefit nor calibration for arbitrary authentic series.</p><p>Code, admitted data, complete forecast paths and computational records: <a href=\"https://github.com/fsantibanezleal/CAOS_RES_ChronoScope\">ChronoScope source repository</a>. The reusable numerical dependency is <a href=\"https://pypi.org/project/forecastscope/0.1.5/\">ForecastScope 0.1.5</a>.</p>",
     "keywords": [
       "time-series forecasting",
       "time-series diagnostics",
@@ -21,7 +21,7 @@
     ],
     "license": "cc-by-4.0",
     "language": "eng",
-    "version": "0.27.000",
+    "version": "0.27.001",
     "related_identifiers": [
       {
         "relation": "isSupplementedBy",
@@ -217,6 +217,16 @@
         "relation": "isSupplementedBy",
         "identifier": "10.5281/zenodo.23875114",
         "resource_type": "software"
+      },
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "https://pypi.org/project/forecastscope/",
+        "resource_type": "software"
+      },
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "https://github.com/fsantibanezleal/CAOS_ForecastScope",
+        "resource_type": "software"
       }
     ],
     "references": [
@@ -263,9 +273,9 @@
       "Nixtla, NeuralForecast model and multi-quantile loss documentation. https://nixtlaverse.nixtla.io/neuralforecast/.",
       "A. F. Ansari et al., Chronos: Learning the language of time series. arXiv:2403.07815, 2024. https://arxiv.org/abs/2403.07815.",
       "A. Das, W. Kong, R. Sen and Y. Zhou, A decoder-only foundation model for time-series forecasting. ICML, 2024; arXiv:2310.10688. https://arxiv.org/abs/2310.10688.",
-      "S. Boyd and L. Vandenberghe, Convex Optimization. Cambridge University Press, 2004. https://web.stanford.edu/ boyd/cvxbook/."
+      "S. Boyd and L. Vandenberghe, Convex Optimization. Cambridge University Press, 2004. https://web.stanford.edu/~boyd/cvxbook/."
     ],
-    "publication_date": "2026-11-22",
-    "version_notes": "Documents published numerical-provider separation, observable-unit and exact-constant policies, full-precision transport, eighteen executable lessons and actual seven-model references. Reconciles current method equations with retained historical implementations; preserves all historical results and their source identities. Titles and conclusions remain bounded to diagnostics and finite forecast evaluation."
+    "publication_date": "2026-11-29",
+    "version_notes": "Forward correction of diagnostic numerical conditioning, undefined constant-input behavior, current provider identities and contract-count prose. Retained forecast experiments, partitions, targets and published predecessor source/PDF remain unchanged."
   }
 }

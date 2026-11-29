@@ -20,7 +20,7 @@ comparison replays **22 forecast variants evaluated on common final holdouts** w
 contiguous histories, pinned packages and checkpoint revisions. The earlier comparison
 remains available through the study selector.
 
-The [technical report](https://doi.org/10.5281/zenodo.24435155) documents the procedures, data contracts
+The [technical report](https://doi.org/10.5281/zenodo.24663814) documents the procedures, data contracts
 and validation. The separate [Timestral study](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/a9b83ea22cbedd1856ab6b5839d95f2caa7f4e4e/docs/research/timestral-v1) evaluates four checkpoint
 sizes on fifteen selected blocks and retains all 60 forecast paths.
 ContextMemory did not improve mean MASE
@@ -75,7 +75,7 @@ pretend to rerun foundation models. Local scientific tests, notebook reproductio
 frontend checks and the browser matrix are recorded separately from remote delivery.
 
 The [manuscript review set](manuscripts/README.md) contains the detailed report, the
-contextual-combination paper and a revision of the streaming study. The technical report v0.27.000, combination preprint v0.3 and streaming revision v2.6 are published with verified PDF checksums and separate manuscript records.
+contextual-combination paper and a revision of the streaming study. The technical report v0.27.001, combination preprint v0.3 and streaming revision v2.6 are published with verified PDF checksums and separate manuscript records.
 
 
 ## Areas
