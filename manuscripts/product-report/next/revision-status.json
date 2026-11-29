@@ -7,7 +7,7 @@
   "published_predecessor_preserved": true,
   "full_content_bar": "source mechanical depth and coverage passed; final provider table and compiled review pending",
   "measured_content": {
-    "words": 28928,
+    "words": 28937,
     "equations": 53,
     "figures": 11,
     "tables": 29,
@@ -28,5 +28,6 @@
       "doi": "10.5281/zenodo.24435155",
       "sha256": "2ab204a76ebfb2c04c69b72a91d9e77ad5140e06b109ad4dee566cd12a270845"
     }
-  }
+  },
+  "reserved_version_doi": "10.5281/zenodo.24663814"
 }
