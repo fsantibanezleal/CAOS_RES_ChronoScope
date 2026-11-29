@@ -19,7 +19,10 @@ copies and rejects stale committed outputs. Static validation is
 
 The lessons import the product's methods, use exact direct package pins and the committed
 history/holdout split, and identify which models execute versus which frozen paths are
-rescored. They do not claim fresh neural training or pretrained-checkpoint inference.
+rescored. The model-comparison lesson freshly trains the NLinear, DLinear and NHITS
+references and runs the pinned Chronos-Bolt, Chronos-2, TimesFM 2.5 and TiRex-2 checkpoints
+through the [declared reference runtime](../docs/guides/notebook-references.md).
+Separately rescored retained adaptations keep their original execution identities.
 Narrative sources are in `docs/lessons/`. The four notebook builders in `scripts/` author the notebook
 cells and deliberately clear outputs. Always execute again after authoring, then commit
 the clean resulting notebooks. Never hand-edit execution counts or numerical outputs.

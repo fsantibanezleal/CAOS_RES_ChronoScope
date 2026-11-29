@@ -376,8 +376,9 @@ def main():
             index.append(f"| {meta['level']} | [{meta['title']}]({TOPIC}/{existing.name}) |")
         path = ROOT / f"notebooks/{lang}/README.md"
         text = path.read_text(encoding="utf-8").split("<!-- sequence-lessons:start -->")[0].rstrip()
+        labels = "| Level | Lesson |" if lang == "en" else "| Nivel | Lección |"
         text += (
-            "\n\n<!-- sequence-lessons:start -->\n\n| Level | Lesson |\n|---|---|\n"
+            f"\n\n<!-- sequence-lessons:start -->\n\n{labels}\n|---|---|\n"
             + "\n".join(index)
             + "\n<!-- sequence-lessons:end -->\n"
         )

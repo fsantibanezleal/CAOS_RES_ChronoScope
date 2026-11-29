@@ -12,7 +12,9 @@ Calcule entropía con tolerancia original fija, examine frases binarias, compare
 
 El entorno incluye la implementación de secuencias, sus bibliotecas numéricas y el estimador robusto con semilla. Todas las entradas del caso trabajado están comprometidas. Un índice representa el mismo intervalo original a lo largo de la lección. Esto importa cuando un bloque reducido reúne varias observaciones: la escala es una operación sobre los datos originales, no una etiqueta añadida a un eje gráfico remuestreado.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

@@ -12,7 +12,9 @@ Keep a window start on the original axis, distinguish shape distance from amplit
 
 Create an isolated environment and install the exact lesson dependencies below. These package versions identify the numerical environment used for the committed outputs. The lesson reads the small admitted case artifact and performs its own diagnostic calls; it does not download the full benchmark corpus or require a model checkpoint. Keep the source sequence and its observation indices together when comparing the calculated windows with the plotted data.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

@@ -12,7 +12,9 @@ Calculate coarse-grained entropy with fixed original tolerance, inspect binary p
 
 The environment includes the sequence implementation, its numerical libraries and the seeded robust estimator. All inputs for the worked case are committed. An observation index means the same original interval throughout the lesson. This matters when a coarse-grained block represents several observations: its scale is an operation on the original data, not a label attached to a resampled plotting coordinate.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

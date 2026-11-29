@@ -12,7 +12,9 @@ Conserve el inicio de ventana sobre el eje original, distinga distancia de forma
 
 Cree un entorno aislado e instale las dependencias exactas que aparecen a continuación. Estas versiones identifican el entorno numérico de las salidas comprometidas. La lección lee el pequeño artefacto admitido y ejecuta sus propios diagnósticos; no descarga el corpus completo ni requiere un checkpoint. Mantenga juntas la secuencia original y sus posiciones al comparar las ventanas calculadas con los datos del gráfico.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

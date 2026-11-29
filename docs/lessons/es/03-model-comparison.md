@@ -18,6 +18,8 @@ Las dependencias directas exactas identifican el entorno del notebook y sus prov
 {{PINS}}
 ```
 
+Prepara las siete referencias nativas con la [guía del entorno de referencias](../../../docs/guides/notebook-references.md) antes de iniciar la lección; allí se especifican el entorno Linux separado, los modelos fijados y las variables de inicio necesarias.
+
 <!-- code: setup -->
 
 ## Datos

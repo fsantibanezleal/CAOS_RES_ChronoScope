@@ -12,6 +12,7 @@ import io
 import json
 from pathlib import Path
 import re
+import textwrap
 import tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -985,6 +986,36 @@ FIGURE_TITLES = {
 }
 
 
+LONG_PLOT_LABELS = {
+    "ContextMemory minus RecencyMean MASE", "MASE de ContextMemory menos RecencyMean",
+    "Z-normalized distance (dimensionless)", "Distancia normalizada z (adimensional)",
+    "Distancia normalizada por puntuación z",
+    "Cambio de la suma de la fuente", "Desviación estándar condicional",
+    "Estadístico de rezago de tercer orden estandarizado",
+    "Absolute residual radius (normalized units)", "Radio residual absoluto (unidades normalizadas)",
+}
+
+
+def wrap_plot_labels(document: dict, name: str) -> None:
+    """Wrap only reviewed display labels, preserving quantities and scientific operations."""
+    for item in document["cells"]:
+        if item["cell_type"] != "code":
+            continue
+        tokens, changed = [], False
+        for token in tokenize.generate_tokens(io.StringIO(text_of(item)).readline):
+            if token.type == tokenize.STRING:
+                value = ast.literal_eval(token.string)
+                plain = value.replace("\n", " ") if isinstance(value, str) else value
+                if isinstance(plain, str) and (plain in LONG_PLOT_LABELS or
+                        (name == "01-shape-patterns" and plain == "Valor en unidades de la fuente")):
+                    wrapped = textwrap.fill(plain, width=20, break_long_words=False, break_on_hyphens=False)
+                    token = token._replace(string=repr(wrapped))
+                    changed = True
+            tokens.append(token)
+        if changed:
+            item["source"] = tokenize.untokenize(tokens)
+
+
 def figure_titles(document: dict, name: str, lang: str) -> None:
     titles = FIGURE_TITLES.get(name, ([], []))[lang == "es"]
     index = 0
@@ -994,6 +1025,8 @@ def figure_titles(document: dict, name: str, lang: str) -> None:
         text = text_of(item)
         if "plt.show()" not in text:
             continue
+        if name == "02-complexity" and lang == "es":
+            text = text.replace('ax.bar(["forward",', 'ax.bar(["original",')
         if name == "01-baseline":
             continue
         scientific_titles = [
@@ -1349,7 +1382,10 @@ def declarations(document: dict, name: str, lang: str) -> None:
     scope_pin = next(pin for pin in pins if pin.startswith("forecastscope=="))
     for item in document["cells"]:
         if item["cell_type"] == "markdown":
-            item["source"] = re.sub(r"forecastscope==[0-9.]+", scope_pin, text_of(item))
+            text = re.sub(r"forecastscope==[0-9.]+", scope_pin, text_of(item))
+            text = re.sub(r"(Use ForecastScope |Usamos directamente ForecastScope )[0-9.]+",
+                          lambda match: match.group(1) + scope_pin.split("==")[1], text)
+            item["source"] = text
     if name != "01-baseline":
         meta["packages"] = [pin for pin in meta["packages"] if not pin.startswith("forecastscope==")]
         meta["packages"].append(scope_pin)
@@ -1838,6 +1874,7 @@ def revise(document: dict, relative: str) -> dict:
     narrative_and_loader_corrections(document, name, lang)
     setup_and_imports(document, name, lang)
     figure_titles(document, name, lang)
+    wrap_plot_labels(document, name)
     terminal_sections(document, name, lang)
     declarations(document, name, lang)
     scope_pin = next(pin for pin in (ROOT / "notebooks/requirements.txt").read_text(encoding="utf-8").splitlines()

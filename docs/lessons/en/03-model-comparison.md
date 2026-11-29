@@ -18,6 +18,8 @@ The exact direct pins below identify the notebook environment and its statistica
 {{PINS}}
 ```
 
+Prepare the seven native model references with the [reference runtime guide](../../../docs/guides/notebook-references.md) before starting this lesson; it specifies the separate Linux environment, pinned checkpoints and required launch variables.
+
 <!-- code: setup -->
 
 ## Data
