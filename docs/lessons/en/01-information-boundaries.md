@@ -18,6 +18,8 @@ Use the declared notebook runtime. The stage registry discovers optional adapter
 {{PINS}}
 ```
 
+Before launching Jupyter, set `CAOS_TEMP_ROOT` in its launch environment to your device's configured temporary directory. Use an absolute, writable directory outside this checkout, create it if needed, and restart an existing kernel after changing its environment. The export cell creates its temporary subdirectory there and removes that subdirectory when it finishes. The batch notebook runner supplies this variable; an interactive session must define it explicitly.
+
 <!-- code: setup -->
 
 ## Data

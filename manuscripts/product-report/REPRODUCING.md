@@ -1,10 +1,10 @@
 # Reproduce the ChronoScope technical report
 
-Check the source files listed by SHA-256 in `build-receipt.json` before
+Check the source files listed by SHA-256 in `publication.json` before
 interpreting the PDF. The earlier evaluation and calibration inputs are
 available at [20fa935](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/20fa9357716b534c4fdd3a5aa66cacd9eb66e416).
 The separate Timestral experiment is at [a9b83ea](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/a9b83ea22cbedd1856ab6b5839d95f2caa7f4e4e).
-Use the source tree containing this guide for the working TeX files, updated
+Use the source tree containing this guide for the published TeX files, updated
 generators and combined PDF. The original source bundle for the historical
 fresh execution identifies 56 recovered files by digest.
 

@@ -70,7 +70,7 @@ jobs:
         run: python scripts/check_working_draft_bindings.py
       - name: Every numerical procedure resolves to source and retains measured model identities
         run: |
-          pip install --no-deps forecastscope==0.1.4
+          pip install --no-deps forecastscope==0.1.5
           python scripts/method_inventory.py
       - name: Every authored numeric constant retains its reviewed quantity and unit
         run: python scripts/check_unit_constants.py

@@ -4,6 +4,7 @@
 \usepackage{lmodern}
 \usepackage[margin=24mm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \usepackage{microtype}
 \usepackage{algorithm,algpseudocode}
 \usepackage[hidelinks]{hyperref}
@@ -12,15 +13,15 @@
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\parindent}{0pt}
 \newcommand{\doctype}{Technical report}
-\newcommand{\docversion}{v0.27.000 draft}
-\newcommand{\docdate}{22 November 2026}
-\newcommand{\versiondoi}{10.5281/zenodo.24124790}
+\newcommand{\docversion}{v0.27.001}
+\newcommand{\docdate}{29 November 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.24663814}
 \newcommand{\conceptdoi}{10.5281/zenodo.23874816}
 \newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_ChronoScope}
 \newcommand{\headerblock}{\begin{center}\fbox{\parbox{0.94\textwidth}{\small\raggedright
 \textbf{\doctype}\quad \docversion, \docdate\quad Licence CC BY 4.0\\[2pt]
 CAOS open-research programme; ChronoScope forecasting and diagnostic atlas.\\[2pt]
-Published predecessor DOI: \versiondoi. Stable concept DOI: \conceptdoi.\\[2pt]
+Version DOI: \versiondoi. Stable concept DOI: \conceptdoi.\\[2pt]
 Not peer reviewed. Source, data and computational records: \url{https://github.com/fsantibanezleal/CAOS_RES_ChronoScope}.
 }}\end{center}}
 \title{ChronoScope: Time-Series Diagnostics and Forecast Evaluation}
@@ -29,7 +30,6 @@ Not peer reviewed. Source, data and computational records: \url{https://github.c
 \hypersetup{pdftitle={ChronoScope: Time-Series Diagnostics and Forecast Evaluation},pdfauthor={Felipe Santibáñez-Leal}}
 \begin{document}
 \maketitle
-\begin{center}\textbf{Working revision; not a new published version.}\end{center}
 \headerblock
 \begin{abstract}
 ChronoScope combines source-bound time-series diagnostics with separate forecast evaluations. Exact Matrix Profile and FLUSS annotations, multiscale entropy and seeded nonlinear estimates describe observed sequences without establishing intrinsic predictability. A disjoint-series M4 Daily experiment retains an unfavorable method-selection result, while an external combination study finds lower mean MASE for temporally validated mixtures than for a recency-only control on eligible M4 Weekly and M3 Monthly series. AutoTheta remains better on monthly point error and both collections' interval score. Paired series resampling quantifies those bounded comparisons. On the fifteen selected blocks, the planned Timestral-209M minus AutoTheta mean MASE difference is -0.44740, with a descriptive case-reweighting interval from -0.79356 to -0.15991. A separate prospectively specified synthetic experiment finds that validation-selected ridge does not improve the browser point forecast. An independent confirmation then preserves that point map and evaluates prefix-stratified residual calibration on 800 fresh series. Mean normalized interval score falls from 4.749003 to 2.393376, with a paired difference of -2.355627 and exploratory 95 percent interval [-2.437258,-2.273077]. Overall marginal coverage is 82.73 percent at the nominal 80 percent level, with remaining family-specific differences disclosed. A source-bound browser walkthrough separates observed prefixes, expert paths, sequence geometry, held-out errors, historical information timing and descriptive comparisons. Shared source ownership prevents a late case load from acquiring another case identity. These views expose the admitted evidence and its availability; they do not create additional forecasting trials. Complete forecasts, partition identities, source hashes and independent scoring expose both favorable and unfavorable findings. These experiments establish neither operational benefit nor calibration for arbitrary authentic series.
@@ -47,6 +47,8 @@ The browser offers series structure, forecasts, interval boundaries, individual 
 The central product contribution is an inspectable connection between a numerical result and the information that produced it. The same held-out error can look compelling or uninformative depending on whether the training history was contiguous, whether the comparison used the same targets, and whether method selection inspected those targets. The report consequently keeps five studies separate: the selected-case forecast comparison, historical one-step streaming reconstruction, external forecast combinations, disjoint-series corpus selection, and synthetic browser calibration. Their sampling units, horizons and uncertainty statements differ. Combining their row counts would not create one larger independent experiment.
 
 The report makes four concrete contributions. It documents the implementation identities and equations needed to interpret the delivered predictions; specifies the artifact contracts and source-reconstruction checks; reports both favorable and unfavorable comparisons with bounded uncertainty; and explains how the browser exposes the evidence without converting a selected example into an operational recommendation. The title names diagnostics and evaluation because neither native model-state updating nor a general forecasting advantage has been established by these experiments.
+
+The stationarity route uses exact observed constancy, conditions unit-root backend inputs while preserving their statistical models and null hypotheses, and draws seasonal strength from one canonical implementation. These operations address raw-unit tolerance and floating-point artifacts. Forecast, selection, combination, streaming and calibration outputs retain their original execution identities. The additional checks concern finite diagnostic numerical consistency rather than new forecasting trials.
 
 The following sections formulate the statistical objects, describe the pipeline and contracts, then present the implemented methods and experimental results. Later sections distinguish structural validation from scientific inference and describe the remaining limitations. References identify the underlying published methods; the source and numerical archives identify the implementations actually evaluated. Reproducing an implementation and reproducing a publication's complete benchmark are different claims throughout.
 

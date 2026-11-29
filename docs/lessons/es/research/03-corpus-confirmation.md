@@ -12,7 +12,9 @@ Siga las características de prefijos entre particiones separadas, repita la cor
 
 Instale el entorno fijado y lea el artefacto compacto del corpus ejecutado. Contiene características por serie, medidas de modelos, índices de origen e identidades de partición, no todas las observaciones descargadas. La auditoría externa del productor repuntuó independientemente cada método y origen antes de exportar estas filas. Aquí podemos repetir el análisis estadístico y entrenar el selector con la tabla admitida, sin descargar el corpus bruto ni presentar predicciones almacenadas como ajustes nuevos.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

@@ -18,6 +18,8 @@ Use el entorno declarado para los notebooks. El registro de etapas descubre adap
 {{PINS}}
 ```
 
+Antes de iniciar Jupyter, define `CAOS_TEMP_ROOT` en su entorno de inicio con el directorio temporal configurado para tu dispositivo. Debe ser un directorio absoluto, escribible y externo a este repositorio; créalo si hace falta y reinicia un kernel existente después de cambiar su entorno. La celda de exportación crea allí su subdirectorio temporal y lo elimina al terminar. El ejecutor por lotes proporciona esta variable; una sesión interactiva debe definirla explícitamente.
+
 <!-- code: setup -->
 
 ## Datos

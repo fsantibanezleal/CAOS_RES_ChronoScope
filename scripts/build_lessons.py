@@ -356,8 +356,9 @@ def main():
         if args.only:
             continue
         heading = "Forecast decisions" if lang == "en" else "Decisiones de pronóstico"
+        labels = "| Level | Lesson |" if lang == "en" else "| Nivel | Lección |"
         (ROOT / f"notebooks/{lang}/README.md").write_text(
-            f"# {heading}\n\n| Level | Lesson |\n|---|---|\n" + "\n".join(index) + "\n", encoding="utf-8")
+            f"# {heading}\n\n{labels}\n|---|---|\n" + "\n".join(index) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

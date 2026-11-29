@@ -1,6 +1,6 @@
 {
   "distribution": "forecastscope",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "adapters": {
     "data-pipeline/engine/analysis/autocorrelation.py": "forecastscope.diagnostics.autocorrelation",
     "data-pipeline/engine/analysis/causality.py": "forecastscope.diagnostics.causality",
@@ -28,31 +28,31 @@
     },
     "forecastscope.diagnostics.autocorrelation": {
       "module": "forecastscope.diagnostics.autocorrelation",
-      "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+      "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
     },
     "forecastscope.diagnostics.causality": {
       "module": "forecastscope.diagnostics.causality",
-      "source_sha256": "958d4e55f1d4297c80434091e534e9652a2dc5ddab4116ab876fb8dfef01b457"
+      "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
     },
     "forecastscope.diagnostics.changepoints": {
       "module": "forecastscope.diagnostics.changepoints",
-      "source_sha256": "e5bb46ccc417ae4066e1f65a13bc18abadcfc31a9a0d578ffa227b97773cc7d7"
+      "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
     },
     "forecastscope.diagnostics.distribution": {
       "module": "forecastscope.diagnostics.distribution",
-      "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+      "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
     },
     "forecastscope.diagnostics.filters": {
       "module": "forecastscope.diagnostics.filters",
-      "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+      "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
     },
     "forecastscope.diagnostics.fractal": {
       "module": "forecastscope.diagnostics.fractal",
-      "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+      "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
     },
     "forecastscope.diagnostics.nonlinear": {
       "module": "forecastscope.diagnostics.nonlinear",
-      "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+      "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
     },
     "forecastscope.diagnostics.seasonality": {
       "module": "forecastscope.diagnostics.seasonality",
@@ -60,15 +60,15 @@
     },
     "forecastscope.diagnostics.sequence": {
       "module": "forecastscope.diagnostics.sequence",
-      "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+      "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
     },
     "forecastscope.diagnostics.stationarity": {
       "module": "forecastscope.diagnostics.stationarity",
-      "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+      "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
     },
     "forecastscope.diagnostics.volatility": {
       "module": "forecastscope.diagnostics.volatility",
-      "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+      "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
     },
     "forecastscope.forecasting": {
       "module": "forecastscope.forecasting",
@@ -77,26 +77,28 @@
   },
   "publication": {
     "state": "published registry files verified",
-    "source_commit": "13a4ba84b68e0b342c3852dec8c3cab5e61ec1d5",
-    "publish_workflow": 44994208107,
-    "index": "https://pypi.org/project/forecastscope/0.1.4/",
+    "source_commit": "d9d829d548fcb479a42c9d728a5c32dee7a2aaf0",
+    "publish_workflow": 46315236499,
+    "index": "https://pypi.org/project/forecastscope/0.1.5/",
     "distributions": [
       {
-        "filename": "forecastscope-0.1.4-py3-none-any.whl",
-        "size": 58797,
-        "sha256": "cdcbbb9c82bec58789e41e4d1d13f2c6d461ae54a156ff811e70a3711e3c4a9b",
-        "upload_time": "2026-11-22T06:33:15.900659Z"
+        "filename": "forecastscope-0.1.5-py3-none-any.whl",
+        "size": 61886,
+        "sha256": "18ac16162a3877143de5c2160a5174ee03e1b6524bbe200d49ef7fdae2786c38",
+        "upload_time": "2026-11-29T22:00:42.325858Z"
       },
       {
-        "filename": "forecastscope-0.1.4.tar.gz",
-        "size": 89886,
-        "sha256": "01194005eef44082ac0c8da46bf411e4b44cb0e2d80ef0ad1e458b75c627b1a4",
-        "upload_time": "2026-11-22T06:33:17.104647Z"
+        "filename": "forecastscope-0.1.5.tar.gz",
+        "size": 325357,
+        "sha256": "dc08007950ed7099d5e474078e9130f9c542f2cf2ebe9a1a4ded9812161d6c4d",
+        "upload_time": "2026-11-29T22:00:43.405943Z"
       }
     ],
-    "release": "https://github.com/fsantibanezleal/CAOS_ForecastScope/releases/tag/v0.01.004",
-    "candidate_ci": 44993690726,
-    "develop_ci": 44993836655,
-    "main_ci": 44994036832
+    "release": "https://github.com/fsantibanezleal/CAOS_ForecastScope/releases/tag/v0.01.005",
+    "candidate_ci": 46314284153,
+    "develop_ci": 46314552181,
+    "main_ci": 46314880137,
+    "software_doi": "10.5281/zenodo.24664158",
+    "software_concept_doi": "10.5281/zenodo.24664157"
   }
 }

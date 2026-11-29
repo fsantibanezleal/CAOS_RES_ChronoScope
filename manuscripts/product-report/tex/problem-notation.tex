@@ -40,6 +40,14 @@ $U_y,U_x$ & Response and covariate measurement units in the normalized ridge ada
 $\mu_y,s_y$ & Observed response-prefix mean and population standard deviation. & $U_y$\\
 $\mu_c,s_c,c_t$ & Observed covariate-prefix mean, population standard deviation and covariate value. & $U_x$\\
 $z_t,x_t$ & Standardized response and covariate in the current ridge problem. & dimensionless\\
+$a_t,M,v_t$ & Cleaned observed input, its maximum absolute magnitude and positively scaled unit-root backend input. & $U$; $U$; 1\\
+$u_t,s$ & Differencing working input and its maximum deviation from the first value; $u$ is raw unless the overflow branch first normalizes it. & $U$ or 1; same as $u$\\
+$z_t^{(k)},r_k,\varepsilon$ & Order-$k$ conditioned differences, propagated arithmetic-resolution budget and float64 machine epsilon. & dimensionless\\
+$k$ & First-differencing order in the arithmetic-resolution recurrence. & count\\
+$c,A$ & Observed offset and positive amplitude used locally to condition EMD or the intercept-bearing Markov fit. & $U$\\
+$m_y,M_y,R_y,q,s_+$ & Box--Cox input minimum, maximum, range, positive reference and added shift. & $U$\\
+$s=\mathrm{fit\_scale}$ & GARCH backend multiplier converting input observations to fitted coordinates. & dimensionless\\
+$U_{\rm input},U_{\rm fit}$ & Input and rescaled GARCH coordinate units, related by $U_{\rm fit}=sU_{\rm input}$. & source-coordinate units\\
 $\beta_0,\beta_1,\beta_m,\beta_c$ & Current standardized ridge intercept and lag/covariate coefficients. & dimensionless\\
 $\lambda,\ell$ & Current ridge penalty, fixed at one, and first admissible lagged row. & dimensionless; index\\
 $\widehat Q,Q$ & Forecast-column matrix and requested probability set. & $U$; dimensionless\\

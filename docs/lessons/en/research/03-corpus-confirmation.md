@@ -12,7 +12,9 @@ Trace prefix-only features through disjoint series partitions, repeat dependent-
 
 Install the pinned environment below and read the compact executed corpus artifact. It contains per-series features, model scores, origin indices and partition identities, rather than the full downloaded observations. The producer's external forecast-path audit independently rescored every method at every origin before exporting these rows. Here we can repeat the statistical analysis and selector training from the same admitted feature/score table without downloading the raw benchmark or representing cached predictions as fresh model fits.
 
+```sh
 {{PINS}}
+```
 
 <!-- code: setup -->
 

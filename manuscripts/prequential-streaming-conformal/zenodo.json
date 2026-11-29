@@ -10,12 +10,17 @@
         "affiliation": "CAOS open-research programme, Santiago, Chile"
       }
     ],
-    "description": "<p>A one-step replay study compares residual calibration, adaptive conformal inference and a proportional-integral-derivative style controller with a common Theta-based reference on fifteen selected series. Complete prediction and update traces, sensitivity runs and repeated case constructions document coverage, width and timing under a fixed information order.</p>",
+    "description": "<p>Adaptive prediction intervals can have accurate average coverage while retaining substantial local coverage error. We examine this distinction in a one-step prequential study of fifteen selected time series: eleven generated mechanisms and four real excerpts. The point forecaster is a full-history smoothing-plus-drift adaptation, rather than a native stateful forecaster or the standard finite-history Theta method. Two scale-normalized score-buffer controllers use ACI-style and PID-style updates of an effective miscoverage level. At nominal 80% coverage, their mean rolling absolute coverage errors are 0.0656 and 0.0645, compared with 0.0830 for unadjusted intervals. The substantially smaller errors obtained by first averaging signed coverage deviations over time describe a different statistic and do not establish uniformly accurate local coverage. Retrospective paired case resampling gives rolling-error differences of -0.01737 and -0.01851, with exploratory ninety-five-percent intervals [-0.02657,-0.00871] and [-0.02714,-0.01074]. Interval-score differences are small and their intervals include zero. These endpoints describe sensitivity to the weighting of selected cases, not population-wide confidence. Every numerical forecast, target, score and controller update is reconstructed and checked against the archived coverage trajectories and final weighted quantile losses. Sensitivity calculations vary nominal coverage, base forecaster, controller gains and generated-series seeds. These selected finite-stream results characterize the evaluated implementations; they provide neither a new coverage theorem nor a general forecasting advantage.</p><p>Source code, data and reproducible computational records: https://github.com/fsantibanezleal/CAOS_RES_ChronoScope ; PyPI package preqts: https://pypi.org/project/preqts/ .</p>",
     "keywords": [
       "time-series forecasting",
       "prequential evaluation",
       "adaptive prediction intervals",
+      "conformal prediction",
+      "adaptive conformal inference",
       "coverage",
+      "rolling coverage error",
+      "interval score",
+      "paired case resampling",
       "reproducibility"
     ],
     "license": "cc-by-4.0",
@@ -31,7 +36,127 @@
         "relation": "isSupplementedBy",
         "identifier": "https://pypi.org/project/preqts/",
         "resource_type": "software"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1007/b106715",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.1604.04173",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.1903.04684",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2202.13415",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1111/j.1467-9868.2007.00587.x",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/S0169-2070(00)00065-0",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1214/aos/1176344552",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1214/aos/1176347265",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.24432/C58C86",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.24432/C5JS49",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2105.06643",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.2307/2981683",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2106.00170",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2307.16895",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1198/016214506000001437",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.5281/zenodo.23874816",
+        "resource_type": "publication-report"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.5281/zenodo.23874820",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "10.5281/zenodo.23875114",
+        "resource_type": "software"
       }
+    ],
+    "references": [
+      "V. Vovk, A. Gammerman and G. Shafer, Algorithmic Learning in a Random World. Springer, 2005. https://doi.org/10.1007/b106715.",
+      "G. Shafer and V. Vovk, A tutorial on conformal prediction. JMLR, 9, 371-421, 2008. https://jmlr.org/papers/v9/shafer08a.html.",
+      "J. Lei, M. G'Sell, A. Rinaldo, R. J. Tibshirani and L. Wasserman, Distribution-free predictive inference for regression. JASA, 113, 1094-1111, 2018. https://arxiv.org/abs/1604.04173.",
+      "Y. Romano, E. Patterson and E. Candès, Conformalized quantile regression. NeurIPS, 2019. https://proceedings.neurips.cc/paper/8613-conformalized-quantile-regression.pdf.",
+      "R. F. Barber, E. Candès, A. Ramdas and R. J. Tibshirani, The limits of distribution-free conditional predictive inference. Information and Inference, 2021. https://arxiv.org/abs/1903.04684.",
+      "V. Chernozhukov, K. Wüthrich and Y. Zhu, Exact and robust conformal inference methods for predictive machine learning with dependent data. COLT, 2018. https://proceedings.mlr.press/v75/chernozhukov18a.html.",
+      "R. J. Tibshirani, R. F. Barber, E. Candès and A. Ramdas, Conformal prediction under covariate shift. NeurIPS, 2019. https://proceedings.neurips.cc/paper_files/paper/2019/hash/8fb21ee7a2207526da55a679f0332de2-Abstract.html.",
+      "R. F. Barber, E. Candès, A. Ramdas and R. J. Tibshirani, Conformal prediction beyond exchangeability. Annals of Statistics, 51, 816-845, 2023. https://arxiv.org/abs/2202.13415.",
+      "C. Xu and Y. Xie, Conformal prediction interval for dynamic time-series. ICML, 2021. https://proceedings.mlr.press/v139/xu21h.html.",
+      "C. Xu and Y. Xie, Sequential predictive conformal inference for time series. ICML, 2023. https://proceedings.mlr.press/v202/xu23r.html.",
+      "M. Zaffran, O. Féron, Y. Goude, J. Josse and A. Dieuleveut, Adaptive conformal predictions for time series. ICML, 2022. https://proceedings.mlr.press/v162/zaffran22a.html.",
+      "I. Gibbs and E. Candès, Conformal inference for online prediction with arbitrary distribution shifts. JMLR, 25, 1-36, 2024. https://jmlr.org/papers/v25/22-1218.html.",
+      "A. Bhatnagar, H. Wang, C. Xiong and Y. Bai, Improved online conformal prediction via strongly adaptive online learning. ICML, 2023. https://proceedings.mlr.press/v202/bhatnagar23a.html.",
+      "A. N. Angelopoulos, R. F. Barber and S. Bates, Online conformal prediction with decaying step sizes. ICML, 2024. https://proceedings.mlr.press/v235/angelopoulos24a.html.",
+      "T. Gneiting, F. Balabdaoui and A. E. Raftery, Probabilistic forecasts, calibration and sharpness. JRSS B, 69, 243-268, 2007. https://doi.org/10.1111/j.1467-9868.2007.00587.x.",
+      "L. J. Tashman, Out-of-sample tests of forecasting accuracy: an analysis and review. International Journal of Forecasting, 16, 437-450, 2000. https://doi.org/10.1016/S0169-2070(00)00065-0.",
+      "R. J. Hyndman and A. B. Koehler, Another look at measures of forecast accuracy. International Journal of Forecasting, 22, 679-688, 2006. https://robjhyndman.com/papers/mase.pdf.",
+      "B. Efron, Bootstrap methods: another look at the jackknife. Annals of Statistics, 7, 1-26, 1979. https://doi.org/10.1214/aos/1176344552.",
+      "H. R. Künsch, The jackknife and the bootstrap for general stationary observations. Annals of Statistics, 17, 1217-1241, 1989. https://doi.org/10.1214/aos/1176347265.",
+      "R. J. Hyndman and G. Athanasopoulos, Forecasting: Principles and Practice, third edition. OTexts, 2021. https://otexts.com/fpp3/exponential-smoothing.html.",
+      "A. Trindade, ElectricityLoadDiagrams20112014. UCI Machine Learning Repository, 2015. https://doi.org/10.24432/C58C86.",
+      "S. Chen, Beijing PM2.5. UCI Machine Learning Repository, 2015. https://doi.org/10.24432/C5JS49.",
+      "R. Godahewa, C. Bergmeir, G. I. Webb, R. J. Hyndman and P. Montero-Manso, Monash Time Series Forecasting Archive. NeurIPS Datasets and Benchmarks, 2021. https://arxiv.org/abs/2105.06643.",
+      "A. P. Dawid, \"Statistical theory: The prequential approach,\" JRSS A, vol. 147, no. 2, pp. 278-292, 1984, doi:10.2307/2981683.",
+      "I. Gibbs and E. Candès, \"Adaptive conformal inference under distribution shift,\" NeurIPS, 2021, https://arxiv.org/abs/2106.00170.",
+      "A. N. Angelopoulos, E. Candès and R. J. Tibshirani, \"Conformal PID control for time series prediction,\" NeurIPS, 2023, https://arxiv.org/abs/2307.16895.",
+      "R. J. Hyndman and B. Billah, \"Unmasking the Theta method,\" International Journal of Forecasting, vol. 19, no. 2, pp. 287-290, 2003, https://robjhyndman.com/papers/Theta.pdf.",
+      "T. Gneiting and A. E. Raftery, \"Strictly proper scoring rules, prediction, and estimation,\" JASA, vol. 102, no. 477, pp. 359-378, 2007, doi:10.1198/016214506000001437."
     ],
     "publication_date": "2026-11-11",
     "version_notes": "Clarifies replay semantics, documents controller sensitivity and repeated constructions, and binds all forecast-before-update trajectories and the standalone manuscript source."

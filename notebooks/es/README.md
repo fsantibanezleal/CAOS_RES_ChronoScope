@@ -1,6 +1,6 @@
 # Decisiones de pronóstico
 
-| Level | Lesson |
+| Nivel | Lección |
 |---|---|
 | 1 | [Qué nos dice el perfil eléctrico de ayer sobre el de mañana](01-forecast-decisions/01-baseline.ipynb) |
 | 2 | [Pronosticar después de un ciclo estacional incompleto](01-forecast-decisions/02-seasonal-phase.ipynb) |
@@ -10,7 +10,7 @@
 
 <!-- sequence-lessons:start -->
 
-| Level | Lesson |
+| Nivel | Lección |
 |---|---|
 | 1 | [¿Qué formas locales se repiten en el caso con quiebres?](02-sequence-evidence/01-shape-patterns.ipynb) |
 | 2 | [Distinguir complejidad secuencial y volatilidad cambiante](02-sequence-evidence/02-complexity.ipynb) |
