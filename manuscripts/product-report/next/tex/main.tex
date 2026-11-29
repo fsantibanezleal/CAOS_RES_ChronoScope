@@ -12,9 +12,9 @@
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\parindent}{0pt}
 \newcommand{\doctype}{Technical report}
-\newcommand{\docversion}{v0.27.000 draft}
-\newcommand{\docdate}{22 November 2026}
-\newcommand{\versiondoi}{10.5281/zenodo.24124790}
+\newcommand{\docversion}{v0.27.001 draft}
+\newcommand{\docdate}{29 November 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.24435155}
 \newcommand{\conceptdoi}{10.5281/zenodo.23874816}
 \newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_ChronoScope}
 \newcommand{\headerblock}{\begin{center}\fbox{\parbox{0.94\textwidth}{\small\raggedright
@@ -47,6 +47,8 @@ The browser offers series structure, forecasts, interval boundaries, individual 
 The central product contribution is an inspectable connection between a numerical result and the information that produced it. The same held-out error can look compelling or uninformative depending on whether the training history was contiguous, whether the comparison used the same targets, and whether method selection inspected those targets. The report consequently keeps five studies separate: the selected-case forecast comparison, historical one-step streaming reconstruction, external forecast combinations, disjoint-series corpus selection, and synthetic browser calibration. Their sampling units, horizons and uncertainty statements differ. Combining their row counts would not create one larger independent experiment.
 
 The report makes four concrete contributions. It documents the implementation identities and equations needed to interpret the delivered predictions; specifies the artifact contracts and source-reconstruction checks; reports both favorable and unfavorable comparisons with bounded uncertainty; and explains how the browser exposes the evidence without converting a selected example into an operational recommendation. The title names diagnostics and evaluation because neither native model-state updating nor a general forecasting advantage has been established by these experiments.
+
+Version 0.27.001 corrects the stationarity route's numerical-unit boundaries relative to the published predecessor, version 0.27.000 (\url{https://doi.org/10.5281/zenodo.24435155}). It replaces an approximate raw-unit constancy check, conditions unit-root backend inputs without changing their regression hypotheses, and consolidates seasonal strength on one implementation. The forecast, selection, combination, streaming and calibration study outputs remain retained evidence with their original source identities. The additional checks concern finite diagnostic implementation controls, not new forecasting trials.
 
 The following sections formulate the statistical objects, describe the pipeline and contracts, then present the implemented methods and experimental results. Later sections distinguish structural validation from scientific inference and describe the remaining limitations. References identify the underlying published methods; the source and numerical archives identify the implementations actually evaluated. Reproducing an implementation and reproducing a publication's complete benchmark are different claims throughout.
 

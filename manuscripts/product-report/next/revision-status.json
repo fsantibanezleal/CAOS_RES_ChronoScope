@@ -1,29 +1,32 @@
 {
   "state": "working-revision",
   "published": false,
+  "version": "0.27.001",
   "title": "ChronoScope: Time-Series Diagnostics and Forecast Evaluation",
-  "independent_reader_review": "passed for the exact bound 0.27.000 working PDF and compiled inputs",
+  "independent_reader_review": "pending for current0.27.001 source and newly compiled PDF",
   "published_predecessor_preserved": true,
-  "full_content_bar": "passed mechanical depth, coverage and independent scientific/layout review",
+  "full_content_bar": "source mechanical depth and coverage passed; final provider table and compiled review pending",
   "measured_content": {
-    "words": 27376,
-    "equations": 50,
+    "words": 28928,
+    "equations": 53,
     "figures": 11,
     "tables": 29,
     "references": 44,
     "algorithms": 18,
     "sections": 21
   },
-  "compiled_pages": 88,
+  "compiled_pages": null,
   "previous_release": {
-    "version": "0.26.000",
-    "doi": "10.5281/zenodo.24124790",
-    "sha256": "b2828e58394a0bfdf0a91676b146096bb6a28b0ae26c413cc7242d8e9108b4da"
-  },
-  "independent_reviewed_pdf_sha256": "114fb57dc6d6e5647e1bd3716cadac07b667f14dfc96943394f24a80097c3599",
-  "released_as": {
     "version": "0.27.000",
     "doi": "10.5281/zenodo.24435155",
     "sha256": "2ab204a76ebfb2c04c69b72a91d9e77ad5140e06b109ad4dee566cd12a270845"
+  },
+  "historical_working_review": {
+    "pdf_sha256": "114fb57dc6d6e5647e1bd3716cadac07b667f14dfc96943394f24a80097c3599",
+    "released_as": {
+      "version": "0.27.000",
+      "doi": "10.5281/zenodo.24435155",
+      "sha256": "2ab204a76ebfb2c04c69b72a91d9e77ad5140e06b109ad4dee566cd12a270845"
+    }
   }
 }
