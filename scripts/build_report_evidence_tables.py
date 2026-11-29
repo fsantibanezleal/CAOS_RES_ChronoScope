@@ -286,7 +286,7 @@ def outputs() -> dict[Path, str]:
             entry["adapters"].add(row["implementation"].partition("::")[0].removeprefix("data-pipeline/"))
     provider_rows = [("module", "version", "source_sha256", "product_adapters")]
     provider_tex = [
-        r"\begin{longtable}{p{0.28\textwidth}p{0.08\textwidth}p{0.16\textwidth}p{0.33\textwidth}}",
+        r"\begin{longtable}{P{0.28\textwidth}P{0.08\textwidth}P{0.16\textwidth}P{0.33\textwidth}}",
         r"\caption{Installed numerical providers and product adapters for current execution; historical study source identities remain attached to their retained artifacts. Hashes show twelve-character prefixes; the companion CSV retains full SHA-256 values.}\label{tab:numerical-providers}\\",
         r"\toprule Provider module & Version & Source hash & Product adapter\\\midrule\endfirsthead",
         r"\toprule Provider module & Version & Source hash & Product adapter\\\midrule\endhead",

@@ -12,7 +12,7 @@
       "implementation_relation": "local finite-history forecast",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -27,7 +27,7 @@
       "implementation_relation": "local finite-history forecast",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -42,7 +42,7 @@
       "implementation_relation": "local finite-history forecast",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -57,7 +57,7 @@
       "implementation_relation": "local finite-history forecast",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -72,7 +72,7 @@
       "implementation_relation": "local finite-history forecast",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -90,7 +90,7 @@
       },
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.combinations.context_memory",
         "source_sha256": "738a34f04efbfa1246e73d71512189c3a5276ba9fdc13e907714cae139d7093f"
       }
@@ -108,7 +108,7 @@
       },
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.combinations.context_memory",
         "source_sha256": "738a34f04efbfa1246e73d71512189c3a5276ba9fdc13e907714cae139d7093f"
       }
@@ -126,7 +126,7 @@
       },
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.combinations.context_memory",
         "source_sha256": "738a34f04efbfa1246e73d71512189c3a5276ba9fdc13e907714cae139d7093f"
       }
@@ -144,7 +144,7 @@
       },
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.combinations.validated",
         "source_sha256": "d5baf809bb79bd5f1dd6f996741e40f8a5cd7fa6eaa86ff11dee54696a9edcfa"
       }
@@ -162,7 +162,7 @@
       },
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.combinations.validated",
         "source_sha256": "d5baf809bb79bd5f1dd6f996741e40f8a5cd7fa6eaa86ff11dee54696a9edcfa"
       }
@@ -357,7 +357,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.forecasting",
         "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
       }
@@ -417,9 +417,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -432,9 +432,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -447,9 +447,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -462,9 +462,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -477,9 +477,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -492,9 +492,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -507,9 +507,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -522,9 +522,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.stationarity",
-        "source_sha256": "42490c61430e82012d163318fbf231a0a21c50b4e53ca9d2e1c58a13bf257029"
+        "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
       }
     },
     {
@@ -537,9 +537,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -552,9 +552,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -567,9 +567,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -582,9 +582,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -597,9 +597,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -612,9 +612,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -627,9 +627,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.autocorrelation",
-        "source_sha256": "a05b538d3d89d4a11081ab35e9ff01430157571063a5dae9af65d7127e110552"
+        "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
       }
     },
     {
@@ -642,7 +642,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -657,7 +657,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -675,7 +675,7 @@
       ],
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -690,7 +690,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -705,7 +705,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -720,7 +720,7 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.seasonality",
         "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
       }
@@ -735,9 +735,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -750,9 +750,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -765,9 +765,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -780,9 +780,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -795,9 +795,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -810,9 +810,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.filters",
-        "source_sha256": "12a85b23ab530c1d20a960dc2d97d109d2fc3fda67a82777c56cc3a446487bcc"
+        "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
       }
     },
     {
@@ -825,9 +825,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.changepoints",
-        "source_sha256": "e5bb46ccc417ae4066e1f65a13bc18abadcfc31a9a0d578ffa227b97773cc7d7"
+        "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
       }
     },
     {
@@ -840,9 +840,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.changepoints",
-        "source_sha256": "e5bb46ccc417ae4066e1f65a13bc18abadcfc31a9a0d578ffa227b97773cc7d7"
+        "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
       }
     },
     {
@@ -855,9 +855,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.changepoints",
-        "source_sha256": "e5bb46ccc417ae4066e1f65a13bc18abadcfc31a9a0d578ffa227b97773cc7d7"
+        "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
       }
     },
     {
@@ -870,9 +870,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.changepoints",
-        "source_sha256": "e5bb46ccc417ae4066e1f65a13bc18abadcfc31a9a0d578ffa227b97773cc7d7"
+        "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
       }
     },
     {
@@ -885,9 +885,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.volatility",
-        "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+        "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
       }
     },
     {
@@ -900,9 +900,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.volatility",
-        "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+        "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
       }
     },
     {
@@ -915,9 +915,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.volatility",
-        "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+        "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
       }
     },
     {
@@ -930,9 +930,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.volatility",
-        "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+        "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
       }
     },
     {
@@ -945,9 +945,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.volatility",
-        "source_sha256": "24a6f0f394970bed74c967ac898dcca44f0aa963509291b98fead415ad0564e7"
+        "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
       }
     },
     {
@@ -960,9 +960,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -975,9 +975,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -990,9 +990,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1005,9 +1005,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1020,9 +1020,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1035,9 +1035,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1050,9 +1050,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1065,9 +1065,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1080,9 +1080,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1095,9 +1095,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.distribution",
-        "source_sha256": "39d3ce3d551727d44963bfdbcaae0723f6673639fe83a3267cdef75224b59889"
+        "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
       }
     },
     {
@@ -1110,9 +1110,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1125,9 +1125,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1140,9 +1140,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1155,9 +1155,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1170,9 +1170,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1185,9 +1185,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1200,9 +1200,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.fractal",
-        "source_sha256": "c4c9752da0abee7d29eec8dd28445b2ebc8d7db49a5264d6e2406019bc3087cc"
+        "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
       }
     },
     {
@@ -1215,9 +1215,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1230,9 +1230,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1245,9 +1245,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1260,9 +1260,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1275,9 +1275,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1290,9 +1290,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.nonlinear",
-        "source_sha256": "43c18162dcec215c4806a66d2e0359c8387e51afbada70becdfa180500e07f4e"
+        "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
       }
     },
     {
@@ -1305,9 +1305,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.causality",
-        "source_sha256": "958d4e55f1d4297c80434091e534e9652a2dc5ddab4116ab876fb8dfef01b457"
+        "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
       }
     },
     {
@@ -1320,9 +1320,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.causality",
-        "source_sha256": "958d4e55f1d4297c80434091e534e9652a2dc5ddab4116ab876fb8dfef01b457"
+        "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
       }
     },
     {
@@ -1335,9 +1335,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.causality",
-        "source_sha256": "958d4e55f1d4297c80434091e534e9652a2dc5ddab4116ab876fb8dfef01b457"
+        "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
       }
     },
     {
@@ -1350,9 +1350,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.causality",
-        "source_sha256": "958d4e55f1d4297c80434091e534e9652a2dc5ddab4116ab876fb8dfef01b457"
+        "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
       }
     },
     {
@@ -1365,9 +1365,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {
@@ -1380,9 +1380,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {
@@ -1395,9 +1395,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {
@@ -1410,9 +1410,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {
@@ -1425,9 +1425,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {
@@ -1440,9 +1440,9 @@
       "implementation_relation": "numerical procedure",
       "runtime_provider": {
         "distribution": "forecastscope",
-        "version": "0.1.4",
+        "version": "0.1.5",
         "module": "forecastscope.diagnostics.sequence",
-        "source_sha256": "a89bc7f5353fa892e99fc76383434bdc9d717d988a6942bc6c44fbe0a891c8da"
+        "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
       }
     },
     {

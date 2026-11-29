@@ -115,14 +115,14 @@ def generate() -> dict[str, str]:
         raise ValueError("The contract catalog is empty or has duplicate ids")
     result = {}
     nested = [r"\begingroup\small",
-              r"\begin{longtable}{@{}p{.38\textwidth}p{.15\textwidth}p{.29\textwidth}p{.08\textwidth}@{}}",
+              r"\begin{longtable}{@{}P{.38\textwidth}P{.15\textwidth}P{.29\textwidth}P{.08\textwidth}@{}}",
               r"\caption{Explicit nested JSON fields and schema constraints across the ChronoScope data interfaces. Requirement markers apply within the immediate parent record or branch.}\label{tab:nested-schema}\\",
               r"\toprule Field path & JSON type & Explicit constraint & Req.\\\midrule\endfirsthead",
               r"\toprule Field path & JSON type & Explicit constraint & Req.\\\midrule\endhead"]
     for row in rows:
         identifier, version, _, schema_path = row[:4]
         schema = json.loads((ROOT / schema_path).read_text(encoding="utf-8"))
-        lines = [r"\begingroup\small", r"\begin{longtable}{@{}p{.22\textwidth}p{.14\textwidth}p{.14\textwidth}p{.29\textwidth}p{.09\textwidth}@{}}",
+        lines = [r"\begingroup\small", r"\begin{longtable}{@{}P{.22\textwidth}P{.14\textwidth}P{.14\textwidth}P{.29\textwidth}P{.09\textwidth}@{}}",
                  r"\caption{Root fields of the " + tex(identifier) + r" contract, interface revision \texttt{" + tex(version) + r"}. Types, units and structural constraints distinguish required members from optional metadata; nested records are listed separately.}\label{tab:contract-" + identifier + r"}\\",
                  r"\toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endfirsthead",
                  r"\toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endhead"]

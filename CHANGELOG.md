@@ -3,7 +3,7 @@
 All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`. Keep
 `0.x` while on synthetic/early data. Tag every release.
 
-## [0.27.001] - 2026-11-22
+## [0.27.001] - 2026-11-29
 
 - Correct units-dependent differencing and constant seasonal recommendations through the separately published ForecastScope provider patch; keep retained studies bound to their original implementations.
 - Revalidate affected analysis workflows and refresh the bilingual curriculum against the patched public provider.
