@@ -522,15 +522,18 @@ def example_data() -> dict:
 
 
 def executive_tree(tmp: Path, data: dict | None = None, *, schema: bool = True, svgs: bool = True) -> Path:
-    """The executive view of a throwaway tree: the example's file (or ``data``), its three SVG files under
+    """The executive view of a throwaway tree: the example's file (or ``data``), its declared SVG files under
     frontend/public/ and the shell's schema as npm ci installs it."""
     data = example_data() if data is None else data
     put(tmp, EXEC, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     if svgs:
         for ill in example_data()["illustrations"].values():
-            target = tmp / "frontend" / "public" / ill["file"]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((ROOT / "frontend" / "public" / ill["file"]).read_bytes())
+            paths = ill["file"].values() if isinstance(ill["file"], dict) else (ill["file"],)
+            # Copy committed assets; malformed or missing paths in mutated data are judged by the guard.
+            for name in paths:
+                target = tmp / "frontend" / "public" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / "frontend" / "public" / name).read_bytes())
     if schema:
         src = ROOT / SCHEMA_REL
         assert src.is_file(), f"{SCHEMA_REL} is absent: run npm ci in frontend/ (the shell's schema is the contract under test)"
@@ -567,6 +570,15 @@ def words(n: int) -> str:
 
 def test_view_the_example_passes(tmp_path):
     r = view_run(tmp_path)
+    assert r.returncode == 0, r.stdout
+
+
+def test_view_shared_illustration_paths_remain_supported(tmp_path):
+    data = example_data()
+    for illustration in data["illustrations"].values():
+        if isinstance(illustration["file"], dict):
+            illustration["file"] = illustration["file"]["en"]
+    r = view_run(tmp_path, data)
     assert r.returncode == 0, r.stdout
 
 
@@ -657,17 +669,24 @@ def test_view_a_sub_tab_below_its_floor_fails(tmp_path, path, floor):
 
 
 @pytest.mark.parametrize("name", ILLUSTRATIONS)
-def test_view_a_missing_illustration_file_is_named(tmp_path, name):
+@pytest.mark.parametrize("lang", ("en", "es"))
+def test_view_a_missing_illustration_file_is_named(tmp_path, name, lang):
     tree = view_tree(tmp_path)
-    (tree / "frontend" / "public" / example_data()["illustrations"][name]["file"]).unlink()
+    reference = example_data()["illustrations"][name]["file"]
+    filename = reference[lang] if isinstance(reference, dict) else reference
+    (tree / "frontend" / "public" / filename).unlink()
     r = run("check_sdd.py", str(tree))
     assert r.returncode == 1 and f"illustrations.{name}.file" in r.stdout and "does not exist" in r.stdout, r.stdout
 
 
-def test_view_an_illustration_per_language_is_checked_for_each_language(tmp_path):
-    data = changed(["illustrations", "pain", "file"], {"en": "executive/pain.svg", "es": "executive/pain-es.svg"})
+@pytest.mark.parametrize("lang", ("en", "es"))
+def test_view_an_illustration_per_language_is_checked_for_each_language(tmp_path, lang):
+    reference = example_data()["illustrations"]["pain"]["file"]
+    paths = dict(reference) if isinstance(reference, dict) else {"en": reference, "es": reference}
+    paths[lang] = f"executive/missing-{lang}.svg"
+    data = changed(["illustrations", "pain", "file"], paths)
     r = view_run(tmp_path, data)
-    assert r.returncode == 1 and "illustrations.pain.file.es" in r.stdout, r.stdout
+    assert r.returncode == 1 and f"illustrations.pain.file.{lang}" in r.stdout, r.stdout
 
 
 def test_view_an_illustration_that_is_not_an_svg_with_a_viewbox_fails(tmp_path):
