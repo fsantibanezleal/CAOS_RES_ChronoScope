@@ -43,6 +43,14 @@ See the project `README.md` for how to install dependencies and run the app and 
 Dependencies are installed into an isolated environment (a project-local virtualenv for Python, a local
 `node_modules` for Node), never globally.
 
+After building and serving a candidate, run
+`npm --prefix frontend run check:ui-content -- --url http://127.0.0.1:4173 --out <external-directory>`
+against that served build. This checks the displayed contract inventory against the authoritative catalog,
+readable architecture labels at phone and desktop sizes, and the scope of the case fingerprint in both
+languages and themes. Its receipts and captures belong in the configured external temporary root.
+The complete shell gate remains a separate required check:
+`npm --prefix frontend run gate -- --out <external-directory>`.
+
 ## License of contributions
 
 By contributing, you agree that your contributions are licensed under the same license as this repository
