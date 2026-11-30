@@ -9,6 +9,7 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 - Revalidate affected analysis workflows and refresh the bilingual curriculum against the patched public provider.
 - Publish a forward technical-report revision with the corrected provider policy and fifteen documented contract boundaries, preserving the preceding published source and PDF.
 - Describe diagnostic decisions as finite-sample test results and distinguish unavailable ARCH results from a negative signal.
+- Keep case fingerprints descriptive; show forecast ranking in the explicitly labelled final-block comparison instead of mixing it with historical backtest scores.
 
 ## [0.27.000] - 2026-11-22
 
