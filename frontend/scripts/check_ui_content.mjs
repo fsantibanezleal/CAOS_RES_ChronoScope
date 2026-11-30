@@ -3,7 +3,7 @@
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { resolve, join, dirname, relative, isAbsolute, basename, sep } from 'node:path';
-import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, realpathSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
@@ -24,6 +24,7 @@ function within(parent, child) { const rel = relative(parent, child); return rel
 for (const root of [repo, frontend]) if (within(realpathSync(root), canonicalFuturePath(out))) throw new Error('--out and its scratch directory must be external to the repository/frontend, including symlink targets.');
 const base = new URL(opt['--url'].replace(/\/?$/, '/'));
 if (!['http:', 'https:'].includes(base.protocol)) throw new Error('URL must be HTTP(S)');
+if (existsSync(out) && readdirSync(out).length) throw new Error('--out must be a new or empty external directory; previous evidence is preserved.');
 mkdirSync(out, { recursive: true });
 const scratch = join(out, 'tmp'); mkdirSync(scratch, { recursive: true }); process.env.TEMP = scratch; process.env.TMP = scratch;
 const require = createRequire(join(frontend, 'package.json'));
@@ -122,8 +123,12 @@ try {
     });
     await ctx.close();
   }
+} catch (error) {
+  // A browser/context failure must never leave an apparently passing receipt.
+  result.failures.push({ check: 'probe-runtime', error: String(error) });
 } finally {
-  await browser.close(); result.finished = new Date().toISOString(); result.pass = result.failures.length === 0;
+  try { await browser.close(); } catch (error) { result.failures.push({ check: 'browser-close', error: String(error) }); }
+  result.finished = new Date().toISOString(); result.pass = result.failures.length === 0;
   writeFileSync(join(out, 'receipt.json'), JSON.stringify(result, null, 2) + '\n');
 }
 console.log(JSON.stringify({ pass: result.pass, contexts: result.contexts.length, checks: result.contexts.reduce((n, c) => n + c.checks.length, 0), failures: result.failures.length, receipt: join(out, 'receipt.json'), served_build: result.served_build }));
