@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "test": "node --test scripts/codegen-compatibility.test.mjs && vitest run",
     "gate": "node scripts/check_story_mode.mjs && node scripts/gate.mjs",
+    "check:ui-content": "node scripts/check_ui_content.mjs",
     "contracts:types": "node scripts/gen-contract-types.mjs"
   },
   "dependencies": {

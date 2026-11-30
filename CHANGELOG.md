@@ -5,10 +5,14 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 
 ## [0.27.001] - 2026-11-29
 
-- Correct units-dependent differencing and constant seasonal recommendations through the separately published ForecastScope provider patch; keep retained studies bound to their original implementations.
+- Correct scale-dependent diagnostic results and define exact-constant outcomes through the published ForecastScope 0.1.5 provider; keep retained studies bound to their original implementations.
 - Revalidate affected analysis workflows and refresh the bilingual curriculum against the patched public provider.
 - Publish a forward technical-report revision with the corrected provider policy and fifteen documented contract boundaries, preserving the preceding published source and PDF.
 - Describe diagnostic decisions as finite-sample test results and distinguish unavailable ARCH results from a negative signal.
+- Keep case fingerprints descriptive; show forecast ranking in the explicitly labelled final-block comparison instead of mixing it with historical backtest scores.
+- Stack the computation-boundary diagram on phones and retain readable, unscaled labels in both languages and themes.
+- Document all fifteen contract interfaces and the twelve materialized app, documentation and story routes.
+- Check rendered contract identities, diagram readability and fingerprint scope against the source catalog through a reusable browser content check.
 
 ## [0.27.000] - 2026-11-22
 

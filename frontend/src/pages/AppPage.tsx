@@ -668,7 +668,8 @@ export default function AppPage() {
     if (gp != null) fp.push({ label: 'GARCH', value: fmt(gp, 2) });
     const k = dig(analysis, 'nonlinear', 'zero_one_K');
     if (k != null) fp.push({ label: es ? 'caos K' : 'chaos K', value: fmt(k, 2) });
-    if (trace.summary.best_mase != null) fp.push({ label: es ? 'mejor MASE' : 'best MASE', value: fmt(trace.summary.best_mase, 2) });
+    // The fingerprint describes the series. Historical backtest ranks in trace.summary
+    // have a different scoring population from the final-block comparison in the rail.
   }
 
   const groups: ('Synthetic' | 'Real' | 'Control')[] = ['Synthetic', 'Real', 'Control'];
