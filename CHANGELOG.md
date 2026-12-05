@@ -5,6 +5,7 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 
 ## Unreleased
 
+- Qualify live DFA and baked Hurst interpretations in both languages as finite-sample estimates, preserving their values without identifying population memory, stationarity or mean reversion.
 - Adopt shared shell 0.26.4 and repository template 0.15.017 with executive schema 2.1.0, tracked-text and decoded notebook control-character checks, published comparison metadata, and test-session artifact baselines.
 - Represent unmeasured executive causes without invented percentages, preserving their bilingual explanations and the forecasting studies.
 - Preserve the canonical GPU artifact sandbox and add inherited adversarial adoption checks. This adoption does not claim to resolve the separately tracked navigation failures.

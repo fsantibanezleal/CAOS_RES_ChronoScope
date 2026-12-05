@@ -86,6 +86,9 @@ function LinePlot({ xs, series, title, subtitle, refLine, refLabel, height, xMar
 export default function AppPage() {
   const es = useShellLang() === 'es';
   const fmt = (v: number | null | undefined, nd = 3) => formatNumber(v, es ? 'es' : 'en', { digits: nd });
+  const finiteSampleNote = es
+    ? 'Estimaciones de muestra finita; no demuestran memoria poblacional ni estacionariedad.'
+    : 'Finite-sample estimates; they do not establish population memory or stationarity.';
   const [nav, setNav] = useState<AtlasNav>(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(ATLAS_NAV_KEY) ?? 'null') as Partial<AtlasNav> | null;
@@ -348,17 +351,15 @@ export default function AppPage() {
         <div className="cs-panel-t">{es ? 'Memoria y escalamiento (en vivo)' : 'Memory and scaling (live)'}</div>
         <p>DFA α = <b>{fmt(alpha, 3)}</b>{' '}
           {alpha != null && (
-            <span className={`cs-badge ${Math.abs(alpha - 0.5) < 0.1 ? 'ok' : 'warn'}`}>
-              {alpha < 0.45 ? (es ? 'anti-persistente' : 'anti-persistent')
-                : alpha > 1.2 ? (es ? 'no estacionaria (tipo caminata)' : 'non-stationary (walk-like)')
-                : alpha > 0.55 ? (es ? 'memoria persistente' : 'persistent memory')
-                : (es ? 'sin memoria larga (~ruido)' : 'no long memory (~noise)')}
+            <span className="cs-badge">
+              {es ? 'Estimación de escalamiento en muestra finita' : 'Finite-sample scaling estimate'}
             </span>
           )}
         </p>
         <p className="cs-panel-sub">{es
-          ? 'α~0,5 ruido blanco · ~1 ruido 1/f · ~1,5 caminata aleatoria. Para fGn H=α; el vínculo ARFIMA es d = H − 0,5.'
-          : 'α~0.5 white noise · ~1 pink noise · ~1.5 random walk. For fGn H=α; the ARFIMA link is d = H − 0.5.'}</p>
+          ? 'Referencias de escala: α~0,5 ruido blanco · ~1 ruido 1/f · ~1,5 caminata aleatoria. Para fGn H=α; el vínculo ARFIMA es d = H − 0,5.'
+          : 'Scaling references: α~0.5 white noise · ~1 pink noise · ~1.5 random walk. For fGn H=α; the ARFIMA link is d = H − 0.5.'}</p>
+        <p className="cs-panel-sub">{finiteSampleNote}</p>
       </div>
       {mode === 'baked' && bakedStationarity && (
         <div className="cs-panel">
@@ -396,7 +397,7 @@ export default function AppPage() {
       {mode === 'baked' && (bakedNonlinear || bakedFractal) && (
         <div className="cs-panel">
           <div className="cs-panel-t">{es ? 'No linealidad, fractales y caos (precalculado)' : 'Nonlinearity, fractals and chaos (baked)'} <span className="cs-badge replay">{es ? 'reproducción' : 'replay'}</span></div>
-          {bakedFractal && <p>Hurst R/S = <b>{fmt(bakedFractal.hurst?.rs, 3)}</b> · DFA α = <b>{fmt(bakedFractal.hurst?.dfa_alpha, 3)}</b> · {es ? 'Estimaciones de muestra finita; no demuestran memoria poblacional ni estacionariedad.' : bakedFractal.hurst?.interpretation}</p>}
+          {bakedFractal && <p>Hurst R/S = <b>{fmt(bakedFractal.hurst?.rs, 3)}</b> · DFA α = <b>{fmt(bakedFractal.hurst?.dfa_alpha, 3)}</b> · {finiteSampleNote}</p>}
           {bakedNonlinear && !bakedNonlinear.skipped && (
             <><p>0-1 K = <b>{fmt(bakedNonlinear.zero_one_K, 3)}</b> · λ₁ = <b>{fmt(bakedNonlinear.largest_lyapunov, 4)}</b>{' '}
               <span className={`cs-badge ${bakedNonlinear.likely_chaotic ? 'warn' : 'ok'}`}>
