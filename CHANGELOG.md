@@ -5,12 +5,23 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 
 ## Unreleased
 
+## [0.27.002] - 2026-12-05
+
+### Fixed
+
 - Qualify live DFA and baked Hurst interpretations in both languages as finite-sample estimates, preserving their values without identifying population memory, stationarity or mean reversion.
+
+### Changed
+
+- Advance the software patch identity after the exposed 0.27.001 deployment; retain the published technical report 0.27.001, notebooks, numerical artifacts and their original provenance.
+
+## [0.27.001] - 2026-12-05
+
+This state was exposed on the canonical app at main `284d68cf` on 5 December before final browser and visual admission. It did not include the DFA/Hurst wording correction in 0.27.002.
+
 - Adopt shared shell 0.26.4 and repository template 0.15.017 with executive schema 2.1.0, tracked-text and decoded notebook control-character checks, published comparison metadata, and test-session artifact baselines.
 - Represent unmeasured executive causes without invented percentages, preserving their bilingual explanations and the forecasting studies.
 - Preserve the canonical GPU artifact sandbox and add inherited adversarial adoption checks. This adoption does not claim to resolve the separately tracked navigation failures.
-
-## [0.27.001] - 2026-12-05
 
 - Correct scale-dependent diagnostic results and define exact-constant outcomes through the published ForecastScope 0.1.5 provider; keep retained studies bound to their original implementations.
 - Revalidate affected analysis workflows and refresh the bilingual curriculum against the patched public provider.
