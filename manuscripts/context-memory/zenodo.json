@@ -10,13 +10,19 @@
         "affiliation": "CAOS open-research programme, Santiago, Chile"
       }
     ],
-    "description": "<p>This study evaluates temporally validated combinations of five local forecast experts on eligible M4 Weekly and M3 Monthly series. The protocol retains complete historical validation and reserved-origin forecasts. Validated mixtures improve mean MASE relative to the recency-only control on both collections. AutoTheta retains lower monthly mean MASE and lower mean interval score in both collections.</p>",
+    "description": "<p>Forecast combinations estimate which past expert errors remain relevant at a new origin. We compare a fixed context-weighted rule with two variants whose parameters are selected using causally completed historical validation blocks. The original fifteen-case result remains unfavorable for fixed ContextMemory. In a separate external comparison, ValidationMix has mean series MASE 0.2855 versus RecencyMean's 0.3109 on 294 eligible M4 Weekly series, and 0.8993 versus 0.9085 on 1,422 unique M3 Monthly series. Exploratory paired-series bootstrap intervals for the respective differences are [-0.033914,-0.017227] and [-0.013176,-0.005173]. The monthly mean gain does not imply that most series improve: only 589 of 1,422 have strictly lower MASE than RecencyMean. AutoTheta retains lower monthly point error and lower interval score in both collections. All combinations share five local experts and at most twelve completed historical origins. Historical candidate evaluation excludes outcomes unavailable at its own query, followed by a final refit on completed outer-prefix memory. The regularized simplex solver enumerates every nonempty expert face; its mathematical uniqueness does not imply predictive superiority. The retained 53,148 full-precision method-origin paths support independent metric rescoring and reconstruction of the stored weighted mixtures. Expert training and external comparator fitting are separate operations. The uncertainty analysis preserves series as the resampling unit and is explicitly post hoc, unadjusted and conditional on the admitted collections. These bounded results support temporally validated combinations relative to their recency control; they do not establish priority for contextual weighting, an isolated causal benefit of its kernel, calibrated prediction intervals or population-wide superiority.</p><p>Source code, data and reproducible computational records: https://github.com/fsantibanezleal/CAOS_RES_ChronoScope .</p>",
     "keywords": [
       "time-series forecasting",
-      "reproducibility",
       "forecast combination",
-      "benchmark",
-      "uncertainty"
+      "contextual memory",
+      "temporal validation",
+      "regularized simplex solver",
+      "MASE",
+      "M4 Weekly",
+      "M3 Monthly",
+      "AutoTheta",
+      "paired-series bootstrap",
+      "reproducibility"
     ],
     "license": "cc-by-4.0",
     "language": "eng",
@@ -26,7 +32,162 @@
         "relation": "isSupplementedBy",
         "identifier": "https://github.com/fsantibanezleal/CAOS_RES_ChronoScope",
         "resource_type": "software"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/j.ijforecast.2019.02.011",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1007/s10994-018-05774-y",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/j.ijforecast.2006.03.001",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.5281/zenodo.4656522",
+        "resource_type": "dataset"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.5281/zenodo.4656298",
+        "resource_type": "dataset"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1057/jors.1969.103",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/0169-2070(89)90012-5",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/S1574-0706(05)01004-9",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1111/j.1468-0084.2008.00541.x",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/S0893-6080(05)80023-1",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1111/j.1468-0262.2007.00785.x",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1198/TECH.2009.08104",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2205.04216",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2601.09999",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1111/j.1468-0262.2006.00718.x",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/S0169-2070(00)00065-0",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/j.ins.2011.12.028",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/j.csda.2017.11.003",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.48550/arXiv.2105.06643",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/S0169-2070(00)00057-1",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1016/j.ijforecast.2019.04.014",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "cites",
+        "identifier": "10.1198/016214506000001437",
+        "resource_type": "publication-article"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.5281/zenodo.21508920",
+        "resource_type": "publication-preprint"
+      },
+      {
+        "relation": "references",
+        "identifier": "10.5281/zenodo.23874816",
+        "resource_type": "publication-report"
+      },
+      {
+        "relation": "isSupplementedBy",
+        "identifier": "10.5281/zenodo.23875114",
+        "resource_type": "software"
       }
+    ],
+    "references": [
+      "P. Montero-Manso et al., FFORMA: Feature-based forecast model averaging. International Journal of Forecasting, 2020. https://doi.org/10.1016/j.ijforecast.2019.02.011.",
+      "V. Cerqueira et al., Arbitrage of forecasting experts. Machine Learning, 108, 913-944, 2019. https://doi.org/10.1007/s10994-018-05774-y.",
+      "R. J. Hyndman and B. Billah, Unmasking the Theta method. International Journal of Forecasting, 2003. https://robjhyndman.com/papers/Theta.pdf.",
+      "R. J. Hyndman and A. B. Koehler, Another look at measures of forecast accuracy. International Journal of Forecasting, 2006. https://doi.org/10.1016/j.ijforecast.2006.03.001.",
+      "R. Godahewa et al., M4 Weekly Dataset, Monash Forecasting Repository, version 3. https://doi.org/10.5281/zenodo.4656522.",
+      "R. Godahewa et al., M3 Monthly Dataset, Monash Forecasting Repository, version 3. https://doi.org/10.5281/zenodo.4656298.",
+      "Nixtla, StatsForecast model implementation documentation. https://nixtlaverse.nixtla.io/statsforecast/src/core/models.html.",
+      "J. M. Bates and C. W. J. Granger, The combination of forecasts. Operational Research Quarterly, 20, 451-468, 1969. https://doi.org/10.1057/jors.1969.103.",
+      "R. T. Clemen, Combining forecasts: A review and annotated bibliography. International Journal of Forecasting, 5, 559-583, 1989. https://doi.org/10.1016/0169-2070(89)90012-5.",
+      "A. Timmermann, Forecast combinations. Handbook of Economic Forecasting, 1, 135-196, 2006. https://doi.org/10.1016/S1574-0706(05)01004-9.",
+      "J. Smith and K. F. Wallis, A simple explanation of the forecast combination puzzle. Oxford Bulletin of Economics and Statistics, 71, 331-355, 2009. https://doi.org/10.1111/j.1468-0084.2008.00541.x.",
+      "D. H. Wolpert, Stacked generalization. Neural Networks, 5, 241-259, 1992. https://doi.org/10.1016/S0893-6080(05)80023-1.",
+      "L. Breiman, Stacked regressions. Machine Learning, 24, 49-64, 1996. https://statistics.berkeley.edu/sites/default/files/tech-reports/367.pdf.",
+      "B. E. Hansen, Least squares model averaging. Econometrica, 75, 1175-1189, 2007. https://doi.org/10.1111/j.1468-0262.2007.00785.x.",
+      "A. E. Raftery, M. Kárný and P. Ettler, Online prediction under model uncertainty via dynamic model averaging: Application to a cold rolling mill. Technometrics, 52, 52-66, 2010. https://doi.org/10.1198/TECH.2009.08104.",
+      "X. Wang, R. J. Hyndman, F. Li and Y. Kang, Forecast combinations: An over 50-year review. arXiv:2205.04216, 2022. https://arxiv.org/abs/2205.04216.",
+      "C.-A. Liu and A. L. Vasnev, Corrected forecast combinations. arXiv:2601.09999v2, 25 September 2026. https://arxiv.org/abs/2601.09999v2.",
+      "R. Giacomini and H. White, Tests of conditional predictive ability. Econometrica, 74, 1545-1578, 2006. https://doi.org/10.1111/j.1468-0262.2006.00718.x.",
+      "L. J. Tashman, Out-of-sample tests of forecasting accuracy: An analysis and review. International Journal of Forecasting, 16, 437-450, 2000. https://doi.org/10.1016/S0169-2070(00)00065-0.",
+      "C. Bergmeir and J. M. Benítez, On the use of cross-validation for time series predictor evaluation. Information Sciences, 191, 192-213, 2012. https://doi.org/10.1016/j.ins.2011.12.028.",
+      "C. Bergmeir, R. J. Hyndman and B. Koo, A note on the validity of cross-validation for evaluating autoregressive time series prediction. Computational Statistics & Data Analysis, 120, 70-83, 2018. https://doi.org/10.1016/j.csda.2017.11.003.",
+      "R. Godahewa, C. Bergmeir, G. I. Webb, R. J. Hyndman and P. Montero-Manso, Monash time series forecasting archive. arXiv:2105.06643, 2021. https://arxiv.org/abs/2105.06643.",
+      "S. Makridakis and M. Hibon, The M3-Competition: Results, conclusions and implications. International Journal of Forecasting, 16, 451-476, 2000. https://doi.org/10.1016/S0169-2070(00)00057-1.",
+      "S. Makridakis, E. Spiliotis and V. Assimakopoulos, The M4 Competition: 100,000 time series and 61 forecasting methods. International Journal of Forecasting, 36, 54-74, 2020. https://doi.org/10.1016/j.ijforecast.2019.04.014.",
+      "T. Gneiting and A. E. Raftery, Strictly proper scoring rules, prediction, and estimation. Journal of the American Statistical Association, 102, 359-378, 2007. https://doi.org/10.1198/016214506000001437.",
+      "J. Demšar, Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7, 1-30, 2006. https://jmlr.org/papers/v7/demsar06a.html.",
+      "F. X. Diebold, Comparing predictive accuracy, twenty years later: A personal perspective on the use and abuse of Diebold-Mariano tests. PIER Working Paper 12-035, 2012. https://economics.sas.upenn.edu/sites/default/files/filevault/12-035.pdf.",
+      "S. Boyd and L. Vandenberghe, Convex optimization. Cambridge University Press, 2004. https://web.stanford.edu/~boyd/cvxbook/."
     ],
     "publication_date": "2026-11-11",
     "version_notes": "Adds temporal selection derivations, full source and origin accounting, paired case-level uncertainty, measured worker timings and a reproducible standalone manuscript build."

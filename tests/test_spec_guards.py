@@ -24,6 +24,13 @@ def run(script: str, *args: str) -> subprocess.CompletedProcess:
 
 SECTIONS = ("Problem and non-goals", "Research basis", "Sizing and contracts", "Technology and versions", "Resources",
             "Lanes", "Method ladder", "Cases", "Oracles", "Deploy driver", "Risks and kill criteria", "ADR fit")
+VISUALIZATION_CATALOG = ("| id | question | data contract | kind | interactions | linked views | placement |\n|---|---|---|---|---|---|---|\n"
+                        "| V1 | System question | test.trace/v1 | System: 2D compartments | Select and inspect | V3 and V4 | App |\n"
+                        "| V2 | Transition question | test.trace/v1 | Inapplicable physical asset because model is abstract; replacement transition | Inspect transition equation and current rate | V1 and V5 | App |\n"
+                        "| V3 | Phase question | equations and trace | Domain phase plane | Hover and scrub | V1 and V4 | App |\n"
+                        "| V4 | Dynamics question | test.trace/v1 | State dynamics | Hover and scrub | V1 and V3 | App |\n"
+                        "| V5 | Method question | Euler step trace | Integration method at work | Step and inspect residual | V1 and V3 | App |\n"
+                        "| V6 | Comparison question | paired solver artifact | Shared axis comparison | Select and inspect delta | V3 and V4 | App |\n")
 RESEARCH = ("- Doe 1927, https://doi.org/10.1098/rspa.1927.0118\n- Miller 2012, doi 10.1007/s11538-012-9749-6\n"
             "- Roe 2000, https://doi.org/10.1137/S0036144500371907\n\nUNVERIFIED: none\n")
 RESOURCES = ("| stage | memory | disk | time | where it runs |\n|---|---|---|---|---|\n"
@@ -57,6 +64,8 @@ def sdd_text(research: str = RESEARCH, resources: str = RESOURCES, skip: str = "
             continue
         body = {"Research basis": research, "Resources": resources, "Method ladder": ladder}.get(name, "text\n")
         out.append(f"## {name}\n\n{body}\n")
+        if name == "Sizing and contracts":
+            out.append(f"## Visualization catalog\n\n{VISUALIZATION_CATALOG}\n")
         if name == brief_after and brief is not None:
             out.append(f"## Executive brief\n\n{brief}\n")
         if name == "Oracles" and beyond is not None:
@@ -513,15 +522,18 @@ def example_data() -> dict:
 
 
 def executive_tree(tmp: Path, data: dict | None = None, *, schema: bool = True, svgs: bool = True) -> Path:
-    """The executive view of a throwaway tree: the example's file (or ``data``), its three SVG files under
+    """The executive view of a throwaway tree: the example's file (or ``data``), its declared SVG files under
     frontend/public/ and the shell's schema as npm ci installs it."""
     data = example_data() if data is None else data
     put(tmp, EXEC, json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     if svgs:
         for ill in example_data()["illustrations"].values():
-            target = tmp / "frontend" / "public" / ill["file"]
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes((ROOT / "frontend" / "public" / ill["file"]).read_bytes())
+            paths = ill["file"].values() if isinstance(ill["file"], dict) else (ill["file"],)
+            # Copy committed assets; malformed or missing paths in mutated data are judged by the guard.
+            for name in paths:
+                target = tmp / "frontend" / "public" / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes((ROOT / "frontend" / "public" / name).read_bytes())
     if schema:
         src = ROOT / SCHEMA_REL
         assert src.is_file(), f"{SCHEMA_REL} is absent: run npm ci in frontend/ (the shell's schema is the contract under test)"
@@ -561,9 +573,24 @@ def test_view_the_example_passes(tmp_path):
     assert r.returncode == 0, r.stdout
 
 
+def test_view_shared_illustration_paths_remain_supported(tmp_path):
+    data = example_data()
+    for illustration in data["illustrations"].values():
+        if isinstance(illustration["file"], dict):
+            illustration["file"] = illustration["file"]["en"]
+    r = view_run(tmp_path, data)
+    assert r.returncode == 0, r.stdout
+
+
 def test_view_the_real_repository_passes():
     r = run("check_sdd.py", str(ROOT))
     assert r.returncode == 0 and "check_sdd: OK" in r.stdout, r.stdout
+
+
+def test_adversarial_visualization_catalog_requires_each_kind_once(tmp_path):
+    text = sdd_text().replace(VISUALIZATION_CATALOG, VISUALIZATION_CATALOG.replace("| V5 |", "| V4 |", 1))
+    r = run("check_sdd.py", str(sdd_tree(tmp_path, validation=GOOD_VALIDATION, sdd=text)))
+    assert r.returncode == 1 and "missing V5" in r.stdout and "lists V4 2 times" in r.stdout, r.stdout
 
 
 def test_view_the_example_is_a_frame_of_the_problem_space_with_sourced_links():
@@ -598,10 +625,10 @@ def test_view_a_schema_of_the_old_version_is_refused(tmp_path):
     tree = view_tree(tmp_path)
     schema = tree / SCHEMA_REL
     doc = json.loads(schema.read_text(encoding="utf-8"))
-    doc["title"] = doc["title"].replace("2.0.0", "1.0.0")
+    doc["title"] = doc["title"].replace("2.1.0", "2.0.0")
     schema.write_text(json.dumps(doc), encoding="utf-8")
     r = run("check_sdd.py", str(tree))
-    assert r.returncode == 1 and "2.0.0" in r.stdout and "npm ci" in r.stdout, r.stdout
+    assert r.returncode == 1 and "2.1.0" in r.stdout and "npm ci" in r.stdout, r.stdout
 
 
 @pytest.mark.parametrize("path,value,expected", [
@@ -642,17 +669,24 @@ def test_view_a_sub_tab_below_its_floor_fails(tmp_path, path, floor):
 
 
 @pytest.mark.parametrize("name", ILLUSTRATIONS)
-def test_view_a_missing_illustration_file_is_named(tmp_path, name):
+@pytest.mark.parametrize("lang", ("en", "es"))
+def test_view_a_missing_illustration_file_is_named(tmp_path, name, lang):
     tree = view_tree(tmp_path)
-    (tree / "frontend" / "public" / example_data()["illustrations"][name]["file"]).unlink()
+    reference = example_data()["illustrations"][name]["file"]
+    filename = reference[lang] if isinstance(reference, dict) else reference
+    (tree / "frontend" / "public" / filename).unlink()
     r = run("check_sdd.py", str(tree))
     assert r.returncode == 1 and f"illustrations.{name}.file" in r.stdout and "does not exist" in r.stdout, r.stdout
 
 
-def test_view_an_illustration_per_language_is_checked_for_each_language(tmp_path):
-    data = changed(["illustrations", "pain", "file"], {"en": "executive/pain.svg", "es": "executive/pain-es.svg"})
+@pytest.mark.parametrize("lang", ("en", "es"))
+def test_view_an_illustration_per_language_is_checked_for_each_language(tmp_path, lang):
+    reference = example_data()["illustrations"]["pain"]["file"]
+    paths = dict(reference) if isinstance(reference, dict) else {"en": reference, "es": reference}
+    paths[lang] = f"executive/missing-{lang}.svg"
+    data = changed(["illustrations", "pain", "file"], paths)
     r = view_run(tmp_path, data)
-    assert r.returncode == 1 and "illustrations.pain.file.es" in r.stdout, r.stdout
+    assert r.returncode == 1 and f"illustrations.pain.file.{lang}" in r.stdout, r.stdout
 
 
 def test_view_an_illustration_that_is_not_an_svg_with_a_viewbox_fails(tmp_path):
@@ -1563,3 +1597,20 @@ def test_ci_budget_a_pytest_install_on_a_line_of_its_own_is_not_a_test_run(tmp_p
 def test_ci_budget_a_second_line_of_a_block_is_judged_too(tmp_path):
     r = run("check_ci_budget.py", str(ci_block(tmp_path, ["python -m pytest tests/adversarial -q", "python -m pytest -q"])))
     assert r.returncode == 1 and "tests run locally" in r.stdout, r.stdout
+
+
+def test_adversarial_unknown_cause_weights_need_substantive_bilingual_notes(tmp_path):
+    data = example_data()
+    cause = data['pain']['causes'][0]
+    cause['weight'] = None
+    cause['weight_note'] = {
+        'en': 'No causal share has been measured for this source population.',
+        'es': 'No se ha medido una proporción causal para esta población de origen.'}
+    good = view_run(tmp_path / 'good', data)
+    assert good.returncode == 0, good.stdout
+    cause['weight_note']['es'] = 'Unknown'
+    bad = view_run(tmp_path / 'bad', data)
+    assert bad.returncode == 1 and 'weight_note.es' in bad.stdout, bad.stdout
+    del cause['weight_note']
+    absent = view_run(tmp_path / 'absent', data)
+    assert absent.returncode == 1 and 'weight_note' in absent.stdout, absent.stdout

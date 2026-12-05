@@ -1,0 +1,258 @@
+{
+  "schema": "chronoscope-notebook-execution-v1",
+  "state": "passed",
+  "recorded_utc": "2026-11-29T22:58:25.173491+00:00",
+  "completed_utc": "2026-11-29T22:55:20.453532+00:00",
+  "app_version": "0.27.001",
+  "provider_version": "0.1.5",
+  "notebooks": [
+    {
+      "path": "notebooks/en/01-forecast-decisions/01-baseline.ipynb",
+      "sha256": "3aadabad3c725271e465be7bd1f9a2ff34af60cfaea8d1b3d0d5dbc7d5602c7b",
+      "source_sha256": "da480bcf1294da5469f83ed51b931a2f425cbccea156a33877e084d954fec246",
+      "outputs_sha256": "6be242be93b83dd9ab7416a30bd8e315de34e6a02c6f42054d900cbbe691ca38",
+      "code_cells": 7,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/en/01-forecast-decisions/02-seasonal-phase.ipynb",
+      "sha256": "7ca23cf2772e40b0a532ad289e16e9b0d87a53ef813007394b754cbf37850bba",
+      "source_sha256": "b90797cbb1a98852a17dadb98fa1d1537bb4821388339c8400d4ba113246f789",
+      "outputs_sha256": "b059850f160c417e17382b333670d2fcadcdb6429826a07c7ac78fa79faf0e66",
+      "code_cells": 9,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/en/01-forecast-decisions/03-model-comparison.ipynb",
+      "sha256": "260b0f666b8c4a2ded5c9ffa6d52bcd955cb4379461806940befa18f2904bafd",
+      "source_sha256": "923bf18c4075ee85fe0b7a3810036a22ab96e4066a0df15582176bf2d175a954",
+      "outputs_sha256": "5dfa8fe946a740092d47ccbf1b764de04d21792c06b7da5764dad62c5f884215",
+      "code_cells": 12,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/en/01-forecast-decisions/04-context-memory.ipynb",
+      "sha256": "0ef2e14eb822eff76d434861b35087cf1577d9947292b8a027a849f83bb652d7",
+      "source_sha256": "d9c9f5ca9027959512bd966d6250cb58a41ca70e7774bf8f8eb8236bd519e443",
+      "outputs_sha256": "2d678aa7bd3ab872e8ea2f39da77c25c93775a5279be78e9eb3fb134ac719093",
+      "code_cells": 12,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/en/01-forecast-decisions/05-temporal-validation.ipynb",
+      "sha256": "c17b89570bed1149fefb3a99f6e8a0e54b497801968dcd029b30eb9dc5dd000b",
+      "source_sha256": "f28293262873dd00f1bb7fdf66a8ba94d6563d52085bbdf1ce37c915a555d493",
+      "outputs_sha256": "4d39a8d6d5b4bf37bf1dbb0e00a0b2a39e15504f3a5d7e5078709f5a4f9fab58",
+      "code_cells": 10,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/en/02-sequence-evidence/01-shape-patterns.ipynb",
+      "sha256": "34431116ab9248a6710e76551e60ade286b5f84fbcc28a2758c261d324d2b9f8",
+      "source_sha256": "e9659f28dd50a32c4711c25b442ae8e5d171130ffb176f42fd8a98db6875857c",
+      "outputs_sha256": "4c7bc79f8902fdf6264285328c8bf04e5bd4683b01b266eaf70f3f643963667e",
+      "code_cells": 9,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/en/02-sequence-evidence/02-complexity.ipynb",
+      "sha256": "522bc80f19f4d0bd8d8a9792afd9edc0fbed8c122a29d70ad49a23b4c10911f7",
+      "source_sha256": "9e210eb309ab2b5f8b39b51017f40aaccf51797b20a966d6d4a24aecabd48197",
+      "outputs_sha256": "876029a82465c7230ee9fc216ca726d3de3f3775a224f2f7f8127bed76f9e8e6",
+      "code_cells": 13,
+      "png_outputs": 5
+    },
+    {
+      "path": "notebooks/en/02-sequence-evidence/03-corpus-confirmation.ipynb",
+      "sha256": "e1d8b7dc29f69b4f737a290ea65c3899909dc7c23b0fe56d43144f31ce2d920f",
+      "source_sha256": "c772bfae4e62e308466b2bad8800da0d0554efdc167b4c8b4b8af106fde5a593",
+      "outputs_sha256": "6373d5cce7d6acabc75f7ba68ee1ffd786f7ab0bee0ec2c397fbd04aca435458",
+      "code_cells": 12,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/en/02-sequence-evidence/04-information-boundaries.ipynb",
+      "sha256": "003c16747508b0ce7dafbc1876b98366a0288bcde8ba0f2a99c19c549229adbd",
+      "source_sha256": "8ad1554c8c13cf258ffd0a103a4a8c2419dec1be9f539c9beeed0d498d02e94b",
+      "outputs_sha256": "ec93fe247d25bf020eab64f00203ddc21658dd487ceb9e2552296e49ed15cf49",
+      "code_cells": 14,
+      "png_outputs": 6
+    },
+    {
+      "path": "notebooks/es/01-forecast-decisions/01-baseline.ipynb",
+      "sha256": "f77b68a9e646772e11f308e0f1cecf7949b8a0ca09801982437b6ea4a910cd56",
+      "source_sha256": "5ba5ea46fb6ae208a211f221666df575361f6c7325a96d9678821f80645d6a0f",
+      "outputs_sha256": "4e848c88259d143e0815a41e524ac1d73150e9f11070edd4e218bc753ebd7d1b",
+      "code_cells": 7,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/es/01-forecast-decisions/02-seasonal-phase.ipynb",
+      "sha256": "eba9522bb5fc2e2b8c0a9bb6146663f99032826265fa0376127363b514b7adb8",
+      "source_sha256": "6938cb5f7804c350af87c904ddebd0b6df80eff61b5a600fd158101c7c64f934",
+      "outputs_sha256": "19706b8d44996bf327a7f2cc14bb5b0211cf4fb9137f03e214e1e29b2fa850ef",
+      "code_cells": 9,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/es/01-forecast-decisions/03-model-comparison.ipynb",
+      "sha256": "55c329fc85ac80bfe6f536d5d0e911a1f835cc9c49d4f322d76ca13dbdd8dc14",
+      "source_sha256": "8774474f4840231c8c8c61d9968998bd33bdfc047a369551d3952dac7de07a81",
+      "outputs_sha256": "178f8ce87ebd077d39d157fffa92326ae23ef15848448d5fb00f52ced9ef9026",
+      "code_cells": 12,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/es/01-forecast-decisions/04-context-memory.ipynb",
+      "sha256": "8e9ec08a34036d332c477e744a8ef74685410fbd651d96a4b6a777b84ebcb0e3",
+      "source_sha256": "191fe2630f9a6889840a653384cb7fc1a17737967b73023123862a4d4f4f7444",
+      "outputs_sha256": "77d3dfede73e7daafb5ec475fcba2ba44657351e76e6c01c37c9775901e5d8fc",
+      "code_cells": 12,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/es/01-forecast-decisions/05-temporal-validation.ipynb",
+      "sha256": "8a3b63d131b0d88681883b13694b7533cc12d02926f71ed10cb2fdf5a82434e7",
+      "source_sha256": "ddf1bcb52de78991931ad2fa584544bb234647d2e672a0375a9c25e5d75cd24a",
+      "outputs_sha256": "2281c0435c4a217b1cd1fa5b28b81fe739e6c1d1208f2ad4f9a32c88ef468f2e",
+      "code_cells": 10,
+      "png_outputs": 4
+    },
+    {
+      "path": "notebooks/es/02-sequence-evidence/01-shape-patterns.ipynb",
+      "sha256": "4b49bb3b0349ae620716e322ee114223a1be32ae53ef06591a7415e0ec6462cd",
+      "source_sha256": "56552bd35840afe91ee6572bfd77576342c1e8fd9f6dec42712d1bed9d407b99",
+      "outputs_sha256": "0122c84e8eddfde378522e04ef960830a622ceda8856a5291ddc0f38f306a995",
+      "code_cells": 9,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/es/02-sequence-evidence/02-complexity.ipynb",
+      "sha256": "07d48bbe4e2ca87dc6317eeb7767b919ab3fd4d7be2847e55504ba23af8f0b5a",
+      "source_sha256": "d613eab400e026fdbc3cb7ef9bf806525968a97e96533ebc5233550748a984e9",
+      "outputs_sha256": "74609f67e0b806a7d471d0aab63af611edfb0643d4bb36c3b208f26580ab5c4a",
+      "code_cells": 13,
+      "png_outputs": 5
+    },
+    {
+      "path": "notebooks/es/02-sequence-evidence/03-corpus-confirmation.ipynb",
+      "sha256": "8bcd994179e797721ffc10a6658271ac4c8ca1b308ececa4d2dc5bf5a260f5a5",
+      "source_sha256": "25d0ac98a5f01b65d16e78134564989d1388927a913f46f9a14b3302751fec75",
+      "outputs_sha256": "7b5abe634c888433f9eff488d65fc0bd01baa49247783d7940629484e968d76b",
+      "code_cells": 12,
+      "png_outputs": 3
+    },
+    {
+      "path": "notebooks/es/02-sequence-evidence/04-information-boundaries.ipynb",
+      "sha256": "723300698ea0cacf1cf3da247e1abd08c1d6033a7caedc0bdad6778b3d901722",
+      "source_sha256": "8e4eded15a5a308e781d8544e813db5375ca1caf343078e35ef21b4c059b0076",
+      "outputs_sha256": "5450ac4f2942f3bd2aaefb8448943439dfb1171d8ac0cc774e06c3d3872110a3",
+      "code_cells": 14,
+      "png_outputs": 6
+    }
+  ],
+  "inputs_sha256": {
+    "VERSION": "46b985533ec28e6531cf19a97925b6659a85a1a5e6884854a4e3936ffb6090e9",
+    "data-pipeline/engine/notebook_browser.py": "83c06026e022cfe9e3937cd86d794f75ba6ad506aaeda4c032768a089f455197",
+    "data-pipeline/engine/notebook_reference.py": "d77883a001ced0d4cfab7068f9f56bc92407bbb985c537d7c5cf2de25cab139d",
+    "data/derived/BRKV_level_shift/analysis.json": "7b1ad6ee72fe2be02a0a78d18b3804dbc6c06a782ebe6f3208048ed911966108",
+    "data/derived/TRND_seasonal/trace.json": "efa0106cc9db75da694a972d160c3dcaf03ed4eb009b1c09ebd89b046d1d4244",
+    "data/derived/combinations/m4_weekly/T1.json": "f5c70f52993eeb100b40c030079e104cc7b72f679050d4328284cae39d6ca63d",
+    "data/derived/forecastability.json": "183d9023a86e8449c567615389dda7e6909b6d68bbb46eb2ea46f9d3aad7b5ce",
+    "data/derived/fresh-reevaluation.json": "8b49b2fe6298bede97a209ac117389152bf1859d78e0006a96e8521ac02a16a1",
+    "data/derived/manifests/index.json": "205590188d62b347afa1b3bb146b82054c74159966cc5bdbb897032066638c86",
+    "data/derived/readiness.json": "2c5962caa99a1d4a8e9fd882883f105f476479eb2285173aaa3b0d27fa38923b",
+    "data/derived/reevaluation.json": "08a79bd6ac4b0d678298c2f0c3a3befdf4ca06e82921e051c12ac3b5214bf17c",
+    "data/derived/validated-combinations.json": "a2cbce54e080d1938b32b9232bd6a721159ed3cd347bffb4b144e8089dc265da",
+    "data/examples/electricity_sample.csv": "856a9c2030517c29931787f26753a1f54894f5daa9c4bbb9db2108a501e2d863",
+    "docs/contracts/catalog.md": "867d58642d93ad3df83ee1b29207549f2ccafb0050291995f92332d9b17477e8",
+    "docs/research/browser-linear/confirmation-v1/results.json": "4007cbcc400a60302486109899aea53ebe4aaa8bcd7a5e8092e41f3af048d9ff",
+    "docs/research/browser-linear/v1/results.json": "7e726e6dcb5ec15efba997120781da2f9bfa968d5317b360a8cf8b180cf0920d",
+    "docs/validation/base-adoption-2026-11-22/forecastscope-parity.json": "9cc5ab624753cdf82b7cd6755a7c359ca22dc3c0f76dbf8f38ddc4469d1b9267",
+    "docs/validation/base-adoption-2026-11-22/forecastscope-provider.json": "d01df8023dbbe22fd4b78f6b18ead96f0ba9092f9f4ee16c4c716766be0b59c8",
+    "frontend/public/models/nlinear.json": "60e999e7e39231a6c69243b448bb0e971f2ec9d8d12a1238eece79a0f0e18404",
+    "frontend/public/models/nlinear.onnx": "621265165211f756cff537adee364b9790c34ced567bc2a5087513360e1f69f6",
+    "notebooks/requirements.txt": "be44b0d6f2dabc9e1bf341a44bcb32bbee2280fe60fac8f5904d7ed9755e6ded",
+    "scripts/confirm_browser_calibration.py": "3a5dbeb9d62c4bb275fb303b70e5e7558b31e3bd3bed9706faa120492de88737",
+    "scripts/evaluate_browser_linear.py": "f47403898761c86dd60084d883880adc19b540da5b6b18091cbcb356f2393a09",
+    "scripts/train_nlinear_onnx.py": "a9c16efb61ad34342d40f7fed4f7dfc2f8f06e330255cb97a4c06facf8fca28c",
+    "scripts/unit_constants.json": "f2ed9dcc511bcd9e70dc9e97f1543d12f05bd404af8a0e071b7e05a23245cd8a"
+  },
+  "authoring_sources_sha256": {
+    "scripts/build_baseline_lesson.py": "e7c57c1ff631498dc7ce494321d6165541086745a886773e8092b022ca3cb79c",
+    "scripts/build_lesson_quality.py": "c1058b8899ea4f291a9d65b8798a2c3790e9eff815a6c43a9d578a73afbba329",
+    "scripts/build_lessons.py": "97b0ee49680ea923313c427b7d2177fe24f8e55eed36d861e2ed6757b7c5cc15",
+    "scripts/build_research_lessons.py": "584ddebfe033a20cb5f551045509b4e43e1e5ea95e2f87ec951fa5eaaf89f74f",
+    "scripts/build_validation_lesson.py": "03a47d1bde7d275cec36815dedc73903addceb7932c67ee85474827d0c8c9ffd",
+    "scripts/build_workflow_lesson.py": "4a7ca71232fcd135e9331a2fddbf50cfeb711f04ddcbd82b2a1052db37a56524"
+  },
+  "narrative_templates_sha256": {
+    "docs/lessons/en/01-baseline.md": "ba670c01868c1ac600796d8c8cda3cdf2f92e583af4aab0b9935a726e7003cb9",
+    "docs/lessons/en/01-information-boundaries.md": "f6c2a8fd56e1724b0840808e280629e9c353a8c2d519e54025d26c19fbd55bb5",
+    "docs/lessons/en/02-seasonal-phase.md": "04b2a648e3de2e964c08ed248afb5d202c1d8a8778dc11b30b843c6a48eb5bf7",
+    "docs/lessons/en/03-model-comparison.md": "d98b20e1891ebdec46c8c9ef11e558d6e1557fc420b40aa03b15e0599fae8d1a",
+    "docs/lessons/en/04-context-memory.md": "73b7eb5a7b4dacf5a30d61049504d2aa206cdaa5386914e93ad3beec96564f83",
+    "docs/lessons/en/research/01-shape-patterns.md": "f63bf97daa15bfadd86e2d6b61c54e7db5e9855d40c1001f5f3b0090604f8eea",
+    "docs/lessons/en/research/02-complexity.md": "7b204f13cea62a7fac9bdc895cea5f5d5782558905320024eb8b1ce350d345bf",
+    "docs/lessons/en/research/03-corpus-confirmation.md": "33911ff5ee95c5275a855c845fc6983a287b23aeb26c325e97c61f16364086e6",
+    "docs/lessons/es/01-baseline.md": "8e928955735f930115b42adebc017a0d0b2a63ca2d3329205426e3d99518b0f4",
+    "docs/lessons/es/01-information-boundaries.md": "31cc9bd1766ed332e55d2d6201b2443183ba2b1f42ef53c4e522e2b4e585e006",
+    "docs/lessons/es/02-seasonal-phase.md": "afb743bd1a5ddc28929eb72b4a6a9b8848841a60da219cfa4da3c4e22aeb4662",
+    "docs/lessons/es/03-model-comparison.md": "42b754ca197a8b406047248a8137c8cf5cc7b0ba06a703840d8dd3e9500aad9a",
+    "docs/lessons/es/04-context-memory.md": "e455b145892f9e5f4db3f1ea8f57693f41ee93c7f85e149f4c686ba69d614001",
+    "docs/lessons/es/research/01-shape-patterns.md": "681f8b03781f732ab71a01286977824bb62e2295b78a2011d06a248abaac0d11",
+    "docs/lessons/es/research/02-complexity.md": "0bf297076147942527cbca64775ae62377d95fda78ef7284a83831f42411ca42",
+    "docs/lessons/es/research/03-corpus-confirmation.md": "9f4f82193c9b504314410c2931caa33d7a792e61d796a93cb21ff94ff4d71b5b"
+  },
+  "execution": {
+    "initial_in_place": {
+      "notebooks": 18,
+      "exit_code": 0,
+      "log": "notebook-execution.log",
+      "log_sha256": "ef6342040a4c2cab18f471f0d8495191dfa596e81206ee0346a950860c15fa03"
+    },
+    "reviewed_display_corrections": {
+      "notebooks": 7,
+      "exit_code": 0,
+      "log": "notebook-final-display.log",
+      "log_sha256": "f8f6df8a8dd1db8f9f2ba042ecbaa80479a8a45aa7a1f23cbf3f233e5c89c640"
+    },
+    "final_spanish_tick_correction": {
+      "notebooks": 1,
+      "exit_code": 0,
+      "log": "notebook-es-display-final.log",
+      "log_sha256": "c946357ab2b00932952d94119793e8523285a6af15e84f9e184fd811b986e599"
+    },
+    "final_full_isolated_check": {
+      "notebooks": 18,
+      "exit_code": 0,
+      "log": "notebook-final-check.log",
+      "log_sha256": "02ba1d67fcbdbea681285599103bc932b49304bd90b73f57245aae73fff60716",
+      "writes_to_source": false
+    }
+  },
+  "runtime": {
+    "lesson_python": "3.12.15",
+    "native_reference_python": "3.12.3",
+    "forecastscope": "0.1.5",
+    "preqts": "0.3.0",
+    "reference_models": [
+      "NLinear",
+      "DLinear",
+      "NHITS",
+      "Chronos-Bolt",
+      "Chronos-2",
+      "TimesFM-2.5",
+      "TiRex-2"
+    ],
+    "reference_execution": "Actual revision-pinned fits/inferences in both model-comparison lessons; no retained-forecast substitution."
+  },
+  "review_scope": "All18 full current files passed a complete final fresh-kernel isolated invocation. Independent teaching/source reading, per-section prose floors and72 actual figures are separate reader checks. Baseline lessons call PreqTS directly; declared dependency metadata does not imply each lesson calls ForecastScope.",
+  "previous_execution_receipt": {
+    "git_commit": "7ae86e855450ef175e426092f22bb4614a7cd3c8",
+    "path": "docs/validation/base-adoption-2026-11-22/notebooks.json",
+    "sha256": "17e5628a37d5a8f15c5ad1f24d4e7d1beefaa3300ce04088dc4247f4d37bc595",
+    "scope": "Historical0.27.000/ForecastScope0.1.4 execution receipt; not current acceptance."
+  },
+  "candidate_manifest_sha256": "ecd44fb7fd6975e98e93ece884e8fa8f84f96f20d3e111db013db8dd8130b53b"
+}

@@ -1,0 +1,65 @@
+.cs-implementation-architecture {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5rem minmax(0, 1fr) 1.5rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.cs-implementation-architecture__node {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 4.5rem;
+  padding: 1rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  font-size: max(1rem, 16px);
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.cs-implementation-architecture > .cs-implementation-architecture__connector {
+  display: block;
+  justify-self: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--color-accent);
+}
+
+.cs-implementation-contracts {
+  min-width: 46rem;
+  font-size: max(0.875rem, 14px);
+}
+
+.cs-implementation-contracts th,
+.cs-implementation-contracts td {
+  vertical-align: top;
+}
+
+.cs-implementation-contracts td:last-child {
+  min-width: 16rem;
+  font-family: inherit;
+}
+
+.cs-implementation-contracts code {
+  font-size: 1em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Match the shared shell's compact breakpoint; labels remain unscaled text. */
+@media (max-width: 760px) {
+  .cs-implementation-architecture {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cs-implementation-architecture > .cs-implementation-architecture__connector {
+    transform: rotate(90deg);
+  }
+}

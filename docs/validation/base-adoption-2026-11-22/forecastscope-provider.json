@@ -1,0 +1,104 @@
+{
+  "distribution": "forecastscope",
+  "version": "0.1.5",
+  "adapters": {
+    "data-pipeline/engine/analysis/autocorrelation.py": "forecastscope.diagnostics.autocorrelation",
+    "data-pipeline/engine/analysis/causality.py": "forecastscope.diagnostics.causality",
+    "data-pipeline/engine/analysis/changepoints.py": "forecastscope.diagnostics.changepoints",
+    "data-pipeline/engine/analysis/distribution.py": "forecastscope.diagnostics.distribution",
+    "data-pipeline/engine/analysis/filters.py": "forecastscope.diagnostics.filters",
+    "data-pipeline/engine/analysis/fractal.py": "forecastscope.diagnostics.fractal",
+    "data-pipeline/engine/analysis/nonlinear.py": "forecastscope.diagnostics.nonlinear",
+    "data-pipeline/engine/analysis/seasonality.py": "forecastscope.diagnostics.seasonality",
+    "data-pipeline/engine/analysis/sequence.py": "forecastscope.diagnostics.sequence",
+    "data-pipeline/engine/analysis/stationarity.py": "forecastscope.diagnostics.stationarity",
+    "data-pipeline/engine/analysis/volatility.py": "forecastscope.diagnostics.volatility",
+    "data-pipeline/engine/model/forecasters.py": "forecastscope.forecasting",
+    "data-pipeline/engine/model/context_memory.py": "forecastscope.combinations.context_memory",
+    "data-pipeline/engine/model/validated_combination.py": "forecastscope.combinations.validated"
+  },
+  "modules": {
+    "forecastscope.combinations.context_memory": {
+      "module": "forecastscope.combinations.context_memory",
+      "source_sha256": "738a34f04efbfa1246e73d71512189c3a5276ba9fdc13e907714cae139d7093f"
+    },
+    "forecastscope.combinations.validated": {
+      "module": "forecastscope.combinations.validated",
+      "source_sha256": "d5baf809bb79bd5f1dd6f996741e40f8a5cd7fa6eaa86ff11dee54696a9edcfa"
+    },
+    "forecastscope.diagnostics.autocorrelation": {
+      "module": "forecastscope.diagnostics.autocorrelation",
+      "source_sha256": "6b2109a70adfd2db4881a3673592de95fcfcd33018a3fe4a7419b04b8c1003bd"
+    },
+    "forecastscope.diagnostics.causality": {
+      "module": "forecastscope.diagnostics.causality",
+      "source_sha256": "98db620e9ce9ac0aa1265b48dabe8163d4b28a51ef1c83ac3c72b9b744c47895"
+    },
+    "forecastscope.diagnostics.changepoints": {
+      "module": "forecastscope.diagnostics.changepoints",
+      "source_sha256": "8185e6677800bb54c20a52bb15f0eb78be3dcdc63e98269903733d2d8bf1ae9a"
+    },
+    "forecastscope.diagnostics.distribution": {
+      "module": "forecastscope.diagnostics.distribution",
+      "source_sha256": "91b933359db44f7e4437c002827aa1a1a1b72600e0dadb4fdf3a45332f44f963"
+    },
+    "forecastscope.diagnostics.filters": {
+      "module": "forecastscope.diagnostics.filters",
+      "source_sha256": "52964f974a068fed308d93bbc0aa2bfb7974efecbc991f91d80f05243c6bab4a"
+    },
+    "forecastscope.diagnostics.fractal": {
+      "module": "forecastscope.diagnostics.fractal",
+      "source_sha256": "e8919bbccf9fabfb6d1670e08d48334a4f90d105869e068b1dc9df1a320a2555"
+    },
+    "forecastscope.diagnostics.nonlinear": {
+      "module": "forecastscope.diagnostics.nonlinear",
+      "source_sha256": "1b264c6564ac48addc04015dad4d340f9513e21e0b9730e869fc2fdecfb80926"
+    },
+    "forecastscope.diagnostics.seasonality": {
+      "module": "forecastscope.diagnostics.seasonality",
+      "source_sha256": "99cb97f3d1d9d06e813e9f14556470cb9df7ca207068702f6ef38c4e9b9b8c67"
+    },
+    "forecastscope.diagnostics.sequence": {
+      "module": "forecastscope.diagnostics.sequence",
+      "source_sha256": "9a6779ea608e01cc908dd99c4a65298ab3766e1e500e04c9a306f5d07ed1c717"
+    },
+    "forecastscope.diagnostics.stationarity": {
+      "module": "forecastscope.diagnostics.stationarity",
+      "source_sha256": "33da7c4c2b4f1426731a620becf5b1a2b6e9896dc98c8716298aed0ddce6090e"
+    },
+    "forecastscope.diagnostics.volatility": {
+      "module": "forecastscope.diagnostics.volatility",
+      "source_sha256": "250b504310fc780286dbbba70291d9b0261b3276069195a0b6631145308ad06d"
+    },
+    "forecastscope.forecasting": {
+      "module": "forecastscope.forecasting",
+      "source_sha256": "3e92b93de74d4c44ca9956cab4f5cbb5e0b6d3781a962d197086e722826ae123"
+    }
+  },
+  "publication": {
+    "state": "published registry files verified",
+    "source_commit": "d9d829d548fcb479a42c9d728a5c32dee7a2aaf0",
+    "publish_workflow": 46315236499,
+    "index": "https://pypi.org/project/forecastscope/0.1.5/",
+    "distributions": [
+      {
+        "filename": "forecastscope-0.1.5-py3-none-any.whl",
+        "size": 61886,
+        "sha256": "18ac16162a3877143de5c2160a5174ee03e1b6524bbe200d49ef7fdae2786c38",
+        "upload_time": "2026-11-29T22:00:42.325858Z"
+      },
+      {
+        "filename": "forecastscope-0.1.5.tar.gz",
+        "size": 325357,
+        "sha256": "dc08007950ed7099d5e474078e9130f9c542f2cf2ebe9a1a4ded9812161d6c4d",
+        "upload_time": "2026-11-29T22:00:43.405943Z"
+      }
+    ],
+    "release": "https://github.com/fsantibanezleal/CAOS_ForecastScope/releases/tag/v0.01.005",
+    "candidate_ci": 46314284153,
+    "develop_ci": 46314552181,
+    "main_ci": 46314880137,
+    "software_doi": "10.5281/zenodo.24664158",
+    "software_concept_doi": "10.5281/zenodo.24664157"
+  }
+}
