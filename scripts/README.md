@@ -31,3 +31,5 @@ record before validation, and admission checks that it still describes the stage
 Run `python scripts/check_manuscript_depth.py --report` and
 `python scripts/check_notebook_depth.py --report` to locate source regions and
 lessons that need revision before content publication.
+
+The inherited `check_content_standards.py` also rejects control characters in tracked UTF-8 content, including LaTeX and shell sources. `check_notebooks.py` separately inspects decoded cell sources so JSON escaping cannot conceal corrupt controls.

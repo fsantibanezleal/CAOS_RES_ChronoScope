@@ -5,14 +5,14 @@ The current shell and product definitions are enforced on the actual product, it
 | ID | Requirement | Gate |
 |---|---|---|
 | WB-001 | The design record SHALL name the executive data file immediately after the problem and SHALL not duplicate its narrative. | `scripts/check_sdd.py` |
-| WB-002 | The committed bilingual executive brief SHALL validate against the exact installed shell schema and all content floors. | `scripts/check_sdd.py` |
-| WB-003 | A missing or incompatible installed executive schema SHALL fail validation rather than skip it. | `tests/test_spec_guards.py` |
+| WB-002 | The committed bilingual executive brief SHALL validate against the exact installed shell schema 2.1.0 and all content floors. | `scripts/check_sdd.py` |
+| WB-003 | A missing installed executive schema or a version other than 2.1.0 SHALL fail validation rather than skip it. | `tests/test_spec_guards.py` |
 | WB-004 | Every executive illustration SHALL exist within the public site and provide a valid SVG viewBox. | `tests/test_spec_guards.py` |
 | WB-005 | Every executive claim and figure SHALL cite a unique, used HTTPS source. | `scripts/check_sdd.py` |
 | WB-006 | Introduction SHALL open the executive view first and retain the technical view as a separate choice. | `frontend/scripts/gate.mjs` |
 | WB-007 | Executive illustrations SHALL support both languages, theme tokens and a shared pain/proposal setting. | `frontend/scripts/gate.mjs` |
 | WB-008 | The root and unknown paths SHALL open the Introduction landing while /app serves the forecasting atlas. | `frontend/scripts/gate.mjs` |
-| WB-009 | Executive cause weights, action owners, writing limits and capability definitions SHALL satisfy the shell content rules. | `scripts/check_sdd.py` |
+| WB-009 | Executive measured cause weights SHALL sum to at most 100; unquantified causes SHALL use null with substantive bilingual evidence notes. Action owners, writing limits and capability definitions SHALL satisfy the shell content rules. | `scripts/check_sdd.py` |
 | WB-010 | The header SHALL order App, Introduction, Methodology, Implementation, Experiments and Benchmark. | `frontend/scripts/gate.mjs` |
 | WB-011 | Every documentation page SHALL use the full-width shell document layout with substantive measured areas. | `frontend/scripts/gate.mjs` |
 | WB-012 | Executive cards SHALL retain bilingual title and description limits including the shell labels. | `scripts/check_sdd.py` |

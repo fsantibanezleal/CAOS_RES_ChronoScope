@@ -3,7 +3,13 @@
 All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`. Keep
 `0.x` while on synthetic/early data. Tag every release.
 
-## [0.27.001] - 2026-11-29
+## Unreleased
+
+- Adopt shared shell 0.26.4 and repository template 0.15.017 with executive schema 2.1.0, tracked-text and decoded notebook control-character checks, published comparison metadata, and test-session artifact baselines.
+- Represent unmeasured executive causes without invented percentages, preserving their bilingual explanations and the forecasting studies.
+- Preserve the canonical GPU artifact sandbox and add inherited adversarial adoption checks. This adoption does not claim to resolve the separately tracked navigation failures.
+
+## [0.27.001] - 2026-12-05
 
 - Correct scale-dependent diagnostic results and define exact-constant outcomes through the published ForecastScope 0.1.5 provider; keep retained studies bound to their original implementations.
 - Revalidate affected analysis workflows and refresh the bilingual curriculum against the patched public provider.
