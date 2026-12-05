@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter, useLocation } from 'react-router';
 import App from '../App';
+import { useLangStore } from '@fasl-work/caos-app-shell';
+import executive from '../../../content/executive.json';
 
 vi.hoisted(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
@@ -17,11 +19,12 @@ function mount(path: string) {
   return render(<MemoryRouter initialEntries={[path]}><App /><Location /></MemoryRouter>);
 }
 beforeEach(() => {
+  useLangStore.setState({ lang: 'en' });
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal('fetch', () => Promise.reject(new Error('No data service in navigation test')));
 });
-afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => { useLangStore.setState({ lang: 'en' }); cleanup(); vi.unstubAllGlobals(); });
 
 describe('Actual product routing and document shell', () => {
   it('adversarial: root and unknown links resolve to the executive introduction', async () => {
@@ -30,6 +33,23 @@ describe('Actual product routing and document shell', () => {
       await waitFor(() => expect(screen.getByTestId('location').textContent).toBe('/introduction'));
       expect(screen.getByRole('tab', { name: /^Executive$/ }).getAttribute('aria-selected')).toBe('true');
       expect(screen.getByRole('tab', { name: /^Technical$/ })).toBeTruthy();
+      cleanup();
+    }
+  });
+  it('renders unquantified executive causes with native bilingual notes and no magnitude bars', () => {
+    for (const lang of ['en', 'es'] as const) {
+      useLangStore.setState({ lang });
+      const view = mount('/introduction');
+      expect(view.container.querySelector('[data-executive-schema]')?.getAttribute('data-executive-schema')).toBe('2.1.0');
+      const rows = [...view.container.querySelectorAll('[data-exec-item="pain.causes"]')];
+      expect(rows).toHaveLength(3);
+      rows.forEach((row, index) => {
+        expect(row.getAttribute('data-exec-weight')).toBe('unquantified');
+        expect(row.textContent).toContain(lang === 'en' ? 'Not quantified' : 'Sin cuantificar');
+        expect(row.textContent).toContain(executive.pain.causes[index].weight_note[lang]);
+        expect(row.querySelector('.caos-exec-bar')).toBeNull();
+        expect(row.textContent).not.toMatch(/\d+%/u);
+      });
       cleanup();
     }
   });

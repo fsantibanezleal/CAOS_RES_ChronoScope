@@ -1,0 +1,5 @@
+# Published comparison metadata requirements
+
+| ID | Requirement | Gate |
+|---|---|---|
+| MT-005 | WHEN a method of tier `sota` in the ladder is named by no level 3 notebook (`caos.methods`) in a language tree, a level 3 notebook names none, `caos.methods` names an unknown or proposed method instead of a known published `classical` or `sota` row, is not a list, sits on a notebook of another level, or differs between the two languages, THE script `scripts/check_notebooks.py` SHALL fail naming the notebook or tree, the method and the rule file; WHEN the SDD has no readable ladder it SHALL leave that table to `scripts/check_sdd.py`. | `tests/test_method_tiers_notebooks.py::test_adversarial_a_sota_method_no_level_3_notebook_names_is_found_in_each_language` (and `test_adversarial_a_level_3_notebook_that_names_no_method_is_found`, `test_unknown_or_proposed_method_is_found`, `test_methods_on_a_notebook_that_is_not_level_3_is_found`, `test_methods_must_be_a_list_of_strings`, `test_adversarial_the_two_languages_name_the_same_methods`) |

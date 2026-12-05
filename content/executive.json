@@ -136,21 +136,33 @@
           "en": "Adjustments without evidence of added value",
           "es": "Ajustes sin evidencia de valor añadido"
         },
-        "weight": 40
+        "weight": null,
+        "weight_note": {
+          "en": "This brief identifies unsupported adjustments as a possible cause without estimating their share of operational forecasting problems.",
+          "es": "Este análisis identifica ajustes sin respaldo como una causa posible, sin estimar su proporción entre los problemas operativos de pronóstico."
+        }
       },
       {
         "cause": {
           "en": "Comparisons that miss the operating decision",
           "es": "Comparaciones que omiten la decisión operativa"
         },
-        "weight": 35
+        "weight": null,
+        "weight_note": {
+          "en": "No causal share is established here for comparisons that omit the decision horizon, available information or operational consequences.",
+          "es": "No se establece aquí una proporción causal para comparaciones que omiten el horizonte, la información disponible o las consecuencias operativas."
+        }
       },
       {
         "cause": {
           "en": "Changing conditions that weaken historical relationships",
           "es": "Condiciones cambiantes que debilitan relaciones históricas"
         },
-        "weight": 25
+        "weight": null,
+        "weight_note": {
+          "en": "Changing conditions can weaken historical relationships, but their contribution is unquantified for the operating population described here.",
+          "es": "Las condiciones cambiantes pueden debilitar relaciones históricas, pero su contribución no está cuantificada para la población operativa descrita aquí."
+        }
       }
     ]
   },
@@ -535,8 +547,8 @@
     ],
     "unknowns": [
       {
-        "en": "Cause weights are author estimates of relative importance, not measured industry shares, and need replacement with local evidence.",
-        "es": "Los pesos causales son estimaciones del autor de importancia relativa, no proporciones industriales medidas, y requieren evidencia local."
+        "en": "The relative contributions of these causes have not been measured for the operating population; local evidence is needed.",
+        "es": "Las contribuciones relativas de estas causas no se han medido para la población operativa; se necesita evidencia local."
       },
       {
         "en": "The operational value of any forecasting change depends on local costs, constraints and decision lead times.",
