@@ -19,6 +19,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Translate display literals, never dictionary keys or model/API identifiers.
 DISPLAY_ES = {
+    "Retained schema:": "Esquema conservado:",
+    "Recorded origin budget:": "Presupuesto de orígenes registrado:",
+    "series:": "series:", "horizon:": "horizonte:",
+    "Recorded dependency versions:": "Versiones de dependencias registradas:",
+    "Installed provider payload was retained:": "Se conservó el contenido del proveedor instalado:",
+    "Original Python/platform profile was retained:": "Se conservó el perfil original de Python y plataforma:",
+    "Exact retained serialization matches:": "La serialización exacta coincide con la conservada:",
+    "Illustrative changed protocol selects another identity:": "El cambio ilustrativo del protocolo selecciona otra identidad:",
+    "No counterfactual study has been executed or admitted.": "No se ha ejecutado ni admitido ningún estudio hipotético.",
     "History:": "Historia:", "Season:": "Período:", "Holdout:": "Bloque reservado:",
     "history": "historia", "actual": "observado", "forward": "original", "reversed": "invertida",
     "SeasonalNaive first prediction:": "Primera predicción de SeasonalNaive:",
@@ -138,6 +147,10 @@ DISPLAY_ES = {
 }
 
 COMMENTS_ES = {
+    "Read the registered historical computation boundary without inventing missing runtime evidence.":
+        "Lee el límite del cálculo histórico registrado sin inventar evidencia ausente del entorno.",
+    "Compute the actual historical identity and an explicitly hypothetical protocol-change identity.":
+        "Calcula la identidad histórica real y otra identidad para un cambio de protocolo explícitamente hipotético.",
     "A declared synthetic intervention isolates the lag after a level change.":
         "Una intervención sintética declarada aísla el retraso después de un cambio de nivel.",
     "A score-width view preserves the point/interval tradeoff on this one case.":
