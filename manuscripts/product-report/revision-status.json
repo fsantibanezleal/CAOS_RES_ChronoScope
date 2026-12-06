@@ -1,9 +1,9 @@
 {
-  "state": "working-revision",
-  "published": false,
+  "state": "published",
+  "published": true,
   "version": "0.27.002",
   "title": "ChronoScope: Time-Series Diagnostics, Forecast Evaluation and Numerical Provenance",
-  "independent_reader_review": "pending-stamped-pdf-review",
+  "independent_reader_review": "accepted",
   "published_predecessor_preserved": true,
   "reserved_version_doi": "10.5281/zenodo.24891064",
   "scope": "Provenance and scope correction; no new forecast accuracy result",
