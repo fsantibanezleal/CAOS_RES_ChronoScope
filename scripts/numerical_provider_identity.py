@@ -5,11 +5,17 @@ import hashlib
 import importlib.abc
 import importlib.machinery
 import importlib.util
+import json
 from importlib.metadata import distribution, version
 import os
 from pathlib import Path, PurePosixPath
 import platform
 import sys
+
+
+def combination_fingerprint(payload):
+    """Retain the study's sorted-key JSON serializer, including its default whitespace."""
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode('utf-8')).hexdigest()
 
 
 def numerical_dependency_versions():

@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
 
 from numerical_provider_identity import (  # noqa: E402
-    capture_cold_provider, numerical_dependency_versions,
+    capture_cold_provider, combination_fingerprint, numerical_dependency_versions,
     numerical_provider_identity, numerical_runtime_profile, require_external_path, verify_numerical_provider)  # noqa: E402
 
 # A scientific CLI and every spawned worker capture disk bytes before engine imports.
@@ -205,7 +205,7 @@ def main():
     binding = {"protocol": PROTOCOL, "datasets": DATASETS, "code_sha256": source_hashes,
                "input_sha256": input_hashes, "packages": versions, "numerical_provider": provider,
                'runtime': runtime}
-    identity = hashlib.sha256(json.dumps(binding, sort_keys=True).encode()).hexdigest()
+    identity = combination_fingerprint(binding)
     validate_binding({'schema': 'chronoscope.validated-combinations/v2', 'identity': identity, **binding},
                      require_current_sources=True)
     if getattr(args, 'preflight_only', False):

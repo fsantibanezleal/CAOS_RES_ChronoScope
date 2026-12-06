@@ -12,6 +12,7 @@ from jsonschema import Draft202012Validator
 import numpy as np
 
 from source_bindings import fingerprint, implementation_sources
+from numerical_provider_identity import combination_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERTS = ("SeasonalNaive", "SES", "Holt", "HoltWinters", "Theta")
@@ -43,7 +44,7 @@ def validate_binding(document, *, require_current_sources=False):
         for name in provider['files_sha256']:
             if not name.startswith('forecastscope/') or '..' in Path(name).parts or '\\' in name:
                 raise ValueError('Unsafe provider path in combination binding')
-    expected = hashlib.sha256(json.dumps({key: document[key] for key in keys}, sort_keys=True).encode()).hexdigest()
+    expected = combination_fingerprint({key: document[key] for key in keys})
     if document['identity'] != expected:
         raise ValueError('Combination binding identity differs from its recorded protocol and implementation')
     if require_current_sources:

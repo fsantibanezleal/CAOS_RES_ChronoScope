@@ -13,6 +13,18 @@ import run_combination_study as study
 import numerical_provider_identity as provider
 
 
+def test_registered_binding_keeps_its_exact_historical_serializer():
+    root = Path(__file__).resolve().parents[1]
+    binding = json.loads((root / 'docs/research/combination-binding-example.json').read_text(encoding='utf-8'))
+    fields = ('protocol', 'datasets', 'code_sha256', 'input_sha256', 'packages')
+    payload = {key: binding[key] for key in fields}
+    expected = 'f0261e071f7400905ab14d89f87e6fa4bca3ae4f5a1b43f78f59cd9e2e122690'
+    assert provider.combination_fingerprint(payload) == binding['identity'] == expected
+    compact = hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+    assert compact != expected, 'The unrelated compact serializer is not this historical protocol'
+    assert provider.combination_fingerprint(dict(reversed(list(payload.items())))) == expected
+
+
 def run_identity_only(monkeypatch, tmp_path):
     """Use the actual entry point; zero jobs isolate identity from forecasting cost."""
     source = tmp_path / 'sources'
