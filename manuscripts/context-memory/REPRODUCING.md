@@ -1,5 +1,16 @@
 # Rebuilding the external comparison and this document
 
+## Compile the canonical manuscript
+
+The DOI-stamped sources are in `manuscripts/context-memory/tex/`. From the repository root, compile into an existing external output directory:
+
+```text
+latexmk -cd -pdf -recorder -interaction=nonstopmode -halt-on-error -outdir=<absolute-external-build-folder> manuscripts/context-memory/tex/main.tex
+```
+
+This leaves the canonical PDF and sources unchanged. Compare the local TeX and figure inputs with the published `publication.json` source inventory. A different TeX installation or PDF metadata can change compiled PDF bytes; the publication receipt identifies the archived PDF. The generators below target `next/` for authoring a future working revision. They do not rebuild the canonical publication.
+
+
 Use the complete source snapshot distributed with this document. The original
 admitted numerical archive records NumPy 2.4.6, SciPy 1.15.3, StatsForecast 2.0.3
 and Numba 0.68.1. The Python runtime, historical machine identity and end-to-end

@@ -157,6 +157,12 @@
         "relation": "isSupplementedBy",
         "identifier": "10.5281/zenodo.23875114",
         "resource_type": "software"
+      },
+      {
+        "identifier": "https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/e06288060b25a3d2fcda4296d913a73d47e29169",
+        "relation": "isSupplementedBy",
+        "scheme": "url",
+        "resource_type": "software"
       }
     ],
     "references": [
