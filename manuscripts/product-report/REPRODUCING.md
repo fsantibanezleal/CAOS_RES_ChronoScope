@@ -45,7 +45,7 @@ Check each command's `--help` for external receipt options. The historical repla
 
 New common-holdout candidates require `python scripts/reevaluate.py --output <external-candidate.json>`. This command refuses destinations inside the repository. It does not overwrite the report's retained studies.
 
-The eighteen lesson notebooks use the [explicit reference runtime](../../../docs/guides/notebook-references.md), including actual model fits/inferences and the browser training/calibration producers. Fresh-kernel checking is separate from rescoring a retained table.
+The eighteen lesson notebooks use the [explicit reference runtime](../../docs/guides/notebook-references.md), including actual model fits/inferences and the browser training/calibration producers. Fresh-kernel checking is separate from rescoring a retained table.
 
 The combination manuscript's reconstruction instructions specify the two
 original Monash TSF files and the source-prefix checker. The retained numbers

@@ -14,6 +14,8 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import os
+from urllib.parse import quote, unquote, urlsplit, urlunsplit
 from datetime import date as CalendarDate
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -31,6 +33,54 @@ def encoded(value):
 
 def load(path):
     return json.loads(path.read_text(encoding='utf-8'))
+
+
+def relocate_guide(data, source, destination, draft, canonical, root):
+    """Keep local resource identities when a guide moves out of next/.
+
+    External URLs and fenced code stay unchanged. Literal parent-relative
+    resource paths in prose become explicit repository-relative paths.
+    """
+    def target(uri):
+        parts = urlsplit(uri)
+        if parts.scheme or parts.netloc or not parts.path or parts.path.startswith('/'):
+            return None
+        path = (source.parent/unquote(parts.path)).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.exists():
+            raise ValueError(f'Reproduction resource is missing or escapes the product: {uri}')
+        if path.is_relative_to(draft.resolve()):
+            path = canonical/path.relative_to(draft.resolve())
+        return parts, path
+
+    def link(match):
+        uri = match['uri']; angle = uri.startswith('<') and uri.endswith('>')
+        actual = uri[1:-1] if angle else uri
+        resolved = target(actual)
+        if resolved is None:
+            return match[0]
+        parts, path = resolved
+        relative = Path(os.path.relpath(path, destination.parent)).as_posix()
+        moved = urlunsplit(('', '', quote(relative, safe='/._-~'), parts.query, parts.fragment))
+        return match['prefix'] + ('<' + moved + '>' if angle else moved) + match['tail']
+
+    def literal(match):
+        uri = match[1]
+        if not uri.startswith(('../', './')) or not re.search(r'\.(?:json(?:\.gz)?|md|py|tex|pdf|csv)$', uri):
+            return match[0]
+        resolved = target(uri)
+        return '`' + resolved[1].relative_to(root.resolve()).as_posix() + '`'
+
+    lines, fence = [], None
+    for line in data.decode('utf-8').splitlines(keepends=True):
+        mark = re.match(r'^\s*(`{3,}|~{3,})', line)
+        if mark:
+            if fence is None: fence = mark[1][0]
+            elif mark[1][0] == fence: fence = None
+        elif fence is None:
+            line = re.sub(r'(?P<prefix>\]\()(?P<uri><[^>]+>|[^)\s]+)(?P<tail>[^)]*\))', link, line)
+            line = re.sub(r'(?<!`)`([^`\n]+)`(?!`)', literal, line)
+        lines.append(line)
+    return ''.join(lines).encode('utf-8')
 
 
 def plan(root, reviews, date):
@@ -62,6 +112,10 @@ def plan(root, reviews, date):
                 if not path.is_relative_to(draft.resolve()) or sha(path.read_bytes()) != digest:
                     raise ValueError(f'Reviewed input changed: {rel}')
         old = load(folder/'publication.json')
+        if state['version'] == old['version']:
+            raise ValueError('A reviewed revision must differ from the published version')
+        if b'\\path{next/' in (draft/'tex/main.tex').read_bytes():
+            raise ValueError('Use canonical repository-relative resources in the reviewed manuscript')
         candidates = [c for c in manifest['candidates'] if c['pdf'] == f'manuscripts/{slug}/main.pdf']
         if len(candidates) != 1:
             raise ValueError('Expected exactly one canonical publication candidate')
@@ -115,7 +169,11 @@ def plan(root, reviews, date):
                 continue
             if source.is_symlink() or not source.resolve().is_relative_to(draft.resolve()):
                 raise ValueError('Forward source aliases are not admitted')
-            changes[folder/source.relative_to(draft)] = source.read_bytes()
+            destination = folder/source.relative_to(draft)
+            data = source.read_bytes()
+            if source.suffix == '.md':
+                data = relocate_guide(data, source, destination, draft, folder, root)
+            changes[destination] = data
         metadata = load(folder/'zenodo.json')
         metadata['metadata'].update(title=state['title'], version=state['version'], publication_date=date,
             version_notes='Clarify numerical provenance and historical execution limits; describe every current contract, '

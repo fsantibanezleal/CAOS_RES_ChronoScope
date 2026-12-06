@@ -95,3 +95,37 @@ def test_interrupted_promotion_restores_all_previous_bytes(source_tree, monkeypa
     monkeypatch.setattr(Path, 'write_bytes', fail_once)
     with pytest.raises(OSError): write_all(root, changes)
     assert files(root) == before
+
+
+def test_guide_relocation_preserves_actual_targets_and_leaves_code_and_external_urls(source_tree):
+    root, folder, draft, digest = source_tree
+    (root/'docs').mkdir(); (root/'docs/manual.md').write_text('Actual manual', encoding='utf-8')
+    (folder/'evidence').mkdir(); (folder/'evidence/paths.json.gz').write_bytes(b'fixture archive')
+    guide = '[manual](../../../docs/manual.md) and `../evidence/paths.json.gz`.\n[site](https://example.com/path)\n```text\n../not-a-real-file.json\n```\n'
+    (draft/'REPRODUCING.md').write_text(guide, encoding='utf-8')
+    subprocess.run(['git','add','.'],cwd=root,check=True)
+    changes, _ = plan(root, {'product-report':digest}, '2026-12-06')
+    text = changes[folder/'REPRODUCING.md'].decode('utf-8')
+    assert '[manual](../../docs/manual.md)' in text
+    assert '`manuscripts/product-report/evidence/paths.json.gz`' in text
+    assert '[site](https://example.com/path)' in text
+    original = (draft/'REPRODUCING.md').read_bytes().decode('utf-8')
+    assert text.split('```text', 1)[1] == original.split('```text', 1)[1], 'fenced code bytes stay unchanged'
+
+
+@pytest.mark.parametrize('target', ['../../../missing.md','../../../../outside.md'])
+def test_missing_or_escaping_guide_resources_refuse_before_writes(source_tree,target):
+    root, _, draft, digest = source_tree
+    (draft/'REPRODUCING.md').write_text(f'[resource]({target})\n',encoding='utf-8')
+    subprocess.run(['git','add','.'],cwd=root,check=True)
+    before=files(root)
+    with pytest.raises(ValueError,match='resource'): plan(root,{'product-report':digest},'2026-12-06')
+    assert files(root)==before
+
+
+def test_an_already_published_version_cannot_be_reused(source_tree):
+    root, _, draft, digest=source_tree
+    state=json.loads((draft/'revision-status.json').read_text(encoding='utf-8'));state['version']='1'
+    (draft/'revision-status.json').write_bytes(encoded(state));before=files(root)
+    with pytest.raises(ValueError,match='published version'): plan(root,{'product-report':digest},'2026-12-06')
+    assert files(root)==before

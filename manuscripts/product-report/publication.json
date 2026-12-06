@@ -69,7 +69,7 @@
     "manuscripts/product-report/tex/timestral.tex": "3ae99250790bc3efe3be46c85779976a334f5240e8fc00f1edc980ec5e767941"
   },
   "companion_files": {
-    "manuscripts/product-report/REPRODUCING.md": "576ae7e9e9ee49d6025c97a7772b41640f1a12e03fef6f298adb90e6f4a824d5",
+    "manuscripts/product-report/REPRODUCING.md": "7b625445e043f0fa3fb116499c10ed5e320d9bc7dff4bcdce1eaf66ad72cc270",
     "manuscripts/product-report/tables/catch24-fields.csv": "d1d364cd6640539cc11bbe03efba535872b5aab241106b3ba4ff597ef7539ff0",
     "manuscripts/product-report/tables/fresh-by-case.csv": "4d44d1bfd04ddec60fe2e57038d95482b8aac3044cbd69b4dc26d6a5750f566d",
     "manuscripts/product-report/tables/numerical-providers.csv": "76dfccf663c2af9c6543234b4cc16cbcb6b4ebf10b9bf740d8aa88c97b076618",
@@ -77,5 +77,14 @@
     "manuscripts/product-report/tables/procedure-crosswalk.csv": "da116fa434d3db4883132355e1d00d1d240a1cc4e0ff9dfb3514bbe38b674bdb"
   },
   "independent_reader_review": "accepted",
-  "reviewed_pdf_sha256": "334f459c48d5924eb0e6b7cdfd561567a53bbb3e8c28031a69490466fea0b0fd"
+  "reviewed_pdf_sha256": "334f459c48d5924eb0e6b7cdfd561567a53bbb3e8c28031a69490466fea0b0fd",
+  "companion_corrections": [
+    {
+      "file": "manuscripts/product-report/REPRODUCING.md",
+      "previous_sha256": "576ae7e9e9ee49d6025c97a7772b41640f1a12e03fef6f298adb90e6f4a824d5",
+      "sha256": "7b625445e043f0fa3fb116499c10ed5e320d9bc7dff4bcdce1eaf66ad72cc270",
+      "date": "2026-12-06",
+      "reason": "Correct the relative notebook-runtime hyperlink after canonical source promotion; published PDF and compiled scientific inputs unchanged"
+    }
+  ]
 }

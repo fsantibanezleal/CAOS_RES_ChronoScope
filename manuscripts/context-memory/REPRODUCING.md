@@ -17,7 +17,7 @@ and Numba 0.68.1. The Python runtime, historical machine identity and end-to-end
 parallel makespan were not retained in that archive. Do not substitute current
 hardware information for those missing historical fields.
 
-The full original paths are in `../evidence/external-evaluation.json.gz`; its
+The full original paths are in `manuscripts/context-memory/evidence/external-evaluation.json.gz`; its
 compressed and decompressed SHA-256 values are bound by
 `data/derived/validated-combinations.json`. The raw M4 Weekly and M3 Monthly TSF
 files are identified there and in the archive's `datasets`/`input_sha256` fields.
@@ -56,7 +56,7 @@ python scripts/check_working_draft_bindings.py
 ```
 
 Compare the numerical `comparisons` in `<external-paired.json>` to
-`../evidence/paired-series-uncertainty.json`; environment/source fields describe
+`manuscripts/context-memory/evidence/paired-series-uncertainty.json`; environment/source fields describe
 that separate invocation. The plotting script reads the bound retained paired
 file. Run `build_combination_review_tables.py` without `--check` to regenerate
 its inventory, eight paired comparisons and horizon-aware count input. It
