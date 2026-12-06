@@ -241,6 +241,12 @@
         "scope"
       ],
       "additionalProperties": false
+    },
+    "numerical_provider": {
+      "$ref": "#/$defs/NumericalProvider"
+    },
+    "runtime": {
+      "$ref": "#/$defs/CombinationRuntime"
     }
   },
   "required": [
@@ -258,5 +264,98 @@
     "browser_forecast_decimals",
     "audit"
   ],
-  "additionalProperties": false
+  "additionalProperties": false,
+  "$defs": {
+    "NumericalProvider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "version",
+        "files_sha256"
+      ],
+      "properties": {
+        "distribution": {
+          "const": "forecastscope"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "required": [
+            "forecastscope/__init__.py",
+            "forecastscope/forecasting.py"
+          ]
+        }
+      }
+    },
+    "CombinationRuntime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python",
+        "implementation",
+        "system",
+        "machine",
+        "workers",
+        "device",
+        "thread_limits"
+      ],
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "machine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "device": {
+          "const": "cpu"
+        },
+        "thread_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "NUMBA_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "properties": {
+            "NUMBA_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "OMP_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "OPENBLAS_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        }
+      }
+    }
+  }
 }

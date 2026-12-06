@@ -60,9 +60,9 @@
     "sha256": "99273d545ab0d2105cd747f67ba24519dc5db0431c957b003a76199e997bb14a"
   },
   "combination-index": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "schema": "docs/contracts/schemas/combination-index.schema.json",
-    "sha256": "38ee880dfdbff7816c5498f999853195953cf8c2a00079c9149311d61b4b4b9a"
+    "sha256": "596e0a810f1f8141c63fd4d9ca88e05bad7a1cc1507b8b33678ace91c4a51e4d"
   },
   "combination-case": {
     "version": "1.0.0",
@@ -73,5 +73,10 @@
     "version": "1.0.0",
     "schema": "docs/contracts/schemas/readiness.schema.json",
     "sha256": "def6e935f5bab3287aa7383f0753167ab51136b2927bb16582daafee40986091"
+  },
+  "combination-binding": {
+    "version": "1.0.0",
+    "schema": "docs/contracts/schemas/combination-run-binding.schema.json",
+    "sha256": "3c09c856a98bbf2a69bbc72d5c365cb3a20b18976c87ca07bda2217012dbf153"
   }
 }
