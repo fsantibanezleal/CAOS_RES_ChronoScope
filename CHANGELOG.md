@@ -13,6 +13,7 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 
 ### Changed
 
+- Refresh compatible browser runtime and build dependencies, including React 19.3.1, ONNX Runtime Web 1.31.1 and Vite 8.4.1; use patched minimatch 11.0.10 with the shared byte-bound code-generation correction.
 - Advance the software patch identity after the exposed 0.27.001 deployment; retain the published technical report 0.27.001, notebooks, numerical artifacts and their original provenance.
 
 ## [0.27.001] - 2026-12-05
