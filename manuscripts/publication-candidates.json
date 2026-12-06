@@ -21,7 +21,7 @@
     {
       "kind": "manuscript",
       "version": "0.4",
-      "state": "working-revision",
+      "state": "published",
       "pdf": "manuscripts/context-memory/main.pdf",
       "source": "manuscripts/context-memory/tex/main.tex",
       "sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
@@ -29,7 +29,11 @@
       "concept_doi": "10.5281/zenodo.23874820",
       "predecessor_doi": "10.5281/zenodo.24123068",
       "independent_reviewed_working_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d",
-      "version_doi": "10.5281/zenodo.24891130"
+      "version_doi": "10.5281/zenodo.24891130",
+      "reviewed_pdf_sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
+      "reviewed_source_sha256": "554913f1960610b1344115a3c3bd1d1b43a494ef4fc9fb5e30d30ea08cec81f3",
+      "doi": "10.5281/zenodo.24891130",
+      "record_url": "https://zenodo.org/records/24891130"
     },
     {
       "kind": "companion-study-revision",

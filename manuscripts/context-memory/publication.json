@@ -1,9 +1,41 @@
 {
-  "state": "working-revision",
-  "published": false,
-  "version": "0.4",
+  "id": "24891130",
+  "doi": "10.5281/zenodo.24891130",
   "concept_doi": "10.5281/zenodo.23874820",
-  "predecessor_doi": "10.5281/zenodo.24123068",
-  "independently_reviewed_working_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d",
-  "scope": "Reviewed source transition with reserved DOI; final stamped-PDF reader acceptance and publication remain pending"
+  "version": "0.4",
+  "state": "published",
+  "bytes": 546586,
+  "md5": "f21fdfdc26151f0d410f01e3d983a14a",
+  "sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
+  "published_utc": "2026-12-06T15:26:26Z",
+  "filename": "chronoscope-context-memory-v0.4.pdf",
+  "publication_date": "2026-12-06",
+  "record_url": "https://zenodo.org/records/24891130",
+  "source": "manuscripts/context-memory/tex/main.tex",
+  "source_sha256": "554913f1960610b1344115a3c3bd1d1b43a494ef4fc9fb5e30d30ea08cec81f3",
+  "source_files": {
+    "manuscripts/context-memory/figures/case-differences.pdf": "4b4cbc91d5f7161ba812212b9eb21698c5a69d61419598a7b97c733ca5c3d99f",
+    "manuscripts/context-memory/figures/causal-validation-order.pdf": "fd0d8628fc775d9413707fc5a39cdc2dc0b6e771a1f4377d6de91a03b77facd1",
+    "manuscripts/context-memory/figures/paired-series-directions.pdf": "8ad543a15e987ef1b3d36202c7678956dccb51c6cfefa98da448997ba6f33763",
+    "manuscripts/context-memory/figures/paired-series-intervals.pdf": "d80664247c3aee4e2103bf2c63843f10e89992102751aa3f34df22060c3fa00d",
+    "manuscripts/context-memory/figures/proposal-comparison.pdf": "b4f9f86000edb471adb8c48a219cfd0dc42ec995bfe67a6157a84a276c57885a",
+    "manuscripts/context-memory/figures/validated-combinations.pdf": "513164ae8bccb22f69f2206117b0fee743b7f35690c0c72033341ffb1eb3110c",
+    "manuscripts/context-memory/tables/collection-inventory.tex": "525051ea1f3309f5d6f23b2318e559f2f88e12777f819eb4661c97717a6f66ce",
+    "manuscripts/context-memory/tables/external.tex": "f33a98a3ff6745ad4212c207b0e192b62973bcb9849b699ba1971ae6c7e6981e",
+    "manuscripts/context-memory/tables/paired-main.tex": "a88cf8f025a3c8addcf7d7a18e194eaf5bc485d194bc93f530732471c951e825",
+    "manuscripts/context-memory/tables/proposal.tex": "0dc7fd812f62421eb55a26510fbd28398d6edcf52ba2725882db58338787f797",
+    "manuscripts/context-memory/tex/main.tex": "554913f1960610b1344115a3c3bd1d1b43a494ef4fc9fb5e30d30ea08cec81f3",
+    "manuscripts/context-memory/tex/notation.tex": "7dafe344515c1557be342ec3527cd0e7bb95c03bd87486b80a74940dd6dd74b6",
+    "manuscripts/context-memory/tex/paired-uncertainty.tex": "20ff832b44d6fab118a1d76743feb6558bac8925f9380a4503f855191f93f451",
+    "manuscripts/context-memory/tex/protocol-counts.tex": "3cfc6e8773e8b2fc282c47fedf7b11281fcc2d45562a74b25920a945b7a7f93f",
+    "manuscripts/context-memory/tex/related-work.tex": "e6c93664d108b1bc9a7fda582adabe766fa1d0cab9e4db93da7f64b6ccee552d",
+    "manuscripts/context-memory/tex/scoring-definitions.tex": "8fb0d3941851ac7d85dd16279196db8aad429a54a8a1e003845ebbb98080ed02",
+    "manuscripts/context-memory/tex/selection-derivation.tex": "2b63b41426dc5b867f6f338d3b25fbb2cec7a9dcc77efc131cbfff38bae862ba"
+  },
+  "companion_files": {
+    "manuscripts/context-memory/REPRODUCING.md": "a11d1858e988aedc5e7486a82e0fb3fe7c82433acb2b360d664b0632d4cb337d"
+  },
+  "independent_reader_review": "accepted",
+  "reviewed_pdf_sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
+  "source_supplement": "https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/3799d67f492cb12c6ecab7e37c190eb5bcc50b6a"
 }
