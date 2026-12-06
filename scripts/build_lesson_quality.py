@@ -1087,7 +1087,7 @@ def setup_and_imports(document: dict, name: str, lang: str) -> None:
             imports.append(line)
     if imports:
         lines = source.splitlines()
-        insertion = next((i + 1 for i, line in enumerate(lines) if 'sys.path.insert(0, str(root / "data-pipeline"))' in line), 0)
+        insertion = max((i + 1 for i, line in enumerate(lines) if line.startswith('sys.path.insert(')), default=0)
         lines[insertion:insertion] = imports
         source = "\n".join(lines) + "\n"
     if name in {"01-shape-patterns", "02-complexity", "02-seasonal-phase"} and "electricity_values =" not in source:
