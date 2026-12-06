@@ -7,11 +7,12 @@
       "state": "working-revision",
       "pdf": "manuscripts/product-report/main.pdf",
       "source": "manuscripts/product-report/tex/main.tex",
-      "sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c",
-      "source_sha256": "8c38aa756526331b4c970ac896a7f98c6c315e3a9ad60cd4c3ac6809f5397d61",
+      "sha256": "334f459c48d5924eb0e6b7cdfd561567a53bbb3e8c28031a69490466fea0b0fd",
+      "source_sha256": "b8a5f6efc2e5cfdc22231db2e6fed851341cdd816ceaaa28d3bd65f8f8e23303",
       "concept_doi": "10.5281/zenodo.23874816",
       "predecessor_doi": "10.5281/zenodo.24663814",
-      "independent_reviewed_working_pdf_sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c"
+      "independent_reviewed_working_pdf_sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c",
+      "version_doi": "10.5281/zenodo.24891064"
     },
     {
       "kind": "manuscript",
@@ -19,11 +20,12 @@
       "state": "working-revision",
       "pdf": "manuscripts/context-memory/main.pdf",
       "source": "manuscripts/context-memory/tex/main.tex",
-      "sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d",
-      "source_sha256": "7fb5cdfabbe1c51601baf0644fd498d97fcef56cf7b5aee7a9d4b6058ca61fb8",
+      "sha256": "438a3b2d790ccc70db4072562cd3db032aeaf8ec66780792b299c4c46d5c227b",
+      "source_sha256": "e0f18002dfe019a1e2946bc34f6813b66f9fa29543e7450543c6cbb02cb2a10f",
       "concept_doi": "10.5281/zenodo.23874820",
       "predecessor_doi": "10.5281/zenodo.24123068",
-      "independent_reviewed_working_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d"
+      "independent_reviewed_working_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d",
+      "version_doi": "10.5281/zenodo.24891130"
     },
     {
       "kind": "companion-study-revision",
