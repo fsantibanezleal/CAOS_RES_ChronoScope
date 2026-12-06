@@ -8,11 +8,9 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import hashlib
-import importlib.metadata
 import json
 import multiprocessing
 import os
-import platform
 from pathlib import Path
 import sys
 import time
@@ -23,12 +21,15 @@ for variable in ("NUMBA_NUM_THREADS", "OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS")
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
 
-from numerical_provider_identity import capture_cold_provider, numerical_provider_identity, require_external_path, verify_numerical_provider  # noqa: E402
+from numerical_provider_identity import (  # noqa: E402
+    capture_cold_provider, numerical_dependency_versions,
+    numerical_provider_identity, numerical_runtime_profile, require_external_path, verify_numerical_provider)  # noqa: E402
 
 # A scientific CLI and every spawned worker capture disk bytes before engine imports.
 # Importing this module remains useful for pure helper tests, not scientific execution.
 _CLI_PROVIDER_BASELINE = capture_cold_provider() if __name__ in {'__main__', '__mp_main__'} else None
 _ACTIVE_PROVIDER = None
+_ACTIVE_ENVIRONMENT = None
 
 import numpy as np  # noqa: E402
 from engine.model.context_memory import fit_context_memory  # noqa: E402
@@ -67,10 +68,16 @@ def verify_provider_state(expected=None):
     if _CLI_PROVIDER_BASELINE != expected:
         raise ValueError('Worker cold provider baseline differs from the parent study')
     verify_numerical_provider(expected)
+    if _ACTIVE_ENVIRONMENT is not None:
+        if numerical_dependency_versions() != _ACTIVE_ENVIRONMENT['packages']:
+            raise ValueError('Numerical dependency versions changed during the study')
+        if numerical_runtime_profile(_ACTIVE_ENVIRONMENT['runtime']['workers']) != _ACTIVE_ENVIRONMENT['runtime']:
+            raise ValueError('Numerical runtime profile changed during the study')
 
 
-def initialize_worker(expected):
-    global _ACTIVE_PROVIDER
+def initialize_worker(expected, environment):
+    global _ACTIVE_PROVIDER, _ACTIVE_ENVIRONMENT
+    _ACTIVE_ENVIRONMENT = environment
     verify_provider_state(expected)
     _ACTIVE_PROVIDER = expected
 
@@ -172,7 +179,7 @@ def summary(rows):
 
 
 def main():
-    global _ACTIVE_PROVIDER
+    global _ACTIVE_PROVIDER, _ACTIVE_ENVIRONMENT
     verify_provider_state()
     _ACTIVE_PROVIDER = _CLI_PROVIDER_BASELINE
     parser = argparse.ArgumentParser(description=__doc__)
@@ -190,12 +197,11 @@ def main():
     source_hashes = {p: digest(ROOT/p) for p in SOURCE_FILES}
     input_hashes = {k: digest(args.source_root/v["file"]) for k, v in DATASETS.items()}
     provider = numerical_provider_identity()
-    versions = {k: importlib.metadata.version(k) for k in ("numpy", "scipy", "statsforecast", "numba")}
-    versions[provider['distribution']] = provider['version']
-    runtime = {'python': platform.python_version(), 'implementation': platform.python_implementation(),
-               'system': platform.system(), 'machine': platform.machine(), 'workers': args.workers,
-               'device': 'cpu', 'thread_limits': {name: os.environ[name] for name in (
-                   'NUMBA_NUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS')}}
+    versions = numerical_dependency_versions()
+    if versions['forecastscope'] != provider['version']:
+        raise ValueError('Numerical provider metadata changed during study initialization')
+    runtime = numerical_runtime_profile(args.workers)
+    _ACTIVE_ENVIRONMENT = {'packages': versions, 'runtime': runtime}
     binding = {"protocol": PROTOCOL, "datasets": DATASETS, "code_sha256": source_hashes,
                "input_sha256": input_hashes, "packages": versions, "numerical_provider": provider,
                'runtime': runtime}
@@ -225,7 +231,7 @@ def main():
                       "unique_jobs": len(jobs), "duplicates": len(duplicate_rows)}), flush=True)
     with ProcessPoolExecutor(max_workers=args.workers, mp_context=multiprocessing.get_context('spawn'),
                              initializer=initialize_worker,
-                             initargs=(provider,)) as pool:
+                             initargs=(provider, _ACTIVE_ENVIRONMENT)) as pool:
         futures = {pool.submit(evaluate, job): job[:2] for job in jobs}
         for n, future in enumerate(as_completed(futures), 1):
             row = future.result()  # a method failure fails the run; no silent comparator removal

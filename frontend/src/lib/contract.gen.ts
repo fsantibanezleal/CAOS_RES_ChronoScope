@@ -434,6 +434,12 @@ export interface components {
             };
             numerical_provider?: components["schemas"]["NumericalProvider"];
             runtime?: components["schemas"]["CombinationRuntime"];
+            selected_case_execution?: {
+                packages: {
+                    [key: string]: string;
+                };
+                runtime: components["schemas"]["CombinationRuntime"];
+            };
         };
         /** CombinationCase */
         CombinationCase: {

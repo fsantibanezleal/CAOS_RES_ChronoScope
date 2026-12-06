@@ -12,6 +12,7 @@
 | PCI-008 | Attach a new provider claim to a historical source inventory and refuse a fresh export. | `tests/test_combination_provider_cache.py::test_adversarial_forward_binding_cannot_borrow_a_historical_source_inventory` |
 | PCI-009 | Redirect an external staging child through a real directory alias into a repository. | `tests/test_combination_provider_cache.py::test_adversarial_a_nested_directory_alias_cannot_redirect_staging_into_a_repository` |
 | PCI-010 | Admit a typed prospective index, reject a malformed digest and preserve the archived index. | `tests/test_combination_contract.py::test_adversarial_forward_index_accepts_typed_provider_metadata_without_changing_the_archive` |
+| PCI-011 | Change a numerical dependency, Python version or configured thread limit and require refusal before selected-case execution. | `tests/test_combination_provider_cache.py::test_adversarial_exporter_refuses_a_different_numerical_environment` |
 
 The original entry-point control failed because `numerical_provider` was absent. Additional negative controls demonstrated that malformed protocol/package/source/identity metadata could pass the previous independent checker. A separate cold-import control demonstrated the CPython stale-bytecode case: same-size changed source and a preserved timestamp could execute earlier cached code. The corrected source-only loader executes the current hash-bound source while preserving the existing bytecode file.
 

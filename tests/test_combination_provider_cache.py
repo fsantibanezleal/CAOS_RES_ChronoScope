@@ -23,6 +23,7 @@ def run_identity_only(monkeypatch, tmp_path):
                               output=destination, workers=1)
     monkeypatch.setattr(study, '_CLI_PROVIDER_BASELINE', provider.numerical_provider_identity())
     monkeypatch.setattr(study, '_ACTIVE_PROVIDER', None)
+    monkeypatch.setattr(study, '_ACTIVE_ENVIRONMENT', None)
     monkeypatch.setattr(study.argparse.ArgumentParser, 'parse_args', lambda self: options)
     monkeypatch.setattr(study, 'DATASETS', {'fixture': {'file': 'empty.tsf', 'count': 0}})
     monkeypatch.setattr(study, 'series_from_tsf', lambda path: iter(()))
@@ -35,7 +36,7 @@ def run_identity_only(monkeypatch, tmp_path):
 def test_entrypoint_records_the_actual_published_numerical_provider(monkeypatch, tmp_path):
     document = run_identity_only(monkeypatch, tmp_path)
     assert document['numerical_provider']['distribution'] == 'forecastscope'
-    assert document['numerical_provider']['version'] == study.importlib.metadata.version('forecastscope')
+    assert document['numerical_provider']['version'] == study.numerical_dependency_versions()['forecastscope']
     assert 'forecastscope/forecasting.py' in document['numerical_provider']['files_sha256']
     assert document['packages']['forecastscope'] == document['numerical_provider']['version']
 
@@ -56,6 +57,8 @@ def installed_provider(monkeypatch, tmp_path):
     modules = {'forecastscope': imported,
                'forecastscope.forecasting': SimpleNamespace(__file__=str(package / 'forecasting.py'))}
     monkeypatch.setattr(provider, 'distribution', lambda name: installed)
+    original_version = provider.version
+    monkeypatch.setattr(provider, 'version', lambda name: installed.version if name == 'forecastscope' else original_version(name))
     monkeypatch.setattr(provider, 'sys', SimpleNamespace(modules=modules))
     return root, installed, imported, modules
 
@@ -291,3 +294,31 @@ def test_adversarial_forward_binding_cannot_borrow_a_historical_source_inventory
     document['identity'] = '0' * 64
     with pytest.raises(ValueError, match='identity'):
         admission.validate_binding(document)
+
+
+@pytest.mark.parametrize('change', ['dependency', 'python', 'threads'])
+def test_adversarial_exporter_refuses_a_different_numerical_environment(monkeypatch, change):
+    import copy
+    import export_combination_study as exporter
+
+    environment = exporter.capture_export_environment()
+    document = {'packages': environment['packages'], 'runtime': {**environment['runtime'], 'workers': 4}}
+    altered = copy.deepcopy(environment)
+    if change == 'dependency':
+        altered['packages']['numpy'] = '999.0.0'
+    elif change == 'python':
+        altered['runtime']['python'] = '0.0.0'
+    else:
+        altered['runtime']['thread_limits']['OMP_NUM_THREADS'] = '2'
+    monkeypatch.setattr(exporter, 'capture_export_environment', lambda: altered)
+    with pytest.raises(ValueError, match='differ from the external study|differs from the external study'):
+        exporter.verify_study_environment(document)
+
+
+def test_exporter_records_its_own_serial_context_without_copying_pool_concurrency():
+    import export_combination_study as exporter
+
+    environment = exporter.capture_export_environment()
+    document = {'packages': environment['packages'], 'runtime': {**environment['runtime'], 'workers': 4}}
+    assert exporter.verify_study_environment(document)['runtime']['workers'] == 1
+    assert document['runtime']['workers'] == 4

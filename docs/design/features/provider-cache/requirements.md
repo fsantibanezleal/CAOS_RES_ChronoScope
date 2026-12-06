@@ -16,3 +16,4 @@ Implementation gates exist. Whole-tool teaching/report coverage and release acce
 | PCI-008 | THE checker SHALL admit registered historical sources for numerical rescoring while refusing their use as a new provider-bound export. | `tests/test_combination_provider_cache.py` |
 | PCI-009 | IF an actual destination resolves into a repository or outside its declared namespace, THEN THE writer SHALL refuse before replacing a result. | `tests/test_combination_provider_cache.py` |
 | PCI-010 | THE forward index SHALL carry typed provider/runtime metadata while the retained historical index remains valid and unchanged. | `tests/test_combination_contract.py` |
+| PCI-011 | BEFORE recomputing selected cases, THE exporter SHALL require compatible numerical dependency and Python/platform/thread profiles and record its own serial execution context. | `tests/test_combination_provider_cache.py` |

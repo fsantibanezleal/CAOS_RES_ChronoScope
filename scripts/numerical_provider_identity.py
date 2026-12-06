@@ -5,9 +5,22 @@ import hashlib
 import importlib.abc
 import importlib.machinery
 import importlib.util
-from importlib.metadata import distribution
+from importlib.metadata import distribution, version
+import os
 from pathlib import Path, PurePosixPath
+import platform
 import sys
+
+
+def numerical_dependency_versions():
+    return {name: version(name) for name in ('numpy', 'scipy', 'statsforecast', 'numba', 'forecastscope')}
+
+
+def numerical_runtime_profile(workers):
+    return {'python': platform.python_version(), 'implementation': platform.python_implementation(),
+            'system': platform.system(), 'machine': platform.machine(), 'workers': workers,
+            'device': 'cpu', 'thread_limits': {name: os.environ.get(name, '1') for name in (
+                'NUMBA_NUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS')}}
 
 
 class _SourceOnlyProviderLoader(importlib.machinery.SourceFileLoader):

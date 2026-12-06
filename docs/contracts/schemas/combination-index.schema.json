@@ -247,6 +247,34 @@
     },
     "runtime": {
       "$ref": "#/$defs/CombinationRuntime"
+    },
+    "selected_case_execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "packages",
+        "runtime"
+      ],
+      "properties": {
+        "packages": {
+          "type": "object",
+          "required": [
+            "numpy",
+            "scipy",
+            "numba",
+            "statsforecast",
+            "forecastscope"
+          ],
+          "maxProperties": 5,
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "runtime": {
+          "$ref": "#/$defs/CombinationRuntime"
+        }
+      }
     }
   },
   "required": [

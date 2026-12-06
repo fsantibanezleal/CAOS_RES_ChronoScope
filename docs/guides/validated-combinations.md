@@ -9,9 +9,10 @@ remains a separate, unchanged experiment.
 ## Source and environment identities
 
 New provider-bound runs use the exact CPU dependencies in `requirements-combinations.txt`,
-including ForecastScope 0.1.5 and the schema validator. The retained historical run used
-Python 3.13.14, NumPy 2.4.6, SciPy 1.15.3, StatsForecast 2.0.3
-and Numba 0.68.1. No GPU, neural training or pretrained inference is used in this study.
+including ForecastScope 0.1.5 and the schema validator. The retained historical audit records
+NumPy 2.4.6, SciPy 1.15.3, StatsForecast 2.0.3 and Numba 0.68.1. Its original
+Python/platform context was not retained. The current qualified preflight context is a
+separate observation. No GPU, neural training or pretrained inference is used in this study.
 Recursive reference loops are compiled without fast-math transformations; independent
 expert parity tests protect their equations, grids and initialization.
 
@@ -51,6 +52,12 @@ change-and-restore or arbitrary in-memory mutation. NumPy, SciPy, StatsForecast 
 are recorded by distribution version; this is not a per-binary hash of the whole Python
 environment. The declared precision, algorithm and independent numerical tests remain
 necessary alongside provenance.
+
+The forward index scopes its `packages` and `runtime` fields to the external study.
+Before recomputing selected development cases, the exporter requires the same numerical
+dependency versions and Python/platform/configured-thread profile. It records a separate
+`selected_case_execution` with its actual serial worker setting. The exporter checks that
+profile again before publication; a changed environment cannot inherit another run's labels.
 
 ## Execute and independently admit
 

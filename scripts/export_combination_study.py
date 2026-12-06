@@ -13,10 +13,15 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "data-pipeline"))
-from numerical_provider_identity import capture_cold_provider, require_external_path, verify_numerical_provider  # noqa: E402
+for variable in ('NUMBA_NUM_THREADS', 'OMP_NUM_THREADS', 'OPENBLAS_NUM_THREADS'):
+    os.environ.setdefault(variable, '1')
+from numerical_provider_identity import (  # noqa: E402
+    capture_cold_provider, numerical_dependency_versions,
+    numerical_runtime_profile, require_external_path, verify_numerical_provider)  # noqa: E402
 
 _CLI_PROVIDER_BASELINE = capture_cold_provider() if __name__ == '__main__' else None
 _OUTPUT_ROOT = None
+_EXPORT_ENVIRONMENT = None
 
 import numpy as np  # noqa: E402
 from engine.model.context_memory import fit_context_memory  # noqa: E402
@@ -35,6 +40,21 @@ def verify_export_provider():
     if _CLI_PROVIDER_BASELINE is None:
         raise ValueError('Scientific export requires a cold CLI process, not in-process module reuse')
     verify_numerical_provider(_CLI_PROVIDER_BASELINE)
+    if _EXPORT_ENVIRONMENT is not None and capture_export_environment() != _EXPORT_ENVIRONMENT:
+        raise ValueError('Exporter numerical dependency or runtime profile changed')
+
+
+def capture_export_environment():
+    return {'packages': numerical_dependency_versions(), 'runtime': numerical_runtime_profile(1)}
+
+
+def verify_study_environment(document):
+    actual = capture_export_environment()
+    if actual['packages'] != document['packages']:
+        raise ValueError('Exporter numerical dependency versions differ from the external study')
+    if actual['runtime'] != {**document['runtime'], 'workers': 1}:
+        raise ValueError('Exporter numerical runtime profile differs from the external study')
+    return actual
 
 
 def staged_path(path):
@@ -161,7 +181,7 @@ def cohort(rows):
 
 
 def main():
-    global _OUTPUT_ROOT
+    global _OUTPUT_ROOT, _EXPORT_ENVIRONMENT
     verify_export_provider()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--results", type=Path, required=True)
@@ -183,6 +203,7 @@ def main():
     if document.get('packages', {}).get('forecastscope') != provider['version']:
         raise ValueError('Study package version differs from its numerical-provider binding')
     receipt = validate(document, args.source_root, require_current_sources=True)
+    _EXPORT_ENVIRONMENT = verify_study_environment(document)
     os.environ.setdefault("NUMBA_CACHE_DIR", str(args.output_root / "numba-cache"))
     enable()
     rows = document["series"] + selected_cases()
@@ -202,6 +223,7 @@ def main():
         "packages": document["packages"],
         'numerical_provider': provider,
         'runtime': document['runtime'],
+        'selected_case_execution': _EXPORT_ENVIRONMENT,
         "selected_case_source_sha256": sha((ROOT / "data/derived/reevaluation.json").read_bytes()),
         "cohorts": [
             {"id": k, "name": name, **cohort([r for r in rows if r["dataset"] == k])}
