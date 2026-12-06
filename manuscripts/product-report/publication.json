@@ -86,5 +86,15 @@
       "date": "2026-12-06",
       "reason": "Correct the relative notebook-runtime hyperlink after canonical source promotion; published PDF and compiled scientific inputs unchanged"
     }
+  ],
+  "metadata_corrections": [
+    {
+      "date": "2026-12-06",
+      "record_id": "24891064",
+      "source_commit": "3799d67f492cb12c6ecab7e37c190eb5bcc50b6a",
+      "reason": "Add corrected reproduction companion source while retaining original publication source, PDF and scientific inputs",
+      "verified_pdf_sha256": "334f459c48d5924eb0e6b7cdfd561567a53bbb3e8c28031a69490466fea0b0fd",
+      "verified_complete_file_set_unchanged": true
+    }
   ]
 }
