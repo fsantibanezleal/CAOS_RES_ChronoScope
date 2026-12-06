@@ -1,0 +1,17 @@
+\begingroup\small
+\begin{longtable}{@{}P{.22\textwidth}P{.14\textwidth}P{.14\textwidth}P{.29\textwidth}P{.09\textwidth}@{}}
+\caption{Root fields of the combination-binding contract, interface revision \texttt{1.0.0}. Types, units and structural constraints distinguish required members from optional metadata; nested records are listed separately.}\label{tab:contract-combination-binding}\\
+\toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endfirsthead
+\toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endhead
+\texttt{schema} & fixed value & metadata & enum=["chronosco\allowbreak{}pe.validated-com\allowbreak{}binations/v1","c\allowbreak{}hronoscope.valid\allowbreak{}ated-combination\allowbreak{}s/v2"] & yes\\
+\texttt{identity} & string & metadata & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
+\texttt{protocol} & fixed value & metadata & const=\{"context\_\allowbreak{}\allowbreak{}cap":512,"max\_\allowbreak{}or\allowbreak{}igins":3,"scale"\allowbreak{}:"seasonal difference of the supplied prefix","loop\_\allowbreak{}ex\allowbreak{}ecution":"unchan\allowbreak{}ged recursive expert loops compiled by Numba without fastmath; reference parity tested","primary\allowbreak{}":"ValidationMix versus RecencyMean mean series MASE, separately per dataset","select\allowbreak{}ion":"completed historical targets only; no outer target selects a configuration"\} & yes\\
+\texttt{datasets} & fixed value & metadata & const=\{"m4\_\allowbreak{}weekl\allowbreak{}y":\{"record":465\allowbreak{}6522,"file":"m4\_\allowbreak{}\allowbreak{}weekly\_\allowbreak{}dataset.t\allowbreak{}sf","count":359,\allowbreak{}"horizon":13,"se\allowbreak{}asonality":52\},"\allowbreak{}m3\_\allowbreak{}monthly":\{"re\allowbreak{}cord":4656298,"f\allowbreak{}ile":"m3\_\allowbreak{}monthly\allowbreak{}\_\allowbreak{}dataset.tsf","c\allowbreak{}ount":1428,"hori\allowbreak{}zon":18,"seasona\allowbreak{}lity":12\}\} & yes\\
+\texttt{code\_\allowbreak{}sha256} & object & metadata &  & yes\\
+\texttt{input\_\allowbreak{}sha256} & fixed value & metadata & const=\{"m4\_\allowbreak{}weekl\allowbreak{}y":"1b6b9cd34d58\allowbreak{}98e1def551a997b8\allowbreak{}80f4add150736095\allowbreak{}e0f2f07084513131\allowbreak{}b006","m3\_\allowbreak{}monthl\allowbreak{}y":"962e5e217d3c\allowbreak{}98780ef240416daa\allowbreak{}4773a8e65961ea47\allowbreak{}e0a769178be58622\allowbreak{}d9c5"\} & yes\\
+\texttt{packages} & object & metadata &  & yes\\
+\texttt{numerical\_\allowbreak{}provider} & object reference & metadata & No explicit range & no\\
+\texttt{runtime} & object reference & metadata & No explicit range & no\\
+\bottomrule
+\end{longtable}
+\endgroup

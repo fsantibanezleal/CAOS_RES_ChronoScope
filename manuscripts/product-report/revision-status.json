@@ -1,0 +1,12 @@
+{
+  "state": "working-revision",
+  "published": false,
+  "version": "0.27.002",
+  "title": "ChronoScope: Time-Series Diagnostics, Forecast Evaluation and Numerical Provenance",
+  "independent_reader_review": "accepted",
+  "published_predecessor_preserved": true,
+  "reserved_version_doi": null,
+  "scope": "Provenance and scope correction; no new forecast accuracy result",
+  "title_decision": "Re-evaluated against the retained result tables and current contract coverage",
+  "reviewed_pdf_sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c"
+}

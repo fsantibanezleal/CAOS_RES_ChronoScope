@@ -1,10 +1,10 @@
 # Reproduce the ChronoScope technical report
 
-Check the source files listed by SHA-256 in `publication.json` before
+Check the source files listed by SHA-256 in `build-receipt.json` before
 interpreting the PDF. The earlier evaluation and calibration inputs are
 available at [20fa935](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/20fa9357716b534c4fdd3a5aa66cacd9eb66e416).
 The separate Timestral experiment is at [a9b83ea](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/a9b83ea22cbedd1856ab6b5839d95f2caa7f4e4e).
-Use the source tree containing this guide for the published TeX files, updated
+Use the source tree containing this guide for the working TeX files, updated
 generators and combined PDF. The original source bundle for the historical
 fresh execution identifies 56 recovered files by digest.
 
@@ -34,7 +34,7 @@ Check each command's `--help` for external receipt options. The historical repla
 
 New common-holdout candidates require `python scripts/reevaluate.py --output <external-candidate.json>`. This command refuses destinations inside the repository. It does not overwrite the report's retained studies.
 
-The eighteen lesson notebooks use the [explicit reference runtime](../../docs/guides/notebook-references.md), including actual model fits/inferences and the browser training/calibration producers. Fresh-kernel checking is separate from rescoring a retained table.
+The eighteen lesson notebooks use the [explicit reference runtime](../../../docs/guides/notebook-references.md), including actual model fits/inferences and the browser training/calibration producers. Fresh-kernel checking is separate from rescoring a retained table.
 
 The combination manuscript's reconstruction instructions specify the two
 original Monash TSF files and the source-prefix checker. The retained numbers

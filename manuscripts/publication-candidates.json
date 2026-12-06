@@ -3,41 +3,27 @@
   "candidates": [
     {
       "kind": "technical-report",
-      "version": "0.27.001",
-      "covers": [
-        "BS-1"
-      ],
-      "state": "published",
+      "version": "0.27.002",
+      "state": "working-revision",
       "pdf": "manuscripts/product-report/main.pdf",
-      "sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2",
       "source": "manuscripts/product-report/tex/main.tex",
-      "source_sha256": "64a8568fa8cd0d26028de10b8d43b662f99a2efd255292290e6fc6001b8c2b6b",
-      "version_doi": "10.5281/zenodo.24663814",
+      "sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c",
+      "source_sha256": "8c38aa756526331b4c970ac896a7f98c6c315e3a9ad60cd4c3ac6809f5397d61",
       "concept_doi": "10.5281/zenodo.23874816",
-      "doi": "10.5281/zenodo.24663814",
-      "record_url": "https://zenodo.org/records/24663814",
-      "reviewed_pdf_sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2",
-      "reviewed_source_sha256": "64a8568fa8cd0d26028de10b8d43b662f99a2efd255292290e6fc6001b8c2b6b",
-      "independent_reviewed_working_pdf_sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2"
+      "predecessor_doi": "10.5281/zenodo.24663814",
+      "independent_reviewed_working_pdf_sha256": "ebbd8586022c655f932dc00334994257442c9add6d5ab9d7e3996dda18dea40c"
     },
     {
       "kind": "manuscript",
-      "version": "0.3",
-      "covers": [
-        "BS-1"
-      ],
-      "state": "published",
+      "version": "0.4",
+      "state": "working-revision",
       "pdf": "manuscripts/context-memory/main.pdf",
-      "sha256": "d23d52dd938c8e8083a6e1e8c3e38e3eafe488a94527e8e8ea6027c657d81a81",
       "source": "manuscripts/context-memory/tex/main.tex",
-      "source_sha256": "3fa13801b7283a3b70a48cefcd4f15481256693efbe8da6103012828f7e621ab",
-      "version_doi": "10.5281/zenodo.24123068",
+      "sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d",
+      "source_sha256": "7fb5cdfabbe1c51601baf0644fd498d97fcef56cf7b5aee7a9d4b6058ca61fb8",
       "concept_doi": "10.5281/zenodo.23874820",
-      "doi": "10.5281/zenodo.24123068",
-      "record_url": "https://zenodo.org/records/24123068",
-      "reviewed_pdf_sha256": "d23d52dd938c8e8083a6e1e8c3e38e3eafe488a94527e8e8ea6027c657d81a81",
-      "reviewed_source_sha256": "3fa13801b7283a3b70a48cefcd4f15481256693efbe8da6103012828f7e621ab",
-      "independent_reviewed_working_pdf_sha256": "792bbf34c6378aadb01a7e10892c013c1199f9709e92bc672abb9b33fe63e354"
+      "predecessor_doi": "10.5281/zenodo.24123068",
+      "independent_reviewed_working_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d"
     },
     {
       "kind": "companion-study-revision",

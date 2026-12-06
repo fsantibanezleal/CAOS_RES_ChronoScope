@@ -26,7 +26,7 @@
     ],
     "license": "cc-by-4.0",
     "language": "eng",
-    "version": "0.3",
+    "version": "0.4",
     "related_identifiers": [
       {
         "relation": "isSupplementedBy",
@@ -189,7 +189,7 @@
       "F. X. Diebold, Comparing predictive accuracy, twenty years later: A personal perspective on the use and abuse of Diebold-Mariano tests. PIER Working Paper 12-035, 2012. https://economics.sas.upenn.edu/sites/default/files/filevault/12-035.pdf.",
       "S. Boyd and L. Vandenberghe, Convex optimization. Cambridge University Press, 2004. https://web.stanford.edu/~boyd/cvxbook/."
     ],
-    "publication_date": "2026-11-11",
-    "version_notes": "Adds temporal selection derivations, full source and origin accounting, paired case-level uncertainty, measured worker timings and a reproducible standalone manuscript build."
+    "publication_date": "2026-12-06",
+    "version_notes": "Clarify numerical provenance and historical execution limits; describe every current contract, correct unsupported runtime wording and improve result-table and interval-figure presentation. Retained forecast experiments and numerical outcomes are unchanged."
   }
 }

@@ -1,0 +1,12 @@
+{
+  "state": "working-revision",
+  "published": false,
+  "version": "0.4",
+  "title": "Temporally Validated Forecast Combinations on Two Benchmark Collections",
+  "independent_reader_review": "accepted",
+  "published_predecessor_preserved": true,
+  "reserved_version_doi": null,
+  "scope": "Provenance and scope correction; no new forecast accuracy result",
+  "title_decision": "Re-evaluated against the retained result tables and current contract coverage",
+  "reviewed_pdf_sha256": "be2d9c01a6437488bbf15539f6d4b9c259c56c9ae99cfe57765a43463a37913d"
+}
