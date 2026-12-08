@@ -3,10 +3,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/fsantibanezleal/CAOS_RES_ChronoScope/ci.yml?branch=main&label=CI)](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/actions)
 [![License](https://img.shields.io/github/license/fsantibanezleal/CAOS_RES_ChronoScope)](LICENSE)
 [![Version](https://img.shields.io/github/v/tag/fsantibanezleal/CAOS_RES_ChronoScope?label=version&sort=semver)](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tags)
-[![Live demo](https://img.shields.io/badge/demo-live-2ea44f)](https://chronoscope.fasl-work.com)
+[![App](https://img.shields.io/badge/app-online-2ea44f)](https://chronoscope.fasl-work.com)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21508920-blue)](https://doi.org/10.5281/zenodo.21508920)
 
 **Live app: <https://chronoscope.fasl-work.com>**
+
+Current software candidate: **0.27.002**. The updated technical report v0.27.002 ([DOI 10.5281/zenodo.24891064](https://doi.org/10.5281/zenodo.24891064)) and forecast-combination manuscript v0.4 ([DOI 10.5281/zenodo.24891130](https://doi.org/10.5281/zenodo.24891130)) document numerical provenance and the retained results. Software release acceptance and deployment of this candidate remain pending.
 
 Preprint (CC-BY-4.0): *"Prequential Evaluation of Adaptive Prediction Intervals:
 A Fifteen-Series Replay Study"*, concept DOI
@@ -20,7 +22,7 @@ comparison replays **22 forecast variants evaluated on common final holdouts** w
 contiguous histories, pinned packages and checkpoint revisions. The earlier comparison
 remains available through the study selector.
 
-The [technical report](https://doi.org/10.5281/zenodo.24663814) documents the procedures, data contracts
+The [technical report](https://doi.org/10.5281/zenodo.24891064) documents the procedures, data contracts
 and validation. The separate [Timestral study](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/a9b83ea22cbedd1856ab6b5839d95f2caa7f4e4e/docs/research/timestral-v1) evaluates four checkpoint
 sizes on fifteen selected blocks and retains all 60 forecast paths.
 ContextMemory did not improve mean MASE

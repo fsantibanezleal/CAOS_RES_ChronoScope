@@ -39,6 +39,7 @@ import matplotlib.pyplot as plt
 import importlib.metadata
 root = next(p for p in Path.cwd().parents if (p / "VERSION").is_file())
 sys.path.insert(0, str(root / "data-pipeline"))
+sys.path.insert(0, str(root / "scripts"))
 from engine.model.validated_combination import fit_validated
 from engine.model.context_memory import fit_context_memory
 from engine.reevaluation import metrics
@@ -321,6 +322,79 @@ La mejora útil es acotada: una regla temporal fija produce mejores pronósticos
 ]
 
 
+BINDING_CELLS = [
+    (
+        "markdown",
+        r"""### When the same parameters describe a different computation
+
+A temporal split prevents future outcomes from selecting weights, but it does not establish that a resumed forecast used the same implementation. The study boundary therefore describes the calculation as well as its inputs. Its `protocol` fixes the history cap, origin budget, selection information and score; `datasets` gives the source record, series count, horizon and seasonality. `input_sha256` identifies the original source bytes. `code_sha256` identifies the orchestration and numerical implementation files, while `packages` records the retained dependency versions. The `identity` names that complete registered combination rather than a model's accuracy.
+
+For a new provider-bound calculation, let $D$ denote dataset definitions and input digests, $F$ implementation-file digests, $P$ package and provider identities, $R$ the configured execution profile and $\theta$ the declared protocol. Its namespace is
+
+$$b = \operatorname{SHA256}\!\left(\operatorname{canonicalJSON}(D,F,P,R,\theta)\right).$$
+
+Canonical JSON means deterministic key ordering and serialization, not an equivalence proof between different algorithms. New bindings additionally record hashes of installed provider payloads and the Python, platform, worker and configured-thread profile. Changing a provider must select another namespace even when a thin local import file is unchanged. This identity protects interpretation and cache reuse; it does not prove statistical calibration, computational performance or generalization. We now inspect the original study's retained header, without attaching today's runtime to a historical calculation.""",
+        r"""### Cuándo los mismos parámetros describen otro cálculo
+
+Un corte temporal impide seleccionar pesos con resultados futuros, pero no demuestra que un pronóstico reanudado utilizó la misma implementación. Por eso, el límite del estudio describe tanto el cálculo como sus entradas. `protocol` fija el límite de historia, presupuesto de orígenes, información para seleccionar y puntuación; `datasets` proporciona registro de origen, cantidad de series, horizonte y estacionalidad. `input_sha256` identifica los bytes originales. `code_sha256` identifica archivos de coordinación e implementación numérica, mientras `packages` registra versiones conservadas de dependencias. `identity` nombra esa combinación registrada completa, no la exactitud de un modelo.
+
+Para un cálculo nuevo vinculado al proveedor, sean $D$ las definiciones de conjuntos y hashes de entrada, $F$ los de implementación, $P$ las identidades de paquetes y proveedor, $R$ el perfil configurado y $\theta$ el protocolo declarado. Su espacio de caché es
+
+$$b = \operatorname{SHA256}\!\left(\operatorname{canonicalJSON}(D,F,P,R,\theta)\right).$$
+
+JSON canónico significa orden y serialización deterministas de claves, no una demostración de equivalencia entre algoritmos. Los vínculos nuevos también registran hashes del proveedor instalado y el perfil de Python, plataforma, procesos y límites de hilos configurados. Cambiar el proveedor debe seleccionar otro espacio aunque el pequeño archivo local de importación permanezca igual. Esta identidad protege interpretación y reutilización de caché; no demuestra calibración, rendimiento ni generalización. Ahora examinamos la cabecera conservada del estudio original, sin atribuir el entorno actual a un cálculo histórico.""",
+    ),
+    (
+        "code",
+        '''binding = json.loads((root / "docs/research/combination-binding-example.json").read_text())
+print("Retained schema:", binding["schema"])
+print("Recorded origin budget:", binding["protocol"]["max_origins"])
+for name, source in binding["datasets"].items():
+    print(name, "series:", source["count"], "horizon:", source["horizon"])
+print("Recorded dependency versions:", binding["packages"])
+print("Installed provider payload was retained:", "numerical_provider" in binding)
+print("Original Python/platform profile was retained:", "runtime" in binding)
+''',
+    ),
+    (
+        "markdown",
+        """The displayed header is the registered historical version, not a newly executed external study. Its missing provider payload and Python/platform profile remain missing. Current package versions printed during Setup describe the fitting calls made by this notebook; they cannot fill those historical fields. The older module paths in `code_sha256` identify the archived implementation and do not instruct the reader to import that obsolete namespace.
+
+Consider resuming two series after updating ForecastScope. Keeping only the same local import adapter would allow old and new numerical calculations to enter one aggregate. A forward binding prevents that mixture by checking the installed provider before work, before each cache transaction and after fitting. A spawned worker must match its parent's admitted profile. Selected development cases are exported serially and record their own execution context; an external study's worker count does not describe that separate calculation. Existing historical evidence remains available for rescoring, but cannot authorize a fresh provider-bound export. These distinctions preserve the earlier accuracy result while requiring a separately identified experiment for new fitted outcomes.""",
+        """La cabecera mostrada corresponde a la versión histórica registrada, no a un nuevo estudio externo ejecutado. Sus datos ausentes sobre archivos del proveedor y perfil de Python/plataforma siguen ausentes. Las versiones actuales impresas en Preparación describen los ajustes de este notebook; no pueden completar campos históricos. Las rutas antiguas de módulos en `code_sha256` identifican la implementación archivada y no indican importar ese espacio obsoleto.
+
+Considere reanudar dos series después de actualizar ForecastScope. Conservar solo el mismo adaptador local permitiría mezclar cálculos numéricos antiguos y nuevos en un agregado. Un vínculo nuevo evita esa mezcla comprobando el proveedor instalado antes del trabajo, antes de cada transacción de caché y después del ajuste. Cada proceso nuevo debe coincidir con el perfil admitido del proceso principal. Los casos de desarrollo seleccionados se exportan de forma serial y registran su propio contexto; la cantidad de procesos del estudio externo no describe ese cálculo separado. La evidencia histórica permite recalcular puntuaciones, pero no autoriza una exportación nueva vinculada al proveedor. Estas distinciones conservan el resultado anterior y exigen identificar por separado los nuevos ajustes.""",
+    ),
+]
+BINDING_CELLS[2:2] = [
+    (
+        "markdown",
+        """The equation now becomes a concrete calculation. For the retained version, the payload contains exactly five members: protocol, datasets, implementation digests, input digests and package versions. The shared producer/checker helper sorts keys and retains Python's default JSON whitespace and ASCII escaping before UTF-8 encoding. A compact serializer would produce a different digest even for the same fields, so the convention is part of this experimental identity.
+
+The first printed equality compares the computed digest with the genuine retained identifier. The second calculation increases the declared origin budget in a deep copy to illustrate namespace separation. This counterfactual is deliberately not passed to admission, executed as a forecast study or merged into the retained result. It changes the declared experiment rather than recovering missing historical information. The fitting calls above remain the actual methods executed by this notebook.""",
+        """La ecuación se convierte ahora en un cálculo concreto. Para la versión conservada, la entrada contiene exactamente cinco miembros: protocolo, conjuntos, hashes de implementación, hashes de entrada y versiones de paquetes. El helper compartido por productor y comprobador ordena claves y conserva los espacios y escapes ASCII predeterminados de JSON en Python antes de codificar en UTF-8. Un serializador compacto produciría otro hash incluso con los mismos campos; esa convención forma parte de la identidad experimental.
+
+La primera igualdad impresa compara el hash calculado con el identificador real conservado. El segundo cálculo aumenta el presupuesto declarado de orígenes en una copia profunda para ilustrar separación de espacios. Este caso hipotético no se envía a admisión, no se ejecuta como estudio y no se incorpora al resultado conservado. Cambia el experimento declarado, sin recuperar información histórica ausente. Los ajustes anteriores siguen siendo los métodos realmente ejecutados por este notebook.""",
+    ),
+    (
+        "code",
+        '''import copy
+from numerical_provider_identity import combination_fingerprint
+fields = ("protocol", "datasets", "code_sha256", "input_sha256", "packages")
+payload = {key: binding[key] for key in fields}
+computed = combination_fingerprint(payload)
+counterfactual = copy.deepcopy(payload)
+counterfactual["protocol"]["max_origins"] += 1
+hypothetical = combination_fingerprint(counterfactual)
+print("Exact retained serialization matches:", computed == binding["identity"])
+print("Illustrative changed protocol selects another identity:", hypothetical != computed)
+print("No counterfactual study has been executed or admitted.")
+''',
+    ),
+]
+CELLS[-1:-1] = BINDING_CELLS
+
+
 SETUP_EN = """## Setup
 
 Use the declared notebook environment. Recreate its exact direct dependencies before executing the lesson:
@@ -334,7 +408,7 @@ The setup cell prints the installed versions so the runtime can be compared with
 """
 SETUP_ES = """## Preparación
 
-Utilice el entorno declarado de cuadernos. Reproduzca sus dependencias directas exactas antes de ejecutar la lección:
+Utilice el entorno declarado de notebooks. Reproduzca sus dependencias directas exactas antes de ejecutar la lección:
 
 ```sh
 python -m pip install numpy==2.4.6 scipy==1.15.3 matplotlib==3.10.8 statsforecast==2.0.3
@@ -376,6 +450,8 @@ for item in CELLS:
             "earlier =": "Refit an earlier information cutoff, then inspect original-query weights.",
             "development =": "Execute both variants on every original contiguous development prefix.",
             "fig, axes =": "Compare external collections separately, retaining the statistical comparator.",
+            "binding =": "Read the registered historical computation boundary without inventing missing runtime evidence.",
+            "import copy": "Compute the actual historical identity and an explicitly hypothetical protocol-change identity.",
         }
         comment = next(v for k, v in comments.items() if first.startswith(k))
         item = ("code", "# " + comment + "\n" + item[1])
@@ -399,7 +475,8 @@ def main():
             title="Choosing a combination before its target arrives"
             if lang == "en"
             else "Elegir una combinación antes de que llegue su objetivo",
-            data=["data/derived/reevaluation.json", "data/derived/validated-combinations.json"],
+            data=["data/derived/reevaluation.json", "data/derived/validated-combinations.json",
+                  "docs/research/combination-binding-example.json"],
             sources=[
                 "https://doi.org/10.1016/j.ijforecast.2006.03.001",
                 "https://doi.org/10.1016/j.ijforecast.2019.02.011",

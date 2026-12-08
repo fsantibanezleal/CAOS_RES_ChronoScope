@@ -5,6 +5,9 @@ Python environments and the frontend lock; `02_generate-data` prepares an extern
 candidate; `03_dev` validates the shipped corpus before starting Vite. Both PowerShell
 and Bash entry points call the same standard-library workflow implementation.
 
+The [web runtime guide](../../docs/guides/web-runtime.md) records the current exact
+browser dependencies, supported compiler constraints and release validation boundary.
+
 Set absolute external `CAOS_VENVS_ROOT`, `CAOS_DATA_ROOT`, `CAOS_MODELS_ROOT`
 and `CAOS_TEMP_ROOT` in the process environment or `.env`. Initialization allocates
 environments under `<CAOS_VENVS_ROOT>/chronoscope/<runtime>`. An existing runtime

@@ -27,6 +27,9 @@
     ]
   },
   "contracts": {
+    "combination-binding": [
+      "01-forecast-decisions/05-temporal-validation.ipynb"
+    ],
     "trace": [
       "01-forecast-decisions/02-seasonal-phase.ipynb",
       "02-sequence-evidence/04-information-boundaries.ipynb"

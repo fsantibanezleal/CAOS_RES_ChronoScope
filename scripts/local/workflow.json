@@ -1881,6 +1881,7 @@
     "docs/research/browser-linear/v1/normalized-ridge.onnx",
     "docs/research/browser-linear/v1/results.json",
     "docs/research/browser-linear/v1/series.json.gz",
+    "docs/research/combination-binding-example.json",
     "docs/research/provider-migration-source-archive.json",
     "docs/research/provider-migration-source.zip",
     "docs/research/retained-case-inventory.json",
