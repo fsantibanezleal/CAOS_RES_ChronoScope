@@ -8,7 +8,7 @@
 
 **Live app: <https://chronoscope.fasl-work.com>**
 
-Current software candidate: **0.27.002**. The updated technical report v0.27.002 ([DOI 10.5281/zenodo.24891064](https://doi.org/10.5281/zenodo.24891064)) and forecast-combination manuscript v0.4 ([DOI 10.5281/zenodo.24891130](https://doi.org/10.5281/zenodo.24891130)) document numerical provenance and the retained results. Software release acceptance and deployment of this candidate remain pending.
+Current software candidate: **0.27.003**. The published technical report v0.27.002 ([DOI 10.5281/zenodo.24891064](https://doi.org/10.5281/zenodo.24891064)) and forecast-combination manuscript v0.4 ([DOI 10.5281/zenodo.24891130](https://doi.org/10.5281/zenodo.24891130)) document numerical provenance and the retained results. Software release acceptance and deployment of 0.27.003 remain pending.
 
 Preprint (CC-BY-4.0): *"Prequential Evaluation of Adaptive Prediction Intervals:
 A Fifteen-Series Replay Study"*, concept DOI
