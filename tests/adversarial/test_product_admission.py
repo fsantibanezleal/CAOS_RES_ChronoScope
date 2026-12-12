@@ -26,6 +26,23 @@ def test_mutated_frozen_input_is_refused(repo, tmp_path):
         adapter(repo).validate(stage)
 
 
+@pytest.mark.parametrize("mutation", ["missing", "changed"])
+def test_adversarial_run_binding_example_is_a_frozen_stage_input(repo, tmp_path, mutation):
+    stage = stage_of(repo, tmp_path / "candidate")
+    binding = stage / "docs/research/combination-binding-example.json"
+    assert binding.is_file(), "The declared run-binding document must reach the external stage"
+    if mutation == "missing":
+        binding.unlink()
+        expected = "missing contract documents"
+    else:
+        document = json.loads(binding.read_text(encoding="utf-8"))
+        document["identity"] = "0" * 64
+        binding.write_text(json.dumps(document), encoding="utf-8")
+        expected = "Frozen source changed"
+    with pytest.raises(ValueError, match=expected):
+        adapter(repo).validate(stage)
+
+
 @pytest.mark.parametrize("binding", ["trace_sha256", "code_sha256"])
 def test_stale_binding_is_refused(repo, binding):
     path = repo / "data/derived/reevaluation.json"

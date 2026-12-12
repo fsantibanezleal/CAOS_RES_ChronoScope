@@ -1,0 +1,14 @@
+{
+  "state": "published",
+  "published": true,
+  "version": "0.4",
+  "title": "Temporally Validated Forecast Combinations on Two Benchmark Collections",
+  "independent_reader_review": "accepted",
+  "published_predecessor_preserved": true,
+  "reserved_version_doi": "10.5281/zenodo.24891130",
+  "scope": "Provenance and scope correction; no new forecast accuracy result",
+  "title_decision": "Re-evaluated against the retained result tables and current contract coverage",
+  "reviewed_pdf_sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
+  "pdf_sha256": "3299aa47bcc149b21f75d2c8e17c15ddd2dcad59f81c4181b4c044c1d1876386",
+  "version_doi": "10.5281/zenodo.24891130"
+}

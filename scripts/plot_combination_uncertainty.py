@@ -8,6 +8,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,11 +33,12 @@ def main():
                     ax.errorbar(mean, y + offset, xerr=[[mean - lo], [hi - mean]], fmt="o", capsize=3,
                                 color=color, label=method if y == 0 else None)
             ax.axvline(0, linestyle="--", color="black", linewidth=.8)
+            ax.xaxis.set_major_locator(MaxNLocator(nbins=4))
             ax.set(yticks=[0, 1], yticklabels=["RecencyMean", "AutoTheta"], title=f"{title}: {metric.upper()}",
                    xlabel="Method minus control; negative favors method", ylim=(-.4, 1.4))
             ax.legend(fontsize=7)
     fig.tight_layout()
-    fig.savefig(output / "paired-series-intervals.pdf", bbox_inches="tight")
+    fig.savefig(output / "paired-series-intervals.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.6))
     for ax, metric in zip(axes, ["mase", "msis"]):
@@ -54,7 +56,7 @@ def main():
         ax.set(xticks=range(4), xticklabels=labels, ylabel="Fraction of complete series", title=f"ValidationMix: {metric.upper()}", ylim=(0, 1))
         ax.legend(fontsize=7, loc="upper center", bbox_to_anchor=(.5, -.23), ncol=3)
     fig.tight_layout()
-    fig.savefig(output / "paired-series-directions.pdf", bbox_inches="tight")
+    fig.savefig(output / "paired-series-directions.pdf", bbox_inches="tight", metadata={"CreationDate": None, "ModDate": None})
     plt.close(fig)
     fig, ax = plt.subplots(figsize=(9.2, 2.7))
     ax.broken_barh([(0, 5)], (2.8, .5), facecolors="#146a8a")

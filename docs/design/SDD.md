@@ -69,13 +69,13 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | notebooks/requirements.txt | matplotlib | 3.10.8 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
 | notebooks/requirements.txt | nbclient | 0.11.0 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
 | notebooks/requirements.txt | nbformat | 5.11.1 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
-| frontend | @fasl-work/caos-app-shell | 0.26.4 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | @testing-library/react | 16.3.2 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @fasl-work/caos-app-shell | 0.26.5 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @testing-library/react | 16.3.3 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | frontend | @types/katex | 0.16.8 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | @types/node | 22.20.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | @types/react | 19.2.17 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | @types/react-dom | 19.2.3 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | @vitejs/plugin-react | 6.1.2 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @types/node | 22.20.7 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @types/react | 19.3.3 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @types/react-dom | 19.3.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @vitejs/plugin-react | 6.3.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | antropy | 0.2.2 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | arch | 8.0.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | chronos-forecasting | 2.3.1 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
@@ -87,24 +87,24 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | frontend | openapi-typescript | 7.13.0 | Browser types generated from artifact schemas. | Handwritten mirrors were removed to prevent schema drift. |
 | frontend | katex | 0.19.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | lightgbm | 4.6.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend | lucide-react | 0.469.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | lucide-react | 1.88.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | mfdfa | 0.4.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend/package.json overrides | minimatch | 11.0.1 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
+| frontend/package.json overrides | minimatch | 11.0.10 | Patched JavaScript matcher for byte-bound contract generation. | The superseded version is refused; Redocly original/adapted hashes remain fixed. |
 | requirements-precompute.txt | mlforecast | 1.0.31 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | neuralforecast | 3.1.9 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | nolds | 0.6.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | numpy | 2.4.6 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend | onnxruntime-web | 1.27.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | onnxruntime-web | 1.31.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | pandas | 2.3.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend | playwright | 1.64.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | playwright | 1.65.2 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | preqts | 0.3.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | forecastscope | 0.1.5 | Published diagnostic, finite-prefix forecasting and temporal-combination APIs. | The installed source is verified against the release receipt. |
 | requirements-precompute.txt | pycatch22 | 0.4.5 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-dev.txt | pytest | 9.1.1 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | pywavelets | 1.8.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend | react | 19.2.7 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | react-dom | 19.2.7 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | react-router | 8.5.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | react | 19.3.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | react-dom | 19.3.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | react-router | 8.5.4 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-dev.txt | ruff | 0.15.18 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | ruptures | 1.1.10 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | scipy | 1.15.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
@@ -115,9 +115,9 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | frontend | typescript | 5.9.3 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | frontend | uplot | 1.6.32 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | utilsforecast | 0.2.16 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
-| frontend | vite | 8.3.5 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | vitest | 5.0.5 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
-| frontend | zustand | 5.0.2 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | vite | 8.4.1 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | vitest | 5.1.2 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | zustand | 5.1.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 
 ## Resources
 
@@ -229,7 +229,7 @@ The six visualization kinds, source/geometry derivations and their scientific bo
 | V5 | Which target blocks were observable at the historical query? | combination-case completed origin records and horizon | method timeline | Move cutoff and select an origin | Completion status, memory interval and panel | /story/method |
 | V6 | How do selected forecasts and interval endpoints compare with the reserved block? | fresh-reevaluation paths and scores | decision chart | Change method and move the shared lead cursor | Forecast path, held-out values, quantile readout and scores | /story/decision |
 
-Shell 0.26.4 provides the measured header band used to reserve drawing space.
+Shell 0.26.5 provides measured callout sizing and the corrected contained tablet stage used by the scientific story without product CSS overrides.
 The subjects are measured in the resized drawing, and the mobile stage floor
 preserves room for the chart or trajectory beneath the callouts.
 
@@ -238,4 +238,4 @@ The product runtime includes the complete CPU pipeline requirements. The teachin
 runtime includes ForecastScope for the volatility adapter. Existing runtime aliases
 are preserved when they belong to a different environment.
 
-The product adopts CAOS_PRODUCT_TEMPLATE 0.15.017 and exact published shell 0.26.4, including executive schema 2.1.0. Unmeasured cause contributions use null with bilingual evidence notes; no causal percentage is inferred from the forecasting studies. The adoption preserves the product-specific artifact sandbox, forecasting corpus and method ladder.
+The product uses CAOS_PRODUCT_TEMPLATE 0.15.018 and exact shell 0.26.5 candidate, including executive schema 2.1.0. Unmeasured cause contributions use null with bilingual evidence notes; no causal percentage is inferred from the forecasting studies. The adoption preserves the product-specific artifact sandbox, forecasting corpus and method ladder. Shell publication and consumer browser acceptance remain release gates.

@@ -60,12 +60,15 @@ def render_sequence_profile(output: Path):
 
 
 def main():
+    global REPORT
     from check_research_extensions import validate_diagnostics, validate_study
 
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--study",type=Path,default=ROOT/"data/derived/forecastability.json")
+    parser.add_argument("--output", type=Path, default=REPORT, help="Report directory; use the forward revision for edits")
     parser.add_argument("--sequence-output", type=Path, help="Render only the sequence figure to a named working-draft path")
     args = parser.parse_args()
+    REPORT = args.output.resolve()
     if args.sequence_output is not None:
         validate_diagnostics()
         render_sequence_profile(args.sequence_output)
@@ -116,18 +119,26 @@ def main():
         body += (
             "Exclusions by reason: " + "; ".join(f"{k}: {v}" for k, v in sorted(reasons.items())) + ".\n\n"
         )
-    body += "\\begin{center}\\begin{tabular}{lr}\n\\toprule Confirmation method & Mean MASE\\\\\\midrule\n"
+    body += (
+        r"\begin{table}[htbp]\centering\small" + "\n"
+        + r"\caption{Mean MASE of all eight forecasting methods on the "
+        + f"{summary['confirmation_n']:,}"
+        + r" held-out M4 Daily confirmation series. Each series receives equal weight; the discovery-selected constant is distinct from the future-informed oracle.}"
+        + "\n" + r"\label{tab:corpus-confirmation-models}" + "\n"
+        + "\\begin{tabular}{lr}\n\\toprule Confirmation method & Mean MASE\\\\\\midrule\n"
+    )
     body += "\n".join(
         f"{name} & {value:.4f} \\\\"
         for name, value in sorted(summary["model_mean_mase"].items(), key=lambda r: r[1])
     )
-    body += "\n\\bottomrule\\end{tabular}\\end{center}"
+    body += "\n\\bottomrule\\end{tabular}\\end{table}"
     text("corpus-summary.tex", body)
 
     lines = [
         r"\begingroup\footnotesize\setlength{\tabcolsep}{3pt}",
         r"\begin{longtable}{p{.35\textwidth}rrrrrr}",
-        r"\caption{All forty prespecified features. D/C denote discovery/confirmation. Signed Kendall effects, BY-adjusted probabilities and the fixed confirmation decision are retained, including negative outcomes. Available counts and raw probabilities are in the public artifact.}\\",
+        r"\caption{All forty prespecified features. D/C denote discovery/confirmation. Signed Kendall effects, BY-adjusted probabilities and the fixed confirmation decision are retained, including negative outcomes. Available counts and raw probabilities are in the public artifact.}\label{tab:corpus-associations}\\",
+        r"\toprule Feature & $n_D$ & $\tau_D$ & $q_D$ & $n_C$ & $\tau_C$ & $q_C$\\\midrule\endfirsthead",
         r"\toprule Feature & $n_D$ & $\tau_D$ & $q_D$ & $n_C$ & $\tau_C$ & $q_C$\\\midrule\endhead",
     ]
     for row in summary["associations"]:
@@ -149,7 +160,8 @@ def main():
     archived = {r["name"]: r for r in archive["summary"]}
     rows = [
         r"\begin{longtable}{lrrr}",
-        r"\caption{Fresh execution alongside the archived-path comparison. The same fifteen final blocks are used in both; these are not independent replications.}\\",
+        r"\caption{Fresh execution alongside the archived-path comparison. The same fifteen final blocks are used in both; these are not independent replications.}\label{tab:fresh-results}\\",
+        r"\toprule Method & Archived MASE & Fresh MASE & Fresh coverage\\\midrule\endfirsthead",
         r"\toprule Method & Archived MASE & Fresh MASE & Fresh coverage\\\midrule\endhead",
     ]
     for row in sorted(fresh["summary"], key=lambda r: r["mean_mase"]):

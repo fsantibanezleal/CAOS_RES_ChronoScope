@@ -1,4 +1,5 @@
-# CPU-only environment for the frozen M4 Weekly/M3 Monthly combination study.
+# CPU-only environment for new provider-bound M4 Weekly/M3 Monthly studies.
+# The historical study retains its original archived source and dependency receipt.
 # Full diagnostics and neural/checkpoint experiments use their separate environments.
 numpy==2.4.6
 scipy==1.15.3
@@ -8,3 +9,5 @@ pandas==2.3.3
 statsmodels==0.14.6
 coreforecast==0.0.17
 utilsforecast==0.2.16
+forecastscope==0.1.5
+jsonschema==4.26.0

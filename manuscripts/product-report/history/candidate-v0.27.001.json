@@ -1,0 +1,19 @@
+{
+  "kind": "technical-report",
+  "version": "0.27.001",
+  "covers": [
+    "BS-1"
+  ],
+  "state": "published",
+  "pdf": "manuscripts/product-report/main.pdf",
+  "sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2",
+  "source": "manuscripts/product-report/tex/main.tex",
+  "source_sha256": "64a8568fa8cd0d26028de10b8d43b662f99a2efd255292290e6fc6001b8c2b6b",
+  "version_doi": "10.5281/zenodo.24663814",
+  "concept_doi": "10.5281/zenodo.23874816",
+  "doi": "10.5281/zenodo.24663814",
+  "record_url": "https://zenodo.org/records/24663814",
+  "reviewed_pdf_sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2",
+  "reviewed_source_sha256": "64a8568fa8cd0d26028de10b8d43b662f99a2efd255292290e6fc6001b8c2b6b",
+  "independent_reviewed_working_pdf_sha256": "c2a1d60603409ba67a8cbf8d09f08a1f40b7b9af418e119f9f92ae13bdbbdfa2"
+}

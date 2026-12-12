@@ -43,6 +43,9 @@
       },
       "BrowserCalibration": {
         "$ref": "./schemas/browser-calibration.schema.json"
+      },
+      "CombinationRunBinding": {
+        "$ref": "./schemas/combination-run-binding.schema.json"
       }
     }
   }

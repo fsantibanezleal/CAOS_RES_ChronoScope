@@ -1,7 +1,7 @@
 {
   "schema": "chronoscope.readiness/v1",
-  "product_version": "0.27.001",
-  "catalog_sha256": "867d58642d93ad3df83ee1b29207549f2ccafb0050291995f92332d9b17477e8",
+  "product_version": "0.27.002",
+  "catalog_sha256": "3c427c5f2ce5ed512069a8479f7de5cadcde5aaf2a1809958e6949192f474de8",
   "contracts": [
     {
       "id": "trace",
@@ -89,7 +89,7 @@
     },
     {
       "id": "combination-index",
-      "version": "1.0.0",
+      "version": "1.2.0",
       "status": "real",
       "state": "available",
       "missing": []
@@ -103,6 +103,13 @@
     },
     {
       "id": "readiness",
+      "version": "1.0.0",
+      "status": "real",
+      "state": "available",
+      "missing": []
+    },
+    {
+      "id": "combination-binding",
       "version": "1.0.0",
       "status": "real",
       "state": "available",

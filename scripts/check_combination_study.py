@@ -8,14 +8,53 @@ import hashlib
 import json
 from pathlib import Path
 
+from jsonschema import Draft202012Validator
 import numpy as np
 
-from source_bindings import implementation_sources
+from source_bindings import fingerprint, implementation_sources
+from numerical_provider_identity import combination_fingerprint
 
 ROOT = Path(__file__).resolve().parents[1]
 EXPERTS = ("SeasonalNaive", "SES", "Holt", "HoltWinters", "Theta")
 METHODS = {*EXPERTS, "AutoETS", "AutoTheta", "ContextMemory", "RecencyMean", "EqualMean",
            "ContextMemoryCV", "ValidationMix"}
+
+
+def validate_binding(document, *, require_current_sources=False):
+    """Admit the complete versioned protocol before reading any numerical inputs."""
+    schema = json.loads((ROOT / 'docs/contracts/schemas/combination-run-binding.schema.json').read_text(encoding='utf-8'))
+    errors = list(Draft202012Validator(schema).iter_errors(document))
+    if errors:
+        raise ValueError('Combination binding is invalid: ' + errors[0].message)
+    keys = ['protocol', 'datasets', 'code_sha256', 'input_sha256', 'packages']
+    legacy = document['schema'] == 'chronoscope.validated-combinations/v1'
+    if legacy:
+        if require_current_sources:
+            raise ValueError('Legacy binding is admitted for rescoring only, not a fresh export')
+        receipt = json.loads((ROOT / 'docs/research/provider-migration-source-archive.json').read_text(encoding='utf-8'))
+        registered = {value for row in receipt['experiments'].values()
+                      for key, value in row.items() if key.startswith('code_binding')}
+        if fingerprint(document['code_sha256']) not in registered:
+            raise ValueError('Unregistered legacy source inventory in combination binding')
+    else:
+        keys += ['numerical_provider', 'runtime']
+        provider = document['numerical_provider']
+        if document['packages']['forecastscope'] != provider['version']:
+            raise ValueError('Combination binding provider version differs from its package version')
+        for name in provider['files_sha256']:
+            if not name.startswith('forecastscope/') or '..' in Path(name).parts or '\\' in name:
+                raise ValueError('Unsafe provider path in combination binding')
+    expected = combination_fingerprint({key: document[key] for key in keys})
+    if document['identity'] != expected:
+        raise ValueError('Combination binding identity differs from its recorded protocol and implementation')
+    if require_current_sources:
+        for name, expected_hash in document['code_sha256'].items():
+            path = (ROOT / name).resolve()
+            if not path.is_relative_to(ROOT) or not path.is_file():
+                raise ValueError('Combination binding source inventory is unavailable')
+            if hashlib.sha256(path.read_bytes()).hexdigest() != expected_hash:
+                raise ValueError('Combination binding source differs from the current exporter: ' + name)
+    return {'schema': document['schema'], 'identity': document['identity'], 'legacy_rescoring_only': legacy}
 
 
 def admit_eligibility(row, y, h, m):
@@ -36,10 +75,11 @@ def admit_eligibility(row, y, h, m):
     return expected
 
 
-def validate(document, source_root):
+def validate(document, source_root, *, require_current_sources=False):
     from check_forecast_units import boundary
     from run_forecastability_study import series_from_tsf
 
+    validate_binding(document, require_current_sources=require_current_sources)
     assert len(document["series"]) == 1787, "Incomplete source inventory"
     implementation_sources(document["code_sha256"], ROOT)
     methods_checked, origins_checked = 0, 0
