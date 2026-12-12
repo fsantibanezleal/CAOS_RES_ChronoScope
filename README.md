@@ -76,8 +76,12 @@ runtime. The default generation path verifies the admitted fresh experiment; it 
 pretend to rerun foundation models. Local scientific tests, notebook reproduction,
 frontend checks and the browser matrix are recorded separately from remote delivery.
 
-The [manuscript review set](manuscripts/README.md) contains the detailed report, the
-contextual-combination paper and a revision of the streaming study. The technical report v0.27.001, combination preprint v0.3 and streaming revision v2.6 are published with verified PDF checksums and separate manuscript records.
+The [manuscript set](manuscripts/README.md) contains the detailed report, the
+forecast-combination paper and the streaming study. The latest published versions
+are technical report v0.27.002, combination preprint v0.4 and streaming revision
+v2.6, each with a DOI and a bound PDF checksum. Unpublished working revisions under
+each manuscript's `next/` folder are labeled separately and do not replace those
+published records.
 
 
 ## Areas
@@ -87,7 +91,7 @@ contextual-combination paper and a revision of the streaming study. The technica
 | Web | [frontend/](frontend/) | active | Interactive atlas and static app shell integration |
 | API | [app/](app/) | dormant: static Pages deployment serves committed artifacts | Optional read-only FastAPI service |
 | Core pipelines | [data-pipeline/](data-pipeline/) | active | Forecasting engines analysis stages and artifact export |
-| Packages | [ForecastScope on PyPI](https://pypi.org/project/forecastscope/0.1.4/) and [preqts on PyPI](https://pypi.org/project/preqts/) | active | Reusable diagnostics, forecasts, combinations and prequential evaluation; exact versions are pinned |
+| Packages | [ForecastScope on PyPI](https://pypi.org/project/forecastscope/0.1.5/) and [preqts on PyPI](https://pypi.org/project/preqts/) | active | Reusable diagnostics, forecasts, combinations and prequential evaluation; exact versions are pinned |
 | Notebooks | [notebooks/](notebooks/) | active | Eighteen English and Spanish forecasting, sequence, corpus, temporal-combination and information-timing lessons |
 | Data | [data/](data/) | active | Case inputs provenance and committed derived artifacts |
 | Contracts | [docs/contracts/](docs/contracts/) | active | Artifact schemas compatibility and boundary records |
