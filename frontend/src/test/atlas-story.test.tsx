@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { act, cleanup, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { useLangStore } from '@fasl-work/caos-app-shell';
+import { BROWSER_LINEAR_NAME } from '../lib/calibratedLinearIntervals';
 import type { AtlasData } from '../state/AtlasSource';
 
 const fixture = vi.hoisted(() => {
@@ -28,7 +29,7 @@ const data: AtlasData = {
 };
 
 function sourceWithPathCount(count: number) {
-  const liveMethod = { name: 'BrowserNLinear', color: '#345678', point: [60, 61], lower: [59, 60], upper: [61, 62] };
+  const liveMethod = { name: BROWSER_LINEAR_NAME, color: '#345678', point: [60, 61], lower: [59, 60], upper: [61, 62] };
   const methods = count === 23 ? [...data.methods, liveMethod] : data.methods;
   const rows = count === 23 ? [...data.rows, { name: liveMethod.name, family: 'linear (live)', mase: 1, coverage: 0.5 }] : data.rows;
   return {
