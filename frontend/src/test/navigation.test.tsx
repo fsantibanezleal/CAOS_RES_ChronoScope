@@ -10,6 +10,7 @@ vi.hoisted(() => {
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
 });
+const originalFonts = Object.getOwnPropertyDescriptor(document, 'fonts');
 
 function Location() {
   const loc = useLocation();
@@ -20,11 +21,21 @@ function mount(path: string) {
 }
 beforeEach(() => {
   useLangStore.setState({ lang: 'en' });
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: { addEventListener() {}, removeEventListener() {}, ready: Promise.resolve() },
+  });
   vi.stubGlobal('ResizeObserver', class { observe() {} unobserve() {} disconnect() {} });
   vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
   vi.stubGlobal('fetch', () => Promise.reject(new Error('No data service in navigation test')));
 });
-afterEach(() => { useLangStore.setState({ lang: 'en' }); cleanup(); vi.unstubAllGlobals(); });
+afterEach(() => {
+  useLangStore.setState({ lang: 'en' });
+  cleanup();
+  if (originalFonts) Object.defineProperty(document, 'fonts', originalFonts);
+  else Reflect.deleteProperty(document, 'fonts');
+  vi.unstubAllGlobals();
+});
 
 describe('Actual product routing and document shell', () => {
   it('adversarial: root and unknown links resolve to the executive introduction', async () => {
