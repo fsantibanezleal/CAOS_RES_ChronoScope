@@ -5,6 +5,12 @@ All notable changes to this product. Format: `X.XX.XXX` (display); see `VERSION`
 
 ## Unreleased
 
+## [0.27.003] - 2026-12-12
+
+### Changed
+
+- Adopt the exact shared shell 0.26.5 candidate and patched React Router 8.5.4. Pin protobufjs 7.6.6 within ONNX Runtime Web's supported 7.x range to resolve GHSA-vr58-973w-rrxh. The clean installed-package, full story/browser and rendered-capture gates must pass on the packed candidate and again on the exact published package before release or deployment; no product-side layout workaround is added.
+
 ## [0.27.002] - 2026-12-05
 
 ### Fixed
