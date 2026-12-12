@@ -23,17 +23,17 @@ const data: AtlasData = {
   actual: [62, 63],
   horizon: 2,
   m: 1,
-  methods: [{ name: 'SeasonalNaive', color: '#345678', point: [60, 61], lower: [59, 60], upper: [61, 62] }],
+  methods: Array.from({ length: 22 }, (_, index) => ({ name: `Path${index + 1}`, color: '#345678', point: [60, 61], lower: [59, 60], upper: [61, 62] })),
   rows: Array.from({ length: 22 }, (_, index) => ({ name: `Path${index + 1}`, family: 'test', mase: 1, coverage: 0.5 })),
 };
 
 function sourceWithPathCount(count: number) {
-  const rows = [...data.rows, ...Array.from({ length: count - data.rows.length }, (_, index) => ({
-    name: `LivePath${index + 1}`, family: 'linear (live)', mase: 1, coverage: 0.5,
-  }))];
+  const liveMethod = { name: 'BrowserNLinear', color: '#345678', point: [60, 61], lower: [59, 60], upper: [61, 62] };
+  const methods = count === 23 ? [...data.methods, liveMethod] : data.methods;
+  const rows = count === 23 ? [...data.rows, { name: liveMethod.name, family: 'linear (live)', mase: 1, coverage: 0.5 }] : data.rows;
   return {
     activeData: data,
-    allMethods: data.methods,
+    allMethods: methods,
     allRows: rows,
     mode: 'synthetic',
     setMode: vi.fn(),
@@ -44,7 +44,7 @@ function sourceWithPathCount(count: number) {
     combinationOrigin: null,
     knobs: { seed: 42 },
     onnxLoading: count === 22,
-    onnx: count === 23 ? data.methods[0] : null,
+    onnx: count === 23 ? liveMethod : null,
   };
 }
 
