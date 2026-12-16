@@ -18,7 +18,7 @@ describe('Demand-planning executive brief', () => {
 
 describe('Published executive schema adoption', () => {
   it('pins the exact published shell and executive schema', () => {
-    expect(pkg.dependencies['@fasl-work/caos-app-shell']).toBe('0.26.5');
+    expect(pkg.dependencies['@fasl-work/caos-app-shell']).toBe('0.26.7');
     expect(EXECUTIVE_SCHEMA_VERSION).toBe('2.1.0');
   });
   it('preserves native Spanish notes and explicit missing quantification', () => {
