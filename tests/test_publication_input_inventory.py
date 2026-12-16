@@ -1,5 +1,5 @@
 """Recorder evidence rejects stale staged inputs and absent main-source measurement."""
-from pathlib import Path
+
 import pytest
 from record_publication_inputs import inventory
 
@@ -15,11 +15,15 @@ def test_measured_inputs_require_exact_canonical_bytes(tmp_path, defect):
         (folder / "figures/result.pdf").write_bytes(b"Actual figure")
     recorder = stage / "tex/main.fls"
     recorder.write_text("INPUT main.tex\nINPUT ../figures/result.pdf\n", encoding="utf-8")
-    if defect == "changed": (stage / "figures/result.pdf").write_bytes(b"Altered figure")
-    if defect == "missing-main": recorder.write_text("INPUT ../figures/result.pdf\n", encoding="utf-8")
-    if defect == "escape": canonical = tmp_path / "outside"
+    if defect == "changed":
+        (stage / "figures/result.pdf").write_bytes(b"Altered figure")
+    if defect == "missing-main":
+        recorder.write_text("INPUT ../figures/result.pdf\n", encoding="utf-8")
+    if defect == "escape":
+        canonical = tmp_path / "outside"
     if defect:
-        with pytest.raises(ValueError): inventory(recorder, stage, canonical, root)
+        with pytest.raises(ValueError):
+            inventory(recorder, stage, canonical, root)
     else:
         result = inventory(recorder, stage, canonical, root)
         assert set(result) == {"manuscripts/paper/tex/main.tex", "manuscripts/paper/figures/result.pdf"}
