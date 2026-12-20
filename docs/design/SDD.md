@@ -89,6 +89,7 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | requirements-precompute.txt | lightgbm | 4.6.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | frontend | lucide-react | 1.88.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | mfdfa | 0.4.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
+| frontend/package.json overrides | protobufjs | 7.6.6 | Pin the protobuf runtime transitive dependency to the patched release. | The unconstrained transitive version is not reproducible. |
 | frontend/package.json overrides | minimatch | 11.0.10 | Patched JavaScript matcher for byte-bound contract generation. | The superseded version is refused; Redocly original/adapted hashes remain fixed. |
 | requirements-precompute.txt | mlforecast | 1.0.31 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | neuralforecast | 3.1.9 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
