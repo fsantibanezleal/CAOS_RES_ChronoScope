@@ -1,6 +1,6 @@
 {
   "schema": "chronoscope.readiness/v1",
-  "product_version": "0.27.002",
+  "product_version": "0.27.003",
   "catalog_sha256": "3c427c5f2ce5ed512069a8479f7de5cadcde5aaf2a1809958e6949192f474de8",
   "contracts": [
     {

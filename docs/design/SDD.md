@@ -69,7 +69,7 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | notebooks/requirements.txt | matplotlib | 3.10.8 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
 | notebooks/requirements.txt | nbclient | 0.11.0 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
 | notebooks/requirements.txt | nbformat | 5.11.1 | Isolated executed lesson dependency. | Separately installed to preserve the offline engine environment. |
-| frontend | @fasl-work/caos-app-shell | 0.26.5 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
+| frontend | @fasl-work/caos-app-shell | 0.26.7 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | frontend | @testing-library/react | 16.3.3 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | frontend | @types/katex | 0.16.8 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | frontend | @types/node | 22.20.7 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
@@ -89,6 +89,7 @@ The committed index lists 15 cases. Four are real-data excerpts and eleven are g
 | requirements-precompute.txt | lightgbm | 4.6.0 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | frontend | lucide-react | 1.88.0 | web runtime or build dependency; see frontend/package.json | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | mfdfa | 0.4.3 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
+| frontend/package.json overrides | protobufjs | 7.6.6 | Pin the protobuf runtime transitive dependency to the patched release. | The unconstrained transitive version is not reproducible. |
 | frontend/package.json overrides | minimatch | 11.0.10 | Patched JavaScript matcher for byte-bound contract generation. | The superseded version is refused; Redocly original/adapted hashes remain fixed. |
 | requirements-precompute.txt | mlforecast | 1.0.31 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
 | requirements-precompute.txt | neuralforecast | 3.1.9 | Python dependency; see pinned requirements | Not assessed as a substitute in this release. |
@@ -229,7 +230,7 @@ The six visualization kinds, source/geometry derivations and their scientific bo
 | V5 | Which target blocks were observable at the historical query? | combination-case completed origin records and horizon | method timeline | Move cutoff and select an origin | Completion status, memory interval and panel | /story/method |
 | V6 | How do selected forecasts and interval endpoints compare with the reserved block? | fresh-reevaluation paths and scores | decision chart | Change method and move the shared lead cursor | Forecast path, held-out values, quantile readout and scores | /story/decision |
 
-Shell 0.26.5 provides measured callout sizing and the corrected contained tablet stage used by the scientific story without product CSS overrides.
+Shell 0.26.7 provides measured callout sizing and the corrected contained tablet stage used by the scientific story without product CSS overrides.
 The subjects are measured in the resized drawing, and the mobile stage floor
 preserves room for the chart or trajectory beneath the callouts.
 
@@ -238,4 +239,4 @@ The product runtime includes the complete CPU pipeline requirements. The teachin
 runtime includes ForecastScope for the volatility adapter. Existing runtime aliases
 are preserved when they belong to a different environment.
 
-The product uses CAOS_PRODUCT_TEMPLATE 0.15.018 and exact shell 0.26.5 candidate, including executive schema 2.1.0. Unmeasured cause contributions use null with bilingual evidence notes; no causal percentage is inferred from the forecasting studies. The adoption preserves the product-specific artifact sandbox, forecasting corpus and method ladder. Shell publication and consumer browser acceptance remain release gates.
+The product uses CAOS_PRODUCT_TEMPLATE 0.15.018 and exact published shell 0.26.7, including executive schema 2.1.0. Unmeasured cause contributions use null with bilingual evidence notes; no causal percentage is inferred from the forecasting studies. The adoption preserves the product-specific artifact sandbox, forecasting corpus and method ladder. Consumer browser acceptance remains a release gate.
