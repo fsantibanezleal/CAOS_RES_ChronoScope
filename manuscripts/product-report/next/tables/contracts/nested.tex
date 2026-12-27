@@ -168,18 +168,18 @@
 \texttt{sequence[oneOf 3].\allowbreak{}error} & string & No explicit range & yes\\
 \midrule\multicolumn{4}{@{}l}{\textbf{browser-calibration}}\\
 \texttt{calibration\_\allowbreak{}bin\_\allowbreak{}counts[]} & integer & minimum=20 & item\\
-\texttt{absolute\_\allowbreak{}residual\_\allowbreak{}radii[]} & array & minItems=12; maxItems=12 & item\\
-\texttt{absolute\_\allowbreak{}residual\_\allowbreak{}radii[][]} & number & minimum=0 & item\\
+\texttt{absolute\_\allowbreak{}residua\allowbreak{}l\_\allowbreak{}radii[]} & array & minItems=12; maxItems=12 & item\\
+\texttt{absolute\_\allowbreak{}residua\allowbreak{}l\_\allowbreak{}radii[][]} & number & minimum=0 & item\\
 \texttt{global\_\allowbreak{}radii[]} & number & minimum=0 & item\\
 \midrule\multicolumn{4}{@{}l}{\textbf{browser-ridge-study}}\\
-\texttt{absolute\_\allowbreak{}residual\_\allowbreak{}radii[]} & number & minimum=0 & item\\
+\texttt{absolute\_\allowbreak{}residua\allowbreak{}l\_\allowbreak{}radii[]} & number & minimum=0 & item\\
 \texttt{selection[]} & object &  & item\\
 \texttt{selection[].\allowbreak{}penalty} & fixed value & enum=[0,1e-06,0.\allowbreak{}0001,0.01,0.1,1,\allowbreak{}10] & yes\\
 \texttt{selection[].\allowbreak{}normalized\_\allowbreak{}mse} & number & minimum=0 & yes\\
 \texttt{selection[].\allowbreak{}selected} & boolean & No explicit range & no\\
 \midrule\multicolumn{4}{@{}l}{\textbf{reevaluation}}\\
 \texttt{protocol.\allowbreak{}name} & string & No explicit range & yes\\
-\texttt{protocol.\allowbreak{}forecast\_\allowbreak{}origins\_\allowbreak{}per\_\allowbreak{}case} & integer & No explicit range & yes\\
+\texttt{protocol.\allowbreak{}forecast\_\allowbreak{}origins\allowbreak{}\_\allowbreak{}per\_\allowbreak{}case} & integer & No explicit range & yes\\
 \texttt{protocol.\allowbreak{}quantile\_\allowbreak{}levels} & array &  & yes\\
 \texttt{protocol.\allowbreak{}quantile\_\allowbreak{}levels[]} & number & No explicit range & item\\
 \texttt{protocol.\allowbreak{}heavy\_\allowbreak{}forecasts} & string & No explicit range & yes\\
@@ -226,8 +226,8 @@
 \texttt{cases[].\allowbreak{}history} & array & minItems=1 & yes\\
 \texttt{cases[].\allowbreak{}history[]} & number & No explicit range & item\\
 \texttt{cases[].\allowbreak{}category} & string & No explicit range & yes\\
-\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}window\_\allowbreak{}counts} & object &  & yes\\
-\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}window\_\allowbreak{}counts\{key\}} & integer/null & No explicit range & keyed\\
+\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}\allowbreak{}window\_\allowbreak{}counts} & object &  & yes\\
+\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}\allowbreak{}window\_\allowbreak{}counts\{ke\allowbreak{}y\}} & integer/null & No explicit range & keyed\\
 \texttt{summary[]} & object &  & item\\
 \texttt{summary[].\allowbreak{}name} & string & No explicit range & yes\\
 \texttt{summary[].\allowbreak{}cases} & integer & minimum=1 & yes\\
@@ -239,17 +239,17 @@
 \texttt{runtime.\allowbreak{}packages} & object &  & yes\\
 \texttt{runtime.\allowbreak{}packages\{key\}} & string & No explicit range & keyed\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revisions} & object &  & yes\\
-\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revisions\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{40\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revis\allowbreak{}ions\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{40\}\$" & keyed\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256} & object &  & yes\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256\{key\}} & object &  & keyed\\
-\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256\{key\}\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{64\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha25\allowbreak{}6\{key\}\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{64\}\$" & keyed\\
 \texttt{runtime.\allowbreak{}cuda\_\allowbreak{}available} & boolean & No explicit range & yes\\
 \texttt{runtime.\allowbreak{}torch\_\allowbreak{}cuda} & string/null & No explicit range & yes\\
 \texttt{runtime.\allowbreak{}gpu} & string/null & No explicit range & yes\\
 \texttt{runtime.\allowbreak{}torch\_\allowbreak{}cpu\_\allowbreak{}threads} & integer & minimum=1 & yes\\
 \midrule\multicolumn{4}{@{}l}{\textbf{fresh-reevaluation}}\\
 \texttt{protocol.\allowbreak{}name} & string & No explicit range & yes\\
-\texttt{protocol.\allowbreak{}forecast\_\allowbreak{}origins\_\allowbreak{}per\_\allowbreak{}case} & integer & No explicit range & yes\\
+\texttt{protocol.\allowbreak{}forecast\_\allowbreak{}origins\allowbreak{}\_\allowbreak{}per\_\allowbreak{}case} & integer & No explicit range & yes\\
 \texttt{protocol.\allowbreak{}quantile\_\allowbreak{}levels} & array &  & yes\\
 \texttt{protocol.\allowbreak{}quantile\_\allowbreak{}levels[]} & number & No explicit range & item\\
 \texttt{protocol.\allowbreak{}heavy\_\allowbreak{}forecasts} & string & No explicit range & yes\\
@@ -296,8 +296,8 @@
 \texttt{cases[].\allowbreak{}history} & array & minItems=1 & yes\\
 \texttt{cases[].\allowbreak{}history[]} & number & No explicit range & item\\
 \texttt{cases[].\allowbreak{}category} & string & No explicit range & yes\\
-\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}window\_\allowbreak{}counts} & object &  & yes\\
-\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}window\_\allowbreak{}counts\{key\}} & integer/null & No explicit range & keyed\\
+\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}\allowbreak{}window\_\allowbreak{}counts} & object &  & yes\\
+\texttt{cases[].\allowbreak{}legacy\_\allowbreak{}backtest\_\allowbreak{}\allowbreak{}window\_\allowbreak{}counts\{ke\allowbreak{}y\}} & integer/null & No explicit range & keyed\\
 \texttt{summary[]} & object &  & item\\
 \texttt{summary[].\allowbreak{}name} & string & No explicit range & yes\\
 \texttt{summary[].\allowbreak{}cases} & integer & minimum=1 & yes\\
@@ -309,10 +309,10 @@
 \texttt{runtime.\allowbreak{}packages} & object &  & yes\\
 \texttt{runtime.\allowbreak{}packages\{key\}} & string & No explicit range & keyed\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revisions} & object &  & yes\\
-\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revisions\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{40\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}revis\allowbreak{}ions\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{40\}\$" & keyed\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256} & object &  & yes\\
 \texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256\{key\}} & object &  & keyed\\
-\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha256\{key\}\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{64\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}checkpoint\_\allowbreak{}sha25\allowbreak{}6\{key\}\{key\}} & string & pattern="\textasciicircum{}[0-9a-f]\{64\}\$" & keyed\\
 \texttt{runtime.\allowbreak{}cuda\_\allowbreak{}available} & boolean & No explicit range & yes\\
 \texttt{runtime.\allowbreak{}torch\_\allowbreak{}cuda} & string/null & No explicit range & yes\\
 \texttt{runtime.\allowbreak{}gpu} & string/null & No explicit range & yes\\
@@ -410,7 +410,7 @@
 \texttt{cases[].\allowbreak{}id} & string & No explicit range & yes\\
 \texttt{cases[].\allowbreak{}dataset} & string & No explicit range & yes\\
 \texttt{cases[].\allowbreak{}source\_\allowbreak{}n} & integer & minimum=0 & yes\\
-\texttt{cases[].\allowbreak{}path} & string & pattern="\textasciicircum{}combinations/(m4\_\allowbreak{}weekly|m3\_\allowbreak{}monthly|selected\_\allowbreak{}cases)/[A-Za-z0-9\_\allowbreak{}]+\textbackslash{}\textbackslash{}.json\$" & yes\\
+\texttt{cases[].\allowbreak{}path} & string & pattern="\textasciicircum{}combin\allowbreak{}ations/(m4\_\allowbreak{}weekl\allowbreak{}y|m3\_\allowbreak{}monthly|sel\allowbreak{}ected\_\allowbreak{}cases)/[A-\allowbreak{}Za-z0-9\_\allowbreak{}]+\textbackslash{}\textbackslash{}.jso\allowbreak{}n\$" & yes\\
 \texttt{cases[].\allowbreak{}origins} & integer & minimum=0 & yes\\
 \texttt{cases[].\allowbreak{}excluded} & string & No explicit range & no\\
 \texttt{sources\{key\}} & object &  & keyed\\
@@ -424,6 +424,33 @@
 \texttt{audit.\allowbreak{}sha256} & string & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
 \texttt{audit.\allowbreak{}uncompressed\_\allowbreak{}sha256} & string & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
 \texttt{audit.\allowbreak{}scope} & string & No explicit range & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}distribution} & fixed value & const="forecastscope" & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}version} & string & No explicit range & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}files\_\allowbreak{}sha256} & object &  & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}files\_\allowbreak{}sha256\{key\}} & string & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}python} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}implementation} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}system} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}machine} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}workers} & integer & minimum=1 & yes\\
+\texttt{runtime.\allowbreak{}device} & fixed value & const="cpu" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits} & object &  & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}NUMBA\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OMP\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OPENBLAS\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}packages} & object &  & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}packages\{key\}} & string & No explicit range & keyed\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime} & object &  & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}python} & string & No explicit range & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}implementation} & string & No explicit range & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}system} & string & No explicit range & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}machine} & string & No explicit range & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}workers} & integer & minimum=1 & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}device} & fixed value & const="cpu" & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}thread\_\allowbreak{}limits} & object &  & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}NUMBA\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OMP\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution.\allowbreak{}runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OPENBLAS\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
 \midrule\multicolumn{4}{@{}l}{\textbf{combination-case}}\\
 \texttt{origins[]} & object &  & item\\
 \texttt{origins[].\allowbreak{}origin} & integer & minimum=0 & yes\\
@@ -462,5 +489,24 @@
 \texttt{contracts[].\allowbreak{}state} & fixed value & enum=["available\allowbreak{}","missing"] & yes\\
 \texttt{contracts[].\allowbreak{}missing} & array &  & yes\\
 \texttt{contracts[].\allowbreak{}missing[]} & string & No explicit range & item\\
+\midrule\multicolumn{4}{@{}l}{\textbf{combination-binding}}\\
+\texttt{code\_\allowbreak{}sha256\{key\}} & string & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & keyed\\
+\texttt{packages\{key\}} & string & No explicit range & keyed\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}distribution} & fixed value & const="forecastscope" & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}version} & string & No explicit range & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}files\_\allowbreak{}sha256} & object &  & yes\\
+\texttt{numerical\_\allowbreak{}provider.\allowbreak{}files\_\allowbreak{}sha256\{key\}} & string & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & keyed\\
+\texttt{runtime.\allowbreak{}python} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}implementation} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}system} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}machine} & string & No explicit range & yes\\
+\texttt{runtime.\allowbreak{}workers} & integer & minimum=1 & yes\\
+\texttt{runtime.\allowbreak{}device} & fixed value & const="cpu" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits} & object &  & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}NUMBA\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OMP\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{runtime.\allowbreak{}thread\_\allowbreak{}limits.\allowbreak{}OPENBLAS\_\allowbreak{}NUM\_\allowbreak{}THREADS} & string & pattern="\textasciicircum{}[1-9][0-9]*\$" & yes\\
+\texttt{[allOf 1]} & schema-defined & No explicit range & branch\\
+\texttt{[allOf 2]} & schema-defined & No explicit range & branch\\
 \bottomrule\end{longtable}
 \endgroup

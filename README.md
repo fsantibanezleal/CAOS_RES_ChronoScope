@@ -3,10 +3,12 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/fsantibanezleal/CAOS_RES_ChronoScope/ci.yml?branch=main&label=CI)](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/actions)
 [![License](https://img.shields.io/github/license/fsantibanezleal/CAOS_RES_ChronoScope)](LICENSE)
 [![Version](https://img.shields.io/github/v/tag/fsantibanezleal/CAOS_RES_ChronoScope?label=version&sort=semver)](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tags)
-[![Live demo](https://img.shields.io/badge/demo-live-2ea44f)](https://chronoscope.fasl-work.com)
+[![App](https://img.shields.io/badge/app-online-2ea44f)](https://chronoscope.fasl-work.com)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.21508920-blue)](https://doi.org/10.5281/zenodo.21508920)
 
 **Live app: <https://chronoscope.fasl-work.com>**
+
+Current software candidate: **0.27.003**. The published technical report v0.27.002 ([DOI 10.5281/zenodo.24891064](https://doi.org/10.5281/zenodo.24891064)) and forecast-combination manuscript v0.4 ([DOI 10.5281/zenodo.24891130](https://doi.org/10.5281/zenodo.24891130)) document numerical provenance and the retained results. Software release acceptance and deployment of 0.27.003 remain pending.
 
 Preprint (CC-BY-4.0): *"Prequential Evaluation of Adaptive Prediction Intervals:
 A Fifteen-Series Replay Study"*, concept DOI
@@ -20,7 +22,7 @@ comparison replays **22 forecast variants evaluated on common final holdouts** w
 contiguous histories, pinned packages and checkpoint revisions. The earlier comparison
 remains available through the study selector.
 
-The [technical report](https://doi.org/10.5281/zenodo.24663814) documents the procedures, data contracts
+The [technical report](https://doi.org/10.5281/zenodo.24891064) documents the procedures, data contracts
 and validation. The separate [Timestral study](https://github.com/fsantibanezleal/CAOS_RES_ChronoScope/tree/a9b83ea22cbedd1856ab6b5839d95f2caa7f4e4e/docs/research/timestral-v1) evaluates four checkpoint
 sizes on fifteen selected blocks and retains all 60 forecast paths.
 ContextMemory did not improve mean MASE
@@ -74,8 +76,12 @@ runtime. The default generation path verifies the admitted fresh experiment; it 
 pretend to rerun foundation models. Local scientific tests, notebook reproduction,
 frontend checks and the browser matrix are recorded separately from remote delivery.
 
-The [manuscript review set](manuscripts/README.md) contains the detailed report, the
-contextual-combination paper and a revision of the streaming study. The technical report v0.27.001, combination preprint v0.3 and streaming revision v2.6 are published with verified PDF checksums and separate manuscript records.
+The [manuscript set](manuscripts/README.md) contains the detailed report, the
+forecast-combination paper and the streaming study. The latest published versions
+are technical report v0.27.002, combination preprint v0.4 and streaming revision
+v2.6, each with a DOI and a bound PDF checksum. Unpublished working revisions under
+each manuscript's `next/` folder are labeled separately and do not replace those
+published records.
 
 
 ## Areas
@@ -85,7 +91,7 @@ contextual-combination paper and a revision of the streaming study. The technica
 | Web | [frontend/](frontend/) | active | Interactive atlas and static app shell integration |
 | API | [app/](app/) | dormant: static Pages deployment serves committed artifacts | Optional read-only FastAPI service |
 | Core pipelines | [data-pipeline/](data-pipeline/) | active | Forecasting engines analysis stages and artifact export |
-| Packages | [ForecastScope on PyPI](https://pypi.org/project/forecastscope/0.1.4/) and [preqts on PyPI](https://pypi.org/project/preqts/) | active | Reusable diagnostics, forecasts, combinations and prequential evaluation; exact versions are pinned |
+| Packages | [ForecastScope on PyPI](https://pypi.org/project/forecastscope/0.1.5/) and [preqts on PyPI](https://pypi.org/project/preqts/) | active | Reusable diagnostics, forecasts, combinations and prequential evaluation; exact versions are pinned |
 | Notebooks | [notebooks/](notebooks/) | active | Eighteen English and Spanish forecasting, sequence, corpus, temporal-combination and information-timing lessons |
 | Data | [data/](data/) | active | Case inputs provenance and committed derived artifacts |
 | Contracts | [docs/contracts/](docs/contracts/) | active | Artifact schemas compatibility and boundary records |

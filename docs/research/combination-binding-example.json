@@ -1,0 +1,46 @@
+{
+  "schema": "chronoscope.validated-combinations/v1",
+  "identity": "f0261e071f7400905ab14d89f87e6fa4bca3ae4f5a1b43f78f59cd9e2e122690",
+  "protocol": {
+    "context_cap": 512,
+    "max_origins": 3,
+    "scale": "seasonal difference of the supplied prefix",
+    "loop_execution": "unchanged recursive expert loops compiled by Numba without fastmath; reference parity tested",
+    "primary": "ValidationMix versus RecencyMean mean series MASE, separately per dataset",
+    "selection": "completed historical targets only; no outer target selects a configuration"
+  },
+  "datasets": {
+    "m4_weekly": {
+      "record": 4656522,
+      "file": "m4_weekly_dataset.tsf",
+      "count": 359,
+      "horizon": 13,
+      "seasonality": 52
+    },
+    "m3_monthly": {
+      "record": 4656298,
+      "file": "m3_monthly_dataset.tsf",
+      "count": 1428,
+      "horizon": 18,
+      "seasonality": 12
+    }
+  },
+  "code_sha256": {
+    "scripts/run_combination_study.py": "c67bbaa265247fb9104654650c748723230f63e4cc40141165242827867e29e2",
+    "data-pipeline/chronoscopelab/model/validated_combination.py": "dfbf1940dd6bd4832e234cc2f1efb28b06d5b4f72f6006e9b49f551918c88c95",
+    "scripts/accelerate_expert_loops.py": "7258dbc4bdd7ce8ab0034e07c28d877182b46ecdb119639a44dbf80d8bc1bcd5",
+    "data-pipeline/chronoscopelab/model/context_memory.py": "dbafac6c79f05a562718e217113c170aac6a968ddbae6bf723e8e5e7292fc5ad",
+    "data-pipeline/chronoscopelab/model/forecasters.py": "940c194ab85fe9d2ccbd58b89b986c1e0bb580298954f06a8793117b6469e664",
+    "data-pipeline/chronoscopelab/reevaluation.py": "571b0293ef70271dbff2be502d0a9458104a28946b2d8ec2d6da59dabbc937fe"
+  },
+  "input_sha256": {
+    "m4_weekly": "1b6b9cd34d5898e1def551a997b880f4add150736095e0f2f07084513131b006",
+    "m3_monthly": "962e5e217d3c98780ef240416daa4773a8e65961ea47e0a769178be58622d9c5"
+  },
+  "packages": {
+    "numpy": "2.4.6",
+    "scipy": "1.15.3",
+    "statsforecast": "2.0.3",
+    "numba": "0.68.1"
+  }
+}

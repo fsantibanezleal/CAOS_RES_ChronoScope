@@ -1,5 +1,6 @@
 import react from '@vitejs/plugin-react';
 import { execSync } from 'node:child_process';
+import { resolve, join } from 'node:path';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { defineConfig } from 'vitest/config';
 import { THEME_BOOT_SCRIPT } from '@fasl-work/caos-app-shell/keys';
@@ -38,7 +39,7 @@ export default defineConfig({
       apply: 'build',
       writeBundle() {
         writeFileSync(
-          new URL('frontend/dist/build.json', root),
+          join(resolve(process.env.CAOS_BUILD_DIR || 'dist'), 'build.json'),
           `${JSON.stringify({ version: VERSION, sha: SHA, built: new Date().toISOString() }, null, 2)}\n`,
         );
       },
@@ -50,6 +51,8 @@ export default defineConfig({
   },
   resolve: { dedupe: ['react', 'react-dom', 'react-router'] },
   build: {
+    outDir: process.env.CAOS_BUILD_DIR || 'dist',
+    emptyOutDir: !process.env.CAOS_BUILD_DIR,
     rolldownOptions: {
       output: {
         codeSplitting: {

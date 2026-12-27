@@ -13,7 +13,7 @@ def tex(value: object) -> str:
     escaped = {"\\": r"\textbackslash{}", "_": r"\_\allowbreak{}", "%": r"\%", "&": r"\&", "#": r"\#", "{": r"\{", "}": r"\}", "$": r"\$", "^": r"\textasciicircum{}", "~": r"\textasciitilde{}"}
     parts = []
     for token in text.split(" "):
-        if len(token) > 24 and "_" not in token:
+        if len(token) > 24:
             parts.append(r"\allowbreak{}".join("".join(escaped.get(c, c) for c in token[i:i+16]) for i in range(0, len(token), 16)))
         else:
             parts.append("".join(escaped.get(c, c) for c in token))

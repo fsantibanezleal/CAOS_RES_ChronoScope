@@ -1,5 +1,6 @@
 # Guides
 
+- [Reproduce and validate the web runtime](guides/web-runtime.md)
 - [Run the precompute pipeline](guides/01_precompute-pipeline.md)
 - [Bring your own data](guides/02_bring-your-own-data.md)
 - [GPU lane](guides/03_gpu-lane.md)

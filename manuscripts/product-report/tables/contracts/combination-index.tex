@@ -1,6 +1,6 @@
 \begingroup\small
 \begin{longtable}{@{}P{.22\textwidth}P{.14\textwidth}P{.14\textwidth}P{.29\textwidth}P{.09\textwidth}@{}}
-\caption{Root fields of the combination-index contract, interface revision \texttt{1.0.0}. Types, units and structural constraints distinguish required members from optional metadata; nested records are listed separately.}\label{tab:contract-combination-index}\\
+\caption{Root fields of the combination-index contract, interface revision \texttt{1.2.0}. Types, units and structural constraints distinguish required members from optional metadata; nested records are listed separately.}\label{tab:contract-combination-index}\\
 \toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endfirsthead
 \toprule Field & JSON type & Unit & Root constraint & Required\\\midrule\endhead
 \texttt{schema} & fixed value & metadata & const="chronosco\allowbreak{}pe.combination-i\allowbreak{}ndex/v1" & yes\\
@@ -10,12 +10,15 @@
 \texttt{code\_\allowbreak{}sha256} & object & metadata &  & yes\\
 \texttt{export\_\allowbreak{}code\_\allowbreak{}sha256} & string & metadata & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
 \texttt{packages} & object & metadata &  & yes\\
-\texttt{selected\_\allowbreak{}case\_\allowbreak{}source\_\allowbreak{}sha256} & string & metadata & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}so\allowbreak{}urce\_\allowbreak{}sha256} & string & metadata & pattern="\textasciicircum{}[a-f0-9]\{64\}\$" & yes\\
 \texttt{cohorts} & array & metadata & minItems=3; maxItems=3 & yes\\
 \texttt{cases} & array & metadata & minItems=1802; maxItems=1802 & yes\\
 \texttt{sources} & object & metadata &  & yes\\
-\texttt{browser\_\allowbreak{}forecast\_\allowbreak{}decimals} & fixed value & counts & const=8 & yes\\
+\texttt{browser\_\allowbreak{}forecast\allowbreak{}\_\allowbreak{}decimals} & fixed value & counts & const=8 & yes\\
 \texttt{audit} & object & metadata &  & yes\\
+\texttt{numerical\_\allowbreak{}provider} & object reference & metadata & No explicit range & no\\
+\texttt{runtime} & object reference & metadata & No explicit range & no\\
+\texttt{selected\_\allowbreak{}case\_\allowbreak{}execution} & object & metadata &  & no\\
 \bottomrule
 \end{longtable}
 \endgroup

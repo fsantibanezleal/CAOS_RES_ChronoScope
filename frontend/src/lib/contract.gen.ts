@@ -432,6 +432,14 @@ export interface components {
                 uncompressed_sha256: string;
                 scope: string;
             };
+            numerical_provider?: components["schemas"]["NumericalProvider"];
+            runtime?: components["schemas"]["CombinationRuntime"];
+            selected_case_execution?: {
+                packages: {
+                    [key: string]: string;
+                };
+                runtime: components["schemas"]["CombinationRuntime"];
+            };
         };
         /** CombinationCase */
         CombinationCase: {
@@ -495,6 +503,51 @@ export interface components {
             absolute_residual_radii: number[][];
             global_radii: number[];
         };
+        /** CombinationRunBinding */
+        CombinationRunBinding: {
+            /** @enum {unknown} */
+            schema: "chronoscope.validated-combinations/v1" | "chronoscope.validated-combinations/v2";
+            identity: string;
+            /** @constant */
+            protocol: {
+                context_cap: 512;
+                max_origins: 3;
+                scale: "seasonal difference of the supplied prefix";
+                loop_execution: "unchanged recursive expert loops compiled by Numba without fastmath; reference parity tested";
+                primary: "ValidationMix versus RecencyMean mean series MASE, separately per dataset";
+                selection: "completed historical targets only; no outer target selects a configuration";
+            };
+            /** @constant */
+            datasets: {
+                m4_weekly: {
+                    record: 4656522;
+                    file: "m4_weekly_dataset.tsf";
+                    count: 359;
+                    horizon: 13;
+                    seasonality: 52;
+                };
+                m3_monthly: {
+                    record: 4656298;
+                    file: "m3_monthly_dataset.tsf";
+                    count: 1428;
+                    horizon: 18;
+                    seasonality: 12;
+                };
+            };
+            code_sha256: {
+                [key: string]: string;
+            };
+            /** @constant */
+            input_sha256: {
+                m4_weekly: "1b6b9cd34d5898e1def551a997b880f4add150736095e0f2f07084513131b006";
+                m3_monthly: "962e5e217d3c98780ef240416daa4773a8e65961ea47e0a769178be58622d9c5";
+            };
+            packages: {
+                [key: string]: string;
+            };
+            numerical_provider?: components["schemas"]["NumericalProvider"];
+            runtime?: components["schemas"]["CombinationRuntime"];
+        } & (unknown & unknown);
         MethodBacktest: {
             mase: number | null;
             wql: number | null;
@@ -588,6 +641,28 @@ export interface components {
                 [key: string]: number;
             };
             training_origins?: number[];
+        };
+        NumericalProvider: {
+            /** @constant */
+            distribution: "forecastscope";
+            version: string;
+            files_sha256: {
+                [key: string]: string;
+            };
+        };
+        CombinationRuntime: {
+            python: string;
+            implementation: string;
+            system: string;
+            machine: string;
+            workers: number;
+            /** @constant */
+            device: "cpu";
+            thread_limits: {
+                NUMBA_NUM_THREADS: string;
+                OMP_NUM_THREADS: string;
+                OPENBLAS_NUM_THREADS: string;
+            };
         };
     };
     responses: never;

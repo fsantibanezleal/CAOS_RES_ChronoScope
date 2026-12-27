@@ -13,21 +13,21 @@
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\parindent}{0pt}
 \newcommand{\doctype}{Technical report}
-\newcommand{\docversion}{v0.27.001}
-\newcommand{\docdate}{29 November 2026}
-\newcommand{\versiondoi}{10.5281/zenodo.24663814}
+\newcommand{\docversion}{v0.27.002}
+\newcommand{\docdate}{6 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.24891064}
 \newcommand{\conceptdoi}{10.5281/zenodo.23874816}
 \newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_ChronoScope}
 \newcommand{\headerblock}{\begin{center}\fbox{\parbox{0.94\textwidth}{\small\raggedright
 \textbf{\doctype}\quad \docversion, \docdate\quad Licence CC BY 4.0\\[2pt]
 CAOS open-research programme; ChronoScope forecasting and diagnostic atlas.\\[2pt]
-Version DOI: \versiondoi. Stable concept DOI: \conceptdoi.\\[2pt]
+Version DOI: \versiondoi. Concept DOI (always latest): \conceptdoi.\\[2pt]
 Not peer reviewed. Source, data and computational records: \url{https://github.com/fsantibanezleal/CAOS_RES_ChronoScope}.
 }}\end{center}}
-\title{ChronoScope: Time-Series Diagnostics and Forecast Evaluation}
+\title{ChronoScope: Time-Series Diagnostics, Forecast Evaluation and Numerical Provenance}
 \author{Felipe Santib\'a\~nez-Leal\\CAOS open-research programme, Santiago, Chile\\\small ORCID: 0000-0002-0150-3246}
 \date{}
-\hypersetup{pdftitle={ChronoScope: Time-Series Diagnostics and Forecast Evaluation},pdfauthor={Felipe Santibáñez-Leal}}
+\hypersetup{pdftitle={ChronoScope: Time-Series Diagnostics, Forecast Evaluation and Numerical Provenance},pdfauthor={Felipe Santibáñez-Leal}}
 \begin{document}
 \maketitle
 \headerblock
@@ -211,7 +211,7 @@ ContextMemoryCV and ValidationMix extend the fixed combination with parameter se
 
 ContextMemoryCV selects among context shrinkages $\{0,.5,1\}$ and temperatures $\{.15,.5,1\}$ plus the recency-only and equal-weight controls. ValidationMix additionally considers regularized convex stacking, minimizing mean squared normalized expert-combination error plus $\lambda\|w-\mathbf1/5\|_2^2$ over the simplex, for $\lambda\in\{.01,.1,1,10\}$. Five experts permit explicit active-set enumeration. A 5\% uniform floor is applied after fitting. Candidate ranking uses historical absolute error; the selected rule is refit on all completed memory blocks. All families and parameter values are fixed before the external outcomes are evaluated. Established stacking and temporal-validation principles are not claimed as new general ideas.
 
-The external sources are complete Monash M4 Weekly and M3 Monthly inventories~\cite{m4weekly,m3monthly}. Horizons and seasonal periods are $(13,52)$ and $(18,12)$, respectively. Every method receives at most the final 512 contiguous observations at an origin. Up to three nonoverlapping final blocks are used, with a minimum available prefix of $\max(2m,2H+8,24)$. Sixty-five weekly identities have no eligible origin, leaving 294 series and 882 origins. Six exact duplicate monthly identities are excluded, leaving 1,422 series and 3,547 origins. Every source identity and exclusion remains available. Origins are averaged within series, then series equally within each collection. This is not the original forecasting-competition protocol or an official competition ranking.
+The external sources are complete Monash M4 Weekly and M3 Monthly inventories~\cite{m4weekly,m3monthly}. Horizons and seasonal periods are $(13,52)$ and $(18,12)$, respectively. Every method receives at most the final 512 contiguous observations at an origin. Up to three nonoverlapping final blocks are used, with a minimum available prefix of $\max(2m,2H+8,24)$. Sixty-five weekly identities have the recorded combined exclusion reason of nonfinite observations or no eligible origin, leaving 294 series and 882 origins. Six exact duplicate monthly identities are excluded, leaving 1,422 series and 3,547 origins. Every source identity and exclusion remains available. Origins are averaged within series, then series equally within each collection. This is not the original forecasting-competition protocol or an official competition ranking.
 
 Table~\ref{tab:validated-combinations} keeps point error, coverage and interval score together, making the collection-specific interval weaknesses visible alongside the point-error gains.
 \input{../tables/validated-combinations.tex}
@@ -244,7 +244,7 @@ The reconstruction also varies coverage (.7, .8, .9), two point bases and three 
 The information order is observable at the row level. A prediction uses the current prefix and the residual buffer available before its target is revealed; only after scoring does that target affect the next fit and controller state. The record therefore supports a direct audit of a potential one-step timing error. Recomputing a prefix at each cutoff has a different computational cost from incrementally updating sufficient state. The former is the procedure reconstructed here, so no measured replay duration is transferred to a native online implementation. Buffer capacity, seasonal scaling and clipping also affect the resulting intervals and remain part of the controller configuration.
 
 \subsection{Browser delivery and executable teaching artifacts}
-Fifteen catalog boundaries cover traces, manifests, the index, diagnostic analysis, streaming results, ONNX metadata/assets, confirmed browser calibration, the retained ridge study, archived-path and fresh comparisons, historical selector metadata, the complete daily corpus study, the validated-combination index and its per-series records, and release readiness. Normative JSON Schemas validate the committed JSON documents. An OpenAPI component inventory generates browser TypeScript types without activating a prediction API. Cross-field invariants, source hashes, temporal reconstruction and numerical parity remain executable tests.
+Sixteen catalog boundaries cover traces, manifests, the index, diagnostic analysis, streaming results, ONNX metadata/assets, confirmed browser calibration, the retained ridge study, archived-path and fresh comparisons, historical selector metadata, the complete daily corpus study, the validated-combination index and its per-series records, release readiness, and numerical-provider run bindings. Normative JSON Schemas validate the committed JSON documents. An OpenAPI component inventory generates browser TypeScript types without activating a prediction API. Cross-field invariants, source hashes, temporal reconstruction and numerical parity remain executable tests.
 
 The browser delegates chart interaction, summaries, tables, reset controls and keyboard support to the pinned shared shell. The product supplies data adapters, stable method identities and scenario state. Bilingual content uses locale-aware numbers; model and licence versions retain their identity. Request cancellation and generation identifiers prevent a slower case request or inference result from overwriting a newer selection.
 
@@ -364,7 +364,7 @@ digest of the little-endian float64 sequence. Read the first eight hex
 digits as the unsigned integer used in Algorithm~\ref{alg:corpus-selection}.
 
 \input{../tables/corpus-summary.tex}
-\clearpage
+Table~\ref{tab:corpus-confirmation-models} ranks the eight fixed forecasting procedures on the held-out series with equal series weight. This descriptive ranking does not turn the future-informed oracle into a deployable selector.
 Table~\ref{tab:corpus-associations} retains all forty tested prefix features and the adjusted probabilities in both partitions, rather than showing only the twenty-one confirmations.
 \input{../tables/corpus-associations.tex}
 

@@ -11,17 +11,17 @@
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
 \newcommand{\doctype}{Preprint}
-\newcommand{\docversion}{v2.6 draft}
-\newcommand{\docdate}{5 November 2026}
-\newcommand{\versiondoi}{10.5281/zenodo.23884367}
+\newcommand{\docversion}{v2.6 working revision}
+\newcommand{\docdate}{12 December 2026}
+\newcommand{\versiondoi}{10.5281/zenodo.24123073}
 \newcommand{\conceptdoi}{10.5281/zenodo.21508920}
 \newcommand{\docrepo}{github.com/fsantibanezleal/CAOS\_RES\_ChronoScope}
 \newcommand{\headerblock}{%
 \begin{center}
 \fbox{\parbox{0.94\textwidth}{\small\raggedright
 \textbf{\doctype} \quad$\cdot$\quad \docversion, \docdate \quad$\cdot$\quad Licence CC BY 4.0\\[2pt]
-CAOS open-research programme \quad$\cdot$\quad CAOS\_RES\_ChronoScope, time-series forecasting method atlas\\[2pt]
-Published predecessor DOI: \versiondoi \quad$\cdot$\quad
+CAOS open-research programme \quad$\cdot$\quad ChronoScope diagnostics and forecast evaluation\\[2pt]
+Published version DOI: \versiondoi \quad$\cdot$\quad
 concept DOI (always latest) \href{https://doi.org/\conceptdoi}{\texttt{\conceptdoi}}\\[2pt]
 Not peer reviewed. Source code, data and computational records: \href{https://\docrepo}{\texttt{\docrepo}}
 }}
@@ -68,7 +68,7 @@ Let $y_0,\ldots,y_{T-1}$ be the complete stream and $m$ its configured seasonal 
 \begin{equation}
 w=\min\{\max(2m,20),\max(1,\lfloor T/3\rfloor)\}.
 \end{equation}
-At $t=w,\ldots,T-1$, every method predicts $y_t$ using $y_{0:t-1}$. The target is then revealed, the forecast is scored, and the prefix and controller are updated. Horizon and advance are both one. This streaming experiment includes the full case sequence; its targets must not be pooled with the separate final-block experiment in the surrounding atlas.
+At $t=w,\ldots,T-1$, every method predicts $y_t$ using $y_{0:t-1}$. The target is then revealed, the forecast is scored, and the prefix and controller are updated. Horizon and advance are both one. This streaming experiment includes the full case sequence; its targets must not be pooled with the separate final-block forecast comparison.
 
 Figure~\ref{fig:prequential} distinguishes the prefix-only fit, interval issuance, target revelation and the two subsequent updates; its arrows encode information availability rather than a claim about native state-update performance.
 \begin{figure}[htbp]\centering

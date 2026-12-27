@@ -4,7 +4,8 @@
     "tab:cases",
     "fig:sequence-patterns",
     "tab:validated-combinations",
-    "tab:browser-confirmation"
+    "tab:browser-confirmation",
+    "tab:contract-combination-binding"
   ],
   "methods": {
     "CL-1": "sec:method-local-experts",
@@ -30,7 +31,8 @@
     "forecastability": "sec:contract-forecastability",
     "combination-index": "sec:contract-combination-index",
     "combination-case": "sec:contract-combination-case",
-    "readiness": "sec:contract-readiness"
+    "readiness": "sec:contract-readiness",
+    "combination-binding": "sec:contract-combination-binding"
   },
   "claims": {
     "BS-1": "sec:method-combinations"

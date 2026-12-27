@@ -67,7 +67,8 @@ def build(slug: str, scratch: Path) -> None:
     subprocess.run(["latexmk", "-cd", "-pdf", "-recorder", "-interaction=nonstopmode", "-halt-on-error",
                     f"-outdir={output.as_posix()}", str(folder / "tex/main.tex")], cwd=ROOT, check=True)
     log = (output / "main.log").read_text(encoding="utf-8", errors="replace")
-    bad = ("destination with the same identifier", "There were undefined references", "Citation `", "Overfull \\hbox")
+    bad = ("destination with the same identifier", "There were undefined references", "Citation `",
+           "Overfull \\hbox", "multiply defined", "multiply-defined labels")
     if any(marker in log for marker in bad):
         raise ValueError(f"Unresolved LaTeX layout/reference warning in {output / 'main.log'}")
     sources = {}

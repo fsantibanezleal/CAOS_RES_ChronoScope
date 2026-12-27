@@ -25,6 +25,10 @@ def verify(folder, candidate):
             path = (ROOT / name).resolve()
             assert path.is_relative_to(folder.resolve()), f"Input escapes the manuscript folder: {name}"
             assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Published input changed: {name}"
+    for name, digest in receipt.get("companion_files", {}).items():
+        path = (ROOT / name).resolve()
+        assert path.is_relative_to(folder.resolve()), f"Companion escapes the manuscript folder: {name}"
+        assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, f"Published companion changed: {name}"
     assert receipt["doi"].encode() in source and receipt["doi"] == candidate["version_doi"]
     assert receipt["version"] == candidate["version"]
     metadata = json.loads((folder / "zenodo.json").read_text(encoding="utf-8"))["metadata"]

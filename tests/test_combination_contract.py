@@ -44,3 +44,18 @@ def test_adversarial_case_rejects_missing_quantile_columns_and_retains_parameter
     bad = copy.deepcopy(row)
     bad["origins"][0]["methods"][0]["quantiles"][0] = [1.0, 2.0]
     assert list(validator.iter_errors(bad))
+
+
+def test_adversarial_forward_index_accepts_typed_provider_metadata_without_changing_the_archive():
+    index = read('data/derived/validated-combinations.json')
+    original = copy.deepcopy(index)
+    index['numerical_provider'] = {'distribution': 'forecastscope', 'version': '0.1.5',
+        'files_sha256': {'forecastscope/__init__.py': 'a' * 64, 'forecastscope/forecasting.py': 'b' * 64}}
+    index['runtime'] = {'python': '3.12.15', 'implementation': 'CPython', 'system': 'Windows',
+        'machine': 'AMD64', 'workers': 1, 'device': 'cpu', 'thread_limits': {
+            'NUMBA_NUM_THREADS': '1', 'OMP_NUM_THREADS': '1', 'OPENBLAS_NUM_THREADS': '1'}}
+    validator = Draft202012Validator(read('docs/contracts/schemas/combination-index.schema.json'))
+    validator.validate(index)
+    index['numerical_provider']['files_sha256']['forecastscope/forecasting.py'] = 'not-a-digest'
+    assert list(validator.iter_errors(index))
+    assert read('data/derived/validated-combinations.json') == original

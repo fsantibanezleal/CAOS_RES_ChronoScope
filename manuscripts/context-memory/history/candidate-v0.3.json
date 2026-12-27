@@ -1,0 +1,19 @@
+{
+  "kind": "manuscript",
+  "version": "0.3",
+  "covers": [
+    "BS-1"
+  ],
+  "state": "published",
+  "pdf": "manuscripts/context-memory/main.pdf",
+  "sha256": "d23d52dd938c8e8083a6e1e8c3e38e3eafe488a94527e8e8ea6027c657d81a81",
+  "source": "manuscripts/context-memory/tex/main.tex",
+  "source_sha256": "3fa13801b7283a3b70a48cefcd4f15481256693efbe8da6103012828f7e621ab",
+  "version_doi": "10.5281/zenodo.24123068",
+  "concept_doi": "10.5281/zenodo.23874820",
+  "doi": "10.5281/zenodo.24123068",
+  "record_url": "https://zenodo.org/records/24123068",
+  "reviewed_pdf_sha256": "d23d52dd938c8e8083a6e1e8c3e38e3eafe488a94527e8e8ea6027c657d81a81",
+  "reviewed_source_sha256": "3fa13801b7283a3b70a48cefcd4f15481256693efbe8da6103012828f7e621ab",
+  "independent_reviewed_working_pdf_sha256": "792bbf34c6378aadb01a7e10892c013c1199f9709e92bc672abb9b33fe63e354"
+}

@@ -2,7 +2,10 @@ The complete source contains 4,227 identities; 4,226 are admitted and 1 is expli
 
 Exclusions by reason: zero or unavailable MASE scale: 1.
 
-\begin{center}\begin{tabular}{lr}
+\begin{table}[htbp]\centering\small
+\caption{Mean MASE of all eight forecasting methods on the 1,280 held-out M4 Daily confirmation series. Each series receives equal weight; the discovery-selected constant is distinct from the future-informed oracle.}
+\label{tab:corpus-confirmation-models}
+\begin{tabular}{lr}
 \toprule Confirmation method & Mean MASE\\\midrule
 AutoTheta & 3.2195 \\
 Naive & 3.2216 \\
@@ -12,4 +15,4 @@ SES & 3.2263 \\
 AutoETS & 3.2570 \\
 Holt & 3.6217 \\
 HoltWinters & 3.6217 \\
-\bottomrule\end{tabular}\end{center}
+\bottomrule\end{tabular}\end{table}

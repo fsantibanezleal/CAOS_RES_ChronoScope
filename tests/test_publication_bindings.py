@@ -13,7 +13,7 @@ bindings = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(bindings)
 
 
-@pytest.mark.parametrize("defect", ["pdf", "source", "line-endings", "reviewed-hash"])
+@pytest.mark.parametrize("defect", ["pdf", "source", "line-endings", "reviewed-hash", "companion", "companion-escape"])
 def test_adversarial_publication_rejects_changed_or_noncanonical_source(tmp_path, defect, monkeypatch):
     folder = tmp_path / "manuscripts/product-report"
     shutil.copytree(ROOT / "manuscripts/product-report", folder,
@@ -25,6 +25,15 @@ def test_adversarial_publication_rejects_changed_or_noncanonical_source(tmp_path
     if defect == "pdf":
         path = folder / "main.pdf"
         path.write_bytes(path.read_bytes() + b"altered")
+    elif defect == "companion":
+        path = folder / "REPRODUCING.md"
+        path.write_bytes(path.read_bytes() + b"\nUnbound reproduction instructions\n")
+    elif defect == "companion-escape":
+        path = folder / "publication.json"
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+        digest = next(iter(receipt["companion_files"].values()))
+        receipt["companion_files"] = {"manuscripts/outside.md": digest}
+        path.write_text(json.dumps(receipt), encoding="utf-8")
     elif defect == "reviewed-hash":
         candidate = copy.deepcopy(candidate)
         candidate["reviewed_source_sha256"] = "0"*64

@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CombinationRunBinding",
+  "type": "object",
+  "required": [
+    "schema",
+    "identity",
+    "protocol",
+    "datasets",
+    "code_sha256",
+    "input_sha256",
+    "packages"
+  ],
+  "$defs": {
+    "NumericalProvider": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "distribution",
+        "version",
+        "files_sha256"
+      ],
+      "properties": {
+        "distribution": {
+          "const": "forecastscope"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files_sha256": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "required": [
+            "forecastscope/__init__.py",
+            "forecastscope/forecasting.py"
+          ]
+        }
+      }
+    },
+    "CombinationRuntime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "python",
+        "implementation",
+        "system",
+        "machine",
+        "workers",
+        "device",
+        "thread_limits"
+      ],
+      "properties": {
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1
+        },
+        "machine": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workers": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "device": {
+          "const": "cpu"
+        },
+        "thread_limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "NUMBA_NUM_THREADS",
+            "OMP_NUM_THREADS",
+            "OPENBLAS_NUM_THREADS"
+          ],
+          "properties": {
+            "NUMBA_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "OMP_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "OPENBLAS_NUM_THREADS": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          }
+        }
+      }
+    }
+  },
+  "properties": {
+    "schema": {
+      "enum": [
+        "chronoscope.validated-combinations/v1",
+        "chronoscope.validated-combinations/v2"
+      ]
+    },
+    "identity": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "protocol": {
+      "const": {
+        "context_cap": 512,
+        "max_origins": 3,
+        "scale": "seasonal difference of the supplied prefix",
+        "loop_execution": "unchanged recursive expert loops compiled by Numba without fastmath; reference parity tested",
+        "primary": "ValidationMix versus RecencyMean mean series MASE, separately per dataset",
+        "selection": "completed historical targets only; no outer target selects a configuration"
+      }
+    },
+    "datasets": {
+      "const": {
+        "m4_weekly": {
+          "record": 4656522,
+          "file": "m4_weekly_dataset.tsf",
+          "count": 359,
+          "horizon": 13,
+          "seasonality": 52
+        },
+        "m3_monthly": {
+          "record": 4656298,
+          "file": "m3_monthly_dataset.tsf",
+          "count": 1428,
+          "horizon": 18,
+          "seasonality": 12
+        }
+      }
+    },
+    "code_sha256": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "input_sha256": {
+      "const": {
+        "m4_weekly": "1b6b9cd34d5898e1def551a997b880f4add150736095e0f2f07084513131b006",
+        "m3_monthly": "962e5e217d3c98780ef240416daa4773a8e65961ea47e0a769178be58622d9c5"
+      }
+    },
+    "packages": {
+      "type": "object",
+      "required": [
+        "numpy",
+        "scipy",
+        "statsforecast",
+        "numba"
+      ],
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "numerical_provider": {
+      "$ref": "#/$defs/NumericalProvider"
+    },
+    "runtime": {
+      "$ref": "#/$defs/CombinationRuntime"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": "chronoscope.validated-combinations/v1"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "numerical_provider"
+              ]
+            },
+            {
+              "required": [
+                "runtime"
+              ]
+            }
+          ]
+        },
+        "properties": {
+          "packages": {
+            "maxProperties": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "schema": {
+            "const": "chronoscope.validated-combinations/v2"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "numerical_provider",
+          "runtime"
+        ],
+        "properties": {
+          "packages": {
+            "required": [
+              "forecastscope"
+            ],
+            "maxProperties": 5
+          },
+          "code_sha256": {
+            "required": [
+              "scripts/run_combination_study.py",
+              "scripts/numerical_provider_identity.py",
+              "scripts/run_forecastability_study.py",
+              "scripts/accelerate_expert_loops.py",
+              "data-pipeline/engine/model/validated_combination.py",
+              "data-pipeline/engine/model/context_memory.py",
+              "data-pipeline/engine/model/forecasters.py",
+              "data-pipeline/engine/reevaluation.py"
+            ],
+            "maxProperties": 8
+          }
+        }
+      }
+    }
+  ]
+}
