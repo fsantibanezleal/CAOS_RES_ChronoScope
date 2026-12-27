@@ -63,7 +63,7 @@ const waivedSdd = sddWith(`not applicable: ${REASON}`);
 
 afterAll(() => {
   for (const root of roots) rmSync(root, { recursive: true, force: true });
-});
+}, 120_000);
 
 describe('the gate script', () => {
   it('passes --require-focus to the shell gate, so every App built from the template must carry Focus mode', () => {
